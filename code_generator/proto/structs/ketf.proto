@@ -1,10 +1,30 @@
 syntax = "proto3";
 
 package structs;
+import "structs/collections.proto";
+import "structs/files.proto";
 import "enums.proto";
 
 
 message InlineCallbackAnswer {
   string text = 1;
   enums.InlineCallbackAnswerType type = 2;
+}
+
+message InlineMode {
+  bool enabled = 1;
+  structs.StringValue placeholder = 2;
+}
+
+message WebApp {
+  string url = 1;
+  string short_name = 2;
+  string title = 3;
+  string description = 4;
+  structs.ImageLocation image = 5;
+}
+
+message BotInfo {
+  repeated WebApp web_app = 2;
+  InlineMode inline_mode = 3;
 }

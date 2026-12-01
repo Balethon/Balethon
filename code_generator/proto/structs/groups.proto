@@ -6,37 +6,80 @@ import "structs/collections.proto";
 import "structs/files.proto";
 import "structs/messaging.proto";
 import "structs/peers.proto";
+import "structs/users.proto";
 import "enums.proto";
 
 message Group {
   int32 id = 1;
+  int64 access_hash = 2;
   string title = 3;
-  int32 members_count = 20;
+  Avatar avatar = 4;
+  structs.BoolValue is_member = 5;
+  structs.BoolValue is_hidden = 12;
+  structs.MapValue ext = 13;
+  enums.GroupType group_type = 15;
+  structs.BoolValue can_send_message = 16;
+  structs.StringValue nick = 17;
+  structs.BoolValue became_orphaned = 18;
+  structs.Int64Value state_version = 19;
+  structs.Int32Value members_count = 20;
+  structs.Permissions permissions = 30;
+  structs.Permissions default_permissions = 31;
+  structs.Int32Value owner_uid = 32;
   repeated string available_reactions = 33;
+  structs.BoolValue is_suspend = 36;
+  structs.ExInfo ex_info = 37;
+  structs.Int32Value linked_group_peer_id = 38;
+  structs.BoolValue discussion_group_enabled = 39;
+  enums.Restriction restriction = 40;
+  structs.BoolValue sign_messages = 41;
+  structs.BoolValue slow_mode_enabled = 42;
 }
 
 message FullGroup {
   int32 id = 1;
+  int64 access_hash = 2;
   string title = 3;
-  Avatar avatar = 4;
+  structs.Avatar avatar = 4;
   int32 owner_uid = 5;
   int64 create_date = 6;
   enums.GroupType group_type = 7;
-  BoolValue is_member = 8;
-  Int32Value members_count = 10;
-  StringValue nick = 11;
-  Permissions permissions = 13;
-  Permissions default_permissions = 14;
-  StringValue theme = 15;
-  StringValue about = 16;
+  structs.BoolValue is_member = 8;
+  structs.MapValue ext = 9;
+  structs.Int32Value members_count = 10;
+  structs.StringValue nick = 11;
+  structs.BoolValue became_orphaned = 12;
+  structs.Permissions permissions = 13;
+  structs.Permissions default_permissions = 14;
+  structs.StringValue theme = 15;
+  structs.StringValue about = 16;
   repeated Member members = 17;
-  ExInfo ex_info = 18;
+  structs.ExInfo ex_info = 18;
   MessageContainer pin = 19;
   enums.Restriction restriction = 20;
+  enums.AdvertisementType advertisement_type = 21;
+  structs.StringValue channel_native_ad_tag_id = 22;
+  structs.StringValue channel_banner_ad_tag_id = 23;
   repeated string available_reactions = 24;
-  BoolValue is_suspend = 25;
-  Int32Value linked_group_peer_id = 26;
-  BoolValue discussion_group_enabled = 27;
+  structs.BoolValue is_suspend = 25;
+  structs.Int32Value linked_group_peer_id = 26;
+  structs.BoolValue discussion_group_enabled = 27;
+  enums.PrivacyBarMode privacy_bar_mode = 28;
+  structs.BoolValue sign_messages = 29;
+  structs.Int32Value slow_mode_seconds = 30;
+  Int64Value slow_mode_next_send_date = 31;
+  structs.BoolValue message_categorization_enabled = 32;
+  repeated structs.MessageCategory message_categories = 33;
+}
+
+message PublicGroup {
+  int32 id = 1;
+  int64 access_hash = 2;
+  string title = 3;
+  int32 members_count = 4;
+  int32 friends_count = 5;
+  string description = 6;
+  Avatar avatar = 7;
 }
 
 message Permissions {
@@ -50,31 +93,60 @@ message Permissions {
   bool send_message = 8;
   bool see_members = 9;
   bool edit_message = 10;
-  bool send_media = 11;
-  bool send_gif_stickers = 12;
-  bool reply_to_story = 13;
-  bool forward_message_from = 14;
-  bool send_gift_packet = 15;
-  bool start_call = 16;
-  bool send_link_message = 17;
-  bool send_forwarded_message = 18;
-  bool add_story = 19;
-  bool manage_call = 20;
+  structs.BoolValue send_media = 11;
+  structs.BoolValue send_gif_stickers = 12;
+  structs.BoolValue reply_to_story = 13;
+  structs.BoolValue forward_message_from = 14;
+  structs.BoolValue send_gift_packet = 15;
+  structs.BoolValue start_call = 16;
+  structs.BoolValue send_link_message = 17;
+  structs.BoolValue send_forwarded_message = 18;
+  structs.BoolValue add_story = 19;
+  structs.BoolValue manage_call = 20;
 }
 
 message LoadMembersCondition {
-  bool excepted_permissions = 1;
-  bool contacts = 2;
-  string query = 3;
+  structs.BoolValue excepted_permissions = 1;
+  structs.BoolValue contacts = 2;
+  structs.StringValue query = 3;
 }
 
 message Member {
   int32 uid = 1;
   int32 inviter_uid = 2;
   int64 date = 3;
-  BoolValue is_admin = 4;
-  int32 promoter_user_id = 5;
-  int64 promoted_at = 6;
+  structs.BoolValue is_admin = 4;
+  structs.Int32Value promoter_user_id = 5;
+  Int64Value promoted_at = 6;
   Permissions permissions = 7;
-  string title = 8;
+  structs.StringValue title = 8;
+  structs.UserPresence user_presence = 9;
+}
+
+message FilterOwner {
+  bool is_owner = 1;
+}
+
+message FilterAdmin {
+  bool is_admin = 1;
+}
+
+message FilterGroupType {
+  enums.GroupType group_type = 1;
+}
+
+message FilterRestriction {
+  enums.Restriction restriction = 1;
+}
+
+message FilterMembersCount {
+  int32 min_count = 1;
+}
+
+message GetMyGroupsFilter {
+  FilterOwner filter_owner = 1;
+  FilterAdmin filter_admin = 2;
+  FilterGroupType filter_group_type = 3;
+  FilterRestriction filter_restriction = 4;
+  FilterMembersCount filter_members_count = 5;
 }

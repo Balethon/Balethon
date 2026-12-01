@@ -3,6 +3,7 @@ syntax = "proto3";
 package requests;
 
 import "structs/peers.proto";
+import "structs/collections.proto";
 import "enums.proto";
 
 // Service name: bale.presence.v1.Presence
@@ -15,4 +16,9 @@ message SetOnline {
 message Typing {
   structs.OutPeer peer = 1;
   enums.TypingType typing_type = 3;
+}
+
+message GetUsersPresence {
+  repeated int32 user_ids = 1;
+  structs.BoolValue do_subscribe = 2;
 }

@@ -6,3 +6,7 @@ import "structs/ketf.proto";
 message SendInlineCallback {
   structs.InlineCallbackAnswer answer = 1;
 }
+
+message GetBotInfo {
+  structs.BotInfo bot_info = 1;
+}

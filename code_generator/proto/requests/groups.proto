@@ -6,6 +6,8 @@ import "structs/peers.proto";
 import "structs/files.proto";
 import "structs/collections.proto";
 import "structs/groups.proto";
+import "structs/messaging.proto";
+import "enums.proto";
 
 // Service name: bale.groups.v1.Groups
 
@@ -105,8 +107,9 @@ message SetMemberPermissions {
 message LoadMembers {
   structs.GroupOutPeer group = 1;
   int32 limit = 2;
-  bytes next = 3;
+  structs.BytesValue next = 3;
   structs.LoadMembersCondition condition = 4;
+  structs.BoolValue fill_presence = 5;
 }
 
 message GetGroupMembersCount {
@@ -130,4 +133,45 @@ message RemoveUserAdmin {
 
 message GetGroupPreview {
   string token = 1;
+}
+
+message TransferOwnership {
+  structs.GroupOutPeer group_peer = 1;
+  int32 new_owner = 2;
+}
+
+message SetMemberCustomTitle {
+  int32 group_id = 1;
+  int32 member_id = 2;
+  string title = 3;
+}
+
+message CreateGroup {
+  int64 rid = 1;
+  string title = 2;
+  repeated structs.UserOutPeer users = 3;
+  enums.GroupType group_type = 6;
+  repeated enums.UpdateOptimization optimizations = 7;
+  structs.StringValue nick = 8;
+  enums.Restriction restriction = 9;
+}
+
+message CreateGroupWelcomeMessage {
+  int32 group_id = 1;
+  int64 rid = 2;
+  structs.Message message = 3;
+}
+
+message GetMyGroups {
+  enums.GetGroupMode mode = 1 [deprecated = true];
+  bool is_owner = 2 [deprecated = true];
+  repeated structs.GetMyGroupsFilter filters = 3;
+}
+
+message GetMutualGroups {
+  structs.UserOutPeer peer = 1;
+}
+
+message GetGroupRecommendations {
+  enums.Source source = 1;
 }

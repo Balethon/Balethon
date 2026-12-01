@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package requests;
+
+import "structs/messaging.proto";
+import "structs/collections.proto";
+
+// Service name: bale.magazine.v1.Magazine
+
+message UpvotePost {
+  structs.HistoryMessageIdentifier message = 1;
+  structs.Int64Value album_id = 2;
+}
+
+message RevokeUpvotedPost {
+  structs.HistoryMessageIdentifier message = 1;
+  structs.Int64Value album_id = 2;
+}
+
+message GetMessageUpvoters {
+  structs.BytesValue load_more_state = 1;
+  structs.HistoryMessageIdentifier message = 2;
+}
+
+message GetMyUpvotes {}

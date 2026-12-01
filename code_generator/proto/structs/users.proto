@@ -7,6 +7,24 @@ import "structs/files.proto";
 import "structs/peers.proto";
 import "enums.proto";
 
+
+message UserOnline {
+  structs.UserOutPeer peer = 1;
+  structs.Int64Value expires_at = 2;
+}
+
+message UserOffline {
+  UserOutPeer peer = 1;
+  structs.BoolValue user_last_seen_unknown = 2;
+  structs.Int64Value date = 3;
+  enums.UnknownLastSeenValue unknown_last_seen_value = 4;
+}
+
+message UserPresence {
+  UserOnline user_online = 1;
+  UserOffline user_offline = 2;
+}
+
 message IntroPhoto {
   FastThumb thumb = 1;
   int32 width = 2;
@@ -50,30 +68,133 @@ message Intro {
   FastThumb thumb = 8;
 }
 
+message StartBot {
+  structs.StringValue start_param = 1;
+}
+
+message OpenMiniapp {
+  structs.StringValue short_name = 1;
+  structs.StringValue startapp_param = 2;
+}
+
+message ServiceAction {
+    StartBot start_bot = 1;
+    OpenMiniapp open_miniapp = 2;
+}
+
+message Service {
+  int64 id = 1;
+  string name = 2;
+  structs.FileLocation icon = 4;
+  bool is_shortcut = 5;
+  ServiceAction action = 6;
+}
+
 message BotExInfo {
-  StringValue bot_active_users = 1;
-  BoolValue has_main_mini_app = 2;
-  Intro intro = 3;
+  structs.StringValue bot_active_users = 1;
+  structs.BoolValue has_main_mini_app = 2;
+  Intro intro = 3 [deprecated = true];
   IntroMessage intro_message = 4;
-  BoolValue has_timche_profile = 5;
+  structs.BoolValue has_timche_profile = 5;
+  bool has_multiple_topics = 6;
+  bool allow_topic_creation = 7;
+  repeated Service services = 8;
+}
+
+message ContactRecord {
+  enums.ContactType type = 1;
+  structs.StringValue string_value = 2;
+  Int64Value long_value = 3;
+  structs.StringValue title = 4;
+  structs.StringValue subtitle = 5;
+  structs.StringValue type_spec = 6;
+}
+
+message BotCommand {
+  string slash_command = 1;
+  string description = 2;
+  structs.StringValue loc_key = 3;
 }
 
 message User {
   int32 id = 1;
   int64 access_hash = 2;
   string name = 3;
-  StringValue local_name = 4;
+  structs.StringValue local_name = 4;
   enums.Sex sex = 5;
-  Avatar avatar = 6;
-  BoolValue is_bot = 7;
-  StringValue nick = 9;
-  BoolValue is_deleted = 16;
-  Int64Value created_at = 19;
-  ExInfo ex_info = 20;
+  structs.Avatar avatar = 6;
+  structs.BoolValue is_bot = 7;
+  structs.StringValue nick = 9;
+  map<string, RawValue> ext = 14;
+  structs.Int64Value state_version = 15;
+  structs.BoolValue is_deleted = 16;
+  repeated ContactRecord contact_info = 17;
+  enums.Puppeteer puppeteer = 18;
+  structs.Int64Value created_at = 19;
+  structs.ExInfo ex_info = 20;
   BotExInfo bot_ex_info = 21;
+}
+
+message FullUser {
+  int32 id = 1;
+  int64 access_hash = 2;
+  string name = 3;
+  structs.StringValue local_name = 4;
+  structs.StringValue nick = 5;
+  structs.Avatar avatar = 6;
+  structs.StringValue about = 7;
+  repeated structs.ContactRecord contact_info = 8;
+  structs.BoolValue is_bot = 9;
+  enums.Sex sex = 10;
+  structs.ExInfo ex_info = 11;
+  repeated BotCommand bot_commands = 12;
+  structs.BoolValue is_blocked = 13;
+  structs.BoolValue is_deleted = 14;
+  structs.BoolValue is_contact = 15;
+  map<string, RawValue> ext = 16;
+  repeated string preferred_languages = 17;
+  structs.StringValue time_zone = 18;
+  structs.StringValue default_bank_account = 19;
+  structs.StringValue default_card_number = 20;
+  enums.Puppeteer puppeteer = 21;
+  structs.Int64Value created_at = 22;
+  enums.PrivacyBarMode privacy_bar_mode = 23;
+  structs.BoolValue privacy_allowed_to_invite = 24;
+  BotExInfo bot_ex_info = 25;
+}
+
+message FullUserLegacy {
+  int32 id = 1;
+  repeated ContactRecord contact_info = 2;
+  structs.StringValue about = 3;
+  repeated string preferred_languages = 4;
+  structs.StringValue time_zone = 5;
+  repeated BotCommand bot_commands = 6;
+  map<string, RawValue> ext = 7;
+  structs.BoolValue is_blocked = 8;
+  structs.ExInfo ex_info = 9;
+  structs.StringValue default_bank_account = 10;
+  structs.StringValue default_card_number = 11;
+  structs.BoolValue is_deleted = 12;
+  structs.BoolValue is_contact = 13;
+  enums.Puppeteer puppeteer = 14;
+  structs.Int64Value created_at = 15;
+  enums.PrivacyBarMode privacy_bar_mode = 16;
+  structs.BoolValue privacy_allowed_to_invite = 17;
 }
 
 message PhoneToImport {
   int64 phone_number = 1;
   structs.StringValue name = 2;
+}
+
+message Privacy {
+  enums.PrivacyStatus invite_privacy = 1;
+  enums.PrivacyStatus presence_privacy = 2;
+  enums.PrivacyStatus money_transfer_privacy = 3;
+}
+
+message UserCardNo {
+  int32 user_id = 1;
+  string default_card_no = 2;
 }

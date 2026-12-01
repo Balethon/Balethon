@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package responses;
+import "structs/magazine.proto";
+import "structs/collections.proto";
+import "structs/peers.proto";
+
+message UpvotePost {
+  structs.MagazineUpvotes upvotes = 1;
+}
+
+message RevokeUpvotedPost {
+  structs.MagazineUpvotes upvotes = 1;
+}
+
+message ResponseGetMessageUpvoters {
+  structs.BytesValue load_more_state = 1;
+  repeated structs.UserOutPeer users = 2;
+}
+
+message GetMyUpvotes {
+  structs.MagazineUpvotes upvotes = 1;
+}

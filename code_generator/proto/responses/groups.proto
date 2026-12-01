@@ -5,6 +5,8 @@ package responses;
 import "structs/groups.proto";
 import "structs/files.proto";
 import "structs/peers.proto";
+import "structs/users.proto";
+import "structs/messaging.proto";
 
 message GetGroupPreview {
   structs.FullGroup group = 1;
@@ -55,4 +57,32 @@ message EditGroupAvatar {
   int32 seq = 2;
   bytes state = 3;
   int64 date = 4;
+}
+
+message SetMemberCustomTitle {}
+
+message CreateGroup {
+  int32 seq = 1;
+  bytes state = 2;
+  structs.Group group = 3;
+  repeated structs.User users = 4;
+  repeated structs.UserOutPeer user_peers = 5;
+  repeated structs.UserOutPeer not_added_user_peers = 6;
+  string invite_link = 7;
+}
+
+message CreateGroupWelcomeMessage {
+  structs.GroupWelcomeMessage message = 1;
+}
+
+message GetMyGroups {
+  repeated structs.GroupOutPeer groups = 1;
+}
+
+message GetMutualGroups {
+  repeated structs.GroupOutPeer groups = 1;
+}
+
+message GetGroupRecommendations {
+  repeated structs.GroupOutPeer groups = 1;
 }
