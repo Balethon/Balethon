@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package responses;
+import "structs/users.proto";
+
+message GetUsersPresence {
+  repeated structs.UserPresence presences = 1;
+}

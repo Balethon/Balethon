@@ -13,3 +13,7 @@ message SendInlineCallback {
   structs.MessageId message_id = 2;
   structs.StringValue data = 3;
 }
+
+message GetBotInfo {
+  int32 bot_user_id = 1;
+}

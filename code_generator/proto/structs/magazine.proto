@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package structs;
+import "structs/messaging.proto";
+
+message MagazineUpvotes {
+  repeated structs.HistoryMessageIdentifier messages = 1;
+  int32 upvotes_limit = 2;
+}

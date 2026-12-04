@@ -22,8 +22,8 @@ class GetChatMembers:
             limit=limit,
             next=next,
             condition=structs.LoadMembersCondition(
-                excepted_permissions=excepted_permissions,
-                contacts=contacts,
+                excepted_permissions=structs.BoolValue(value=excepted_permissions),
+                contacts=structs.BoolValue(value=contacts),
                 query=query
             )
         ))

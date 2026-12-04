@@ -26,6 +26,10 @@ message EditAvatar {
   structs.FileLocation file_location = 1;
 }
 
+message EditSex {
+  enums.Sex sex = 1;
+}
+
 message RemoveAvatar {
   structs.Int64Value avatar_id = 1;
 }
@@ -40,10 +44,33 @@ message LoadFullUsers {
 
 message SearchContacts {
   string request = 1;
-  repeated int32 optimizations = 2;
+  repeated enums.UpdateOptimization optimizations = 2;
 }
 
 message ImportContacts {
   repeated structs.PhoneToImport phones = 1;
   repeated enums.UpdateOptimization optimizations = 3;
+}
+
+message GetFullUser {
+  structs.UserOutPeer peer = 1;
+}
+
+message SetUserPrivacyStatus {
+  int32 user_id = 1;
+  enums.PrivacyType type = 2;
+  enums.PrivacyStatus status = 3;
+}
+
+message GetUserFullPrivacy {
+  int32 user_id = 1;
+}
+
+message GetUserPrivacyStatus {
+  int32 user_id = 1;
+  enums.PrivacyType type = 2;
+}
+
+message GetUsersDefaultCardNumber {
+  repeated int32 user_id = 1;
 }

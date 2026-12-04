@@ -195,3 +195,20 @@ message MessageOutReference {
   Int64Value seq = 4;
   StoryReference story = 5;
 }
+
+message GroupWelcomeMessage {
+  int64 rid = 1;
+  int64 created_at = 2;
+  Message message = 3;
+}
+
+message CategoryInfo {
+  int32 id = 1;
+  string title = 2;
+  repeated string hashtags = 4;
+}
+
+message MessageCategory {
+  CategoryInfo category_info = 1;
+  bytes search_params = 2;
+}
