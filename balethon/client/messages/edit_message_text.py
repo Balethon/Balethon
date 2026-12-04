@@ -28,6 +28,7 @@ class EditMessageText:
                 limit=1
             ))
             result = response.history[0].message
+            result.text_message.text = text
             return await self.execute(requests.UpdateMessage(
                 peer=structs.Peer(
                     type=chat_id.peer_type,

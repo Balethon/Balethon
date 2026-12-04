@@ -5,6 +5,7 @@ import "structs/collections.proto";
 import "structs/files.proto";
 import "enums.proto";
 
+import "enums.proto";
 
 message InlineCallbackAnswer {
   string text = 1;
