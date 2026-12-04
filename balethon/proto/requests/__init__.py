@@ -4,6 +4,7 @@ from .configs_pb2 import *
 from .files_pb2 import *
 from .groups_pb2 import *
 from .ketf_pb2 import *
+from .magazine_pb2 import *
 from .messaging_pb2 import *
 from .poll_pb2 import *
 from .presence_pb2 import *
@@ -148,9 +149,57 @@ GetGroupPreview.service_name = "bale.groups.v1.Groups"
 GetGroupPreview.method = "GetGroupPreview"
 GetGroupPreview.http2 = False
 
+TransferOwnership.service_name = "bale.groups.v1.Groups"
+TransferOwnership.method = "TransferOwnership"
+TransferOwnership.http2 = False
+
+SetMemberCustomTitle.service_name = "bale.groups.v1.Groups"
+SetMemberCustomTitle.method = "SetMemberCustomTitle"
+SetMemberCustomTitle.http2 = False
+
+CreateGroup.service_name = "bale.groups.v1.Groups"
+CreateGroup.method = "CreateGroup"
+CreateGroup.http2 = False
+
+CreateGroupWelcomeMessage.service_name = "bale.groups.v1.Groups"
+CreateGroupWelcomeMessage.method = "CreateGroupWelcomeMessage"
+CreateGroupWelcomeMessage.http2 = False
+
+GetMyGroups.service_name = "bale.groups.v1.Groups"
+GetMyGroups.method = "GetMyGroups"
+GetMyGroups.http2 = False
+
+GetMutualGroups.service_name = "bale.groups.v1.Groups"
+GetMutualGroups.method = "GetMutualGroups"
+GetMutualGroups.http2 = False
+
+GetGroupRecommendations.service_name = "bale.groups.v1.Groups"
+GetGroupRecommendations.method = "GetGroupRecommendations"
+GetGroupRecommendations.http2 = False
+
 SendInlineCallback.service_name = "bale.ketf.v1.Ketf"
 SendInlineCallback.method = "SendInlineCallback"
 SendInlineCallback.http2 = False
+
+GetBotInfo.service_name = "bale.ketf.v1.Ketf"
+GetBotInfo.method = "GetBotInfo"
+GetBotInfo.http2 = False
+
+UpvotePost.service_name = "bale.magazine.v1.Magazine"
+UpvotePost.method = "UpvotePost"
+UpvotePost.http2 = False
+
+RevokeUpvotedPost.service_name = "bale.magazine.v1.Magazine"
+RevokeUpvotedPost.method = "RevokeUpvotedPost"
+RevokeUpvotedPost.http2 = False
+
+GetMessageUpvoters.service_name = "bale.magazine.v1.Magazine"
+GetMessageUpvoters.method = "GetMessageUpvoters"
+GetMessageUpvoters.http2 = False
+
+GetMyUpvotes.service_name = "bale.magazine.v1.Magazine"
+GetMyUpvotes.method = "GetMyUpvotes"
+GetMyUpvotes.http2 = False
 
 SendMessage.service_name = "bale.messaging.v2.Messaging"
 SendMessage.method = "SendMessage"
@@ -203,6 +252,10 @@ SetOnline.http2 = False
 Typing.service_name = "bale.presence.v1.Presence"
 Typing.method = "Typing"
 Typing.http2 = False
+
+GetUsersPresence.service_name = "bale.presence.v1.Presence"
+GetUsersPresence.method = "GetUsersPresence"
+GetUsersPresence.http2 = False
 
 SearchPeer.service_name = "bale.search.v1.Search"
 SearchPeer.method = "SearchPeer"
@@ -296,6 +349,10 @@ EditAvatar.service_name = "bale.users.v1.Users"
 EditAvatar.method = "EditAvatar"
 EditAvatar.http2 = False
 
+EditSex.service_name = "bale.users.v1.Users"
+EditSex.method = "EditSex"
+EditSex.http2 = False
+
 RemoveAvatar.service_name = "bale.users.v1.Users"
 RemoveAvatar.method = "RemoveAvatar"
 RemoveAvatar.http2 = False
@@ -315,3 +372,23 @@ SearchContacts.http2 = False
 ImportContacts.service_name = "bale.users.v1.Users"
 ImportContacts.method = "ImportContacts"
 ImportContacts.http2 = False
+
+GetFullUser.service_name = "bale.users.v1.Users"
+GetFullUser.method = "GetFullUser"
+GetFullUser.http2 = False
+
+SetUserPrivacyStatus.service_name = "bale.users.v1.Users"
+SetUserPrivacyStatus.method = "SetUserPrivacyStatus"
+SetUserPrivacyStatus.http2 = False
+
+GetUserFullPrivacy.service_name = "bale.users.v1.Users"
+GetUserFullPrivacy.method = "GetUserFullPrivacy"
+GetUserFullPrivacy.http2 = False
+
+GetUserPrivacyStatus.service_name = "bale.users.v1.Users"
+GetUserPrivacyStatus.method = "GetUserPrivacyStatus"
+GetUserPrivacyStatus.http2 = False
+
+GetUsersDefaultCardNumber.service_name = "bale.users.v1.Users"
+GetUsersDefaultCardNumber.method = "GetUsersDefaultCardNumber"
+GetUsersDefaultCardNumber.http2 = False

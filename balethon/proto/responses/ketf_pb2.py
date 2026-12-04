@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from ..structs import ketf_pb2 as structs_dot_ketf__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14responses/ketf.proto\x12\tresponses\x1a\x12structs/ketf.proto\"C\n\x12SendInlineCallback\x12-\n\x06\x61nswer\x18\x01 \x01(\x0b\x32\x1d.structs.InlineCallbackAnswerb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14responses/ketf.proto\x12\tresponses\x1a\x12structs/ketf.proto\"C\n\x12SendInlineCallback\x12-\n\x06\x61nswer\x18\x01 \x01(\x0b\x32\x1d.structs.InlineCallbackAnswer\"0\n\nGetBotInfo\x12\"\n\x08\x62ot_info\x18\x01 \x01(\x0b\x32\x10.structs.BotInfob\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,4 +34,6 @@ if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_SENDINLINECALLBACK']._serialized_start=55
   _globals['_SENDINLINECALLBACK']._serialized_end=122
+  _globals['_GETBOTINFO']._serialized_start=124
+  _globals['_GETBOTINFO']._serialized_end=172
 # @@protoc_insertion_point(module_scope)

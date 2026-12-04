@@ -35,6 +35,12 @@ class EditAvatar(_message.Message):
     file_location: _files_pb2.FileLocation
     def __init__(self, file_location: _Optional[_Union[_files_pb2.FileLocation, _Mapping]] = ...) -> None: ...
 
+class EditSex(_message.Message):
+    __slots__ = ("sex",)
+    SEX_FIELD_NUMBER: _ClassVar[int]
+    sex: _enums_pb2.Sex
+    def __init__(self, sex: _Optional[_Union[_enums_pb2.Sex, str]] = ...) -> None: ...
+
 class RemoveAvatar(_message.Message):
     __slots__ = ("avatar_id",)
     AVATAR_ID_FIELD_NUMBER: _ClassVar[int]
@@ -58,8 +64,8 @@ class SearchContacts(_message.Message):
     REQUEST_FIELD_NUMBER: _ClassVar[int]
     OPTIMIZATIONS_FIELD_NUMBER: _ClassVar[int]
     request: str
-    optimizations: _containers.RepeatedScalarFieldContainer[int]
-    def __init__(self, request: _Optional[str] = ..., optimizations: _Optional[_Iterable[int]] = ...) -> None: ...
+    optimizations: _containers.RepeatedScalarFieldContainer[_enums_pb2.UpdateOptimization]
+    def __init__(self, request: _Optional[str] = ..., optimizations: _Optional[_Iterable[_Union[_enums_pb2.UpdateOptimization, str]]] = ...) -> None: ...
 
 class ImportContacts(_message.Message):
     __slots__ = ("phones", "optimizations")
@@ -68,3 +74,39 @@ class ImportContacts(_message.Message):
     phones: _containers.RepeatedCompositeFieldContainer[_users_pb2.PhoneToImport]
     optimizations: _containers.RepeatedScalarFieldContainer[_enums_pb2.UpdateOptimization]
     def __init__(self, phones: _Optional[_Iterable[_Union[_users_pb2.PhoneToImport, _Mapping]]] = ..., optimizations: _Optional[_Iterable[_Union[_enums_pb2.UpdateOptimization, str]]] = ...) -> None: ...
+
+class GetFullUser(_message.Message):
+    __slots__ = ("peer",)
+    PEER_FIELD_NUMBER: _ClassVar[int]
+    peer: _peers_pb2.UserOutPeer
+    def __init__(self, peer: _Optional[_Union[_peers_pb2.UserOutPeer, _Mapping]] = ...) -> None: ...
+
+class SetUserPrivacyStatus(_message.Message):
+    __slots__ = ("user_id", "type", "status")
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    TYPE_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    user_id: int
+    type: _enums_pb2.PrivacyType
+    status: _enums_pb2.PrivacyStatus
+    def __init__(self, user_id: _Optional[int] = ..., type: _Optional[_Union[_enums_pb2.PrivacyType, str]] = ..., status: _Optional[_Union[_enums_pb2.PrivacyStatus, str]] = ...) -> None: ...
+
+class GetUserFullPrivacy(_message.Message):
+    __slots__ = ("user_id",)
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    user_id: int
+    def __init__(self, user_id: _Optional[int] = ...) -> None: ...
+
+class GetUserPrivacyStatus(_message.Message):
+    __slots__ = ("user_id", "type")
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    TYPE_FIELD_NUMBER: _ClassVar[int]
+    user_id: int
+    type: _enums_pb2.PrivacyType
+    def __init__(self, user_id: _Optional[int] = ..., type: _Optional[_Union[_enums_pb2.PrivacyType, str]] = ...) -> None: ...
+
+class GetUsersDefaultCardNumber(_message.Message):
+    __slots__ = ("user_id",)
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    user_id: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, user_id: _Optional[_Iterable[int]] = ...) -> None: ...

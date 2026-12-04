@@ -1,6 +1,8 @@
 from ..structs import groups_pb2 as _groups_pb2
 from ..structs import files_pb2 as _files_pb2
 from ..structs import peers_pb2 as _peers_pb2
+from ..structs import users_pb2 as _users_pb2
+from ..structs import messaging_pb2 as _messaging_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
@@ -88,3 +90,49 @@ class EditGroupAvatar(_message.Message):
     state: bytes
     date: int
     def __init__(self, avatar: _Optional[_Union[_files_pb2.Avatar, _Mapping]] = ..., seq: _Optional[int] = ..., state: _Optional[bytes] = ..., date: _Optional[int] = ...) -> None: ...
+
+class SetMemberCustomTitle(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class CreateGroup(_message.Message):
+    __slots__ = ("seq", "state", "group", "users", "user_peers", "not_added_user_peers", "invite_link")
+    SEQ_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    GROUP_FIELD_NUMBER: _ClassVar[int]
+    USERS_FIELD_NUMBER: _ClassVar[int]
+    USER_PEERS_FIELD_NUMBER: _ClassVar[int]
+    NOT_ADDED_USER_PEERS_FIELD_NUMBER: _ClassVar[int]
+    INVITE_LINK_FIELD_NUMBER: _ClassVar[int]
+    seq: int
+    state: bytes
+    group: _groups_pb2.Group
+    users: _containers.RepeatedCompositeFieldContainer[_users_pb2.User]
+    user_peers: _containers.RepeatedCompositeFieldContainer[_peers_pb2.UserOutPeer]
+    not_added_user_peers: _containers.RepeatedCompositeFieldContainer[_peers_pb2.UserOutPeer]
+    invite_link: str
+    def __init__(self, seq: _Optional[int] = ..., state: _Optional[bytes] = ..., group: _Optional[_Union[_groups_pb2.Group, _Mapping]] = ..., users: _Optional[_Iterable[_Union[_users_pb2.User, _Mapping]]] = ..., user_peers: _Optional[_Iterable[_Union[_peers_pb2.UserOutPeer, _Mapping]]] = ..., not_added_user_peers: _Optional[_Iterable[_Union[_peers_pb2.UserOutPeer, _Mapping]]] = ..., invite_link: _Optional[str] = ...) -> None: ...
+
+class CreateGroupWelcomeMessage(_message.Message):
+    __slots__ = ("message",)
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    message: _messaging_pb2.GroupWelcomeMessage
+    def __init__(self, message: _Optional[_Union[_messaging_pb2.GroupWelcomeMessage, _Mapping]] = ...) -> None: ...
+
+class GetMyGroups(_message.Message):
+    __slots__ = ("groups",)
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    groups: _containers.RepeatedCompositeFieldContainer[_peers_pb2.GroupOutPeer]
+    def __init__(self, groups: _Optional[_Iterable[_Union[_peers_pb2.GroupOutPeer, _Mapping]]] = ...) -> None: ...
+
+class GetMutualGroups(_message.Message):
+    __slots__ = ("groups",)
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    groups: _containers.RepeatedCompositeFieldContainer[_peers_pb2.GroupOutPeer]
+    def __init__(self, groups: _Optional[_Iterable[_Union[_peers_pb2.GroupOutPeer, _Mapping]]] = ...) -> None: ...
+
+class GetGroupRecommendations(_message.Message):
+    __slots__ = ("groups",)
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    groups: _containers.RepeatedCompositeFieldContainer[_peers_pb2.GroupOutPeer]
+    def __init__(self, groups: _Optional[_Iterable[_Union[_peers_pb2.GroupOutPeer, _Mapping]]] = ...) -> None: ...

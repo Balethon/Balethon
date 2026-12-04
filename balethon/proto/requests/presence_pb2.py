@@ -23,18 +23,21 @@ _sym_db = _symbol_database.Default()
 
 
 from ..structs import peers_pb2 as structs_dot_peers__pb2
+from ..structs import collections_pb2 as structs_dot_collections__pb2
 from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17requests/presence.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x0b\x65nums.proto\"0\n\tSetOnline\x12\x11\n\tis_online\x18\x01 \x01(\r\x12\x10\n\x08\x64uration\x18\x02 \x01(\r\"P\n\x06Typing\x12\x1e\n\x04peer\x18\x01 \x01(\x0b\x32\x10.structs.OutPeer\x12&\n\x0btyping_type\x18\x03 \x01(\x0e\x32\x11.enums.TypingTypeb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17requests/presence.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x19structs/collections.proto\x1a\x0b\x65nums.proto\"0\n\tSetOnline\x12\x11\n\tis_online\x18\x01 \x01(\r\x12\x10\n\x08\x64uration\x18\x02 \x01(\r\"P\n\x06Typing\x12\x1e\n\x04peer\x18\x01 \x01(\x0b\x32\x10.structs.OutPeer\x12&\n\x0btyping_type\x18\x03 \x01(\x0e\x32\x11.enums.TypingType\"N\n\x10GetUsersPresence\x12\x10\n\x08user_ids\x18\x01 \x03(\x05\x12(\n\x0c\x64o_subscribe\x18\x02 \x01(\x0b\x32\x12.structs.BoolValueb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'requests.presence_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_SETONLINE']._serialized_start=71
-  _globals['_SETONLINE']._serialized_end=119
-  _globals['_TYPING']._serialized_start=121
-  _globals['_TYPING']._serialized_end=201
+  _globals['_SETONLINE']._serialized_start=98
+  _globals['_SETONLINE']._serialized_end=146
+  _globals['_TYPING']._serialized_start=148
+  _globals['_TYPING']._serialized_end=228
+  _globals['_GETUSERSPRESENCE']._serialized_start=230
+  _globals['_GETUSERSPRESENCE']._serialized_end=308
 # @@protoc_insertion_point(module_scope)

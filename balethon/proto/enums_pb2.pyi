@@ -158,6 +158,70 @@ class SearchMessageScope(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     SEARCH_MESSAGE_SCOPE_SCOPE_GROUP: _ClassVar[SearchMessageScope]
     SEARCH_MESSAGE_SCOPE_SCOPE_CHANNEL: _ClassVar[SearchMessageScope]
     SEARCH_MESSAGE_SCOPE_SCOPE_BOT: _ClassVar[SearchMessageScope]
+
+class ContactType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    CONTACT_TYPE_PHONE: _ClassVar[ContactType]
+    CONTACT_TYPE_EMAIL: _ClassVar[ContactType]
+    CONTACT_TYPE_WEB: _ClassVar[ContactType]
+    CONTACT_TYPE_SOCIAL: _ClassVar[ContactType]
+
+class Puppeteer(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PUPPET_UNKNOWN: _ClassVar[Puppeteer]
+    PUPPET_BALE: _ClassVar[Puppeteer]
+    PUPPET_IGAP: _ClassVar[Puppeteer]
+    PUPPET_GAP: _ClassVar[Puppeteer]
+    PUPPET_EITTA: _ClassVar[Puppeteer]
+    PUPPET_RUBIKA: _ClassVar[Puppeteer]
+    PUPPET_SPLUS: _ClassVar[Puppeteer]
+    PUPPET_M7: _ClassVar[Puppeteer]
+    PUPPET_M8: _ClassVar[Puppeteer]
+
+class PrivacyBarMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PRIVACY_BAR_MODE_UNKNOWN: _ClassVar[PrivacyBarMode]
+    PRIVACY_BAR_MODE_NONE: _ClassVar[PrivacyBarMode]
+    PRIVACY_BAR_MODE_SPAM: _ClassVar[PrivacyBarMode]
+
+class AdvertisementType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    ADVERTISEMENT_TYPE_NONE: _ClassVar[AdvertisementType]
+    ADVERTISEMENT_TYPE_BANNER: _ClassVar[AdvertisementType]
+    ADVERTISEMENT_TYPE_NATIVE: _ClassVar[AdvertisementType]
+    ADVERTISEMENT_TYPE_BANNER_AND_NATIVE: _ClassVar[AdvertisementType]
+
+class UnknownLastSeenValue(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    UNKNOWN_LAST_SEEN_UNKNOWN: _ClassVar[UnknownLastSeenValue]
+    UNKNOWN_LAST_SEEN_RECENTLY: _ClassVar[UnknownLastSeenValue]
+    UNKNOWN_LAST_SEEN_LAST_WEEK: _ClassVar[UnknownLastSeenValue]
+    UNKNOWN_LAST_SEEN_LAST_MONTH: _ClassVar[UnknownLastSeenValue]
+
+class GetGroupMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    GET_GROUP_MODE_UNKNOWN: _ClassVar[GetGroupMode]
+    GET_GROUP_MODE_GROUPS: _ClassVar[GetGroupMode]
+    GET_GROUP_MODE_CHANNELS: _ClassVar[GetGroupMode]
+    GET_GROUP_MODE_BOTH: _ClassVar[GetGroupMode]
+
+class Source(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    SOURCE_UNKNOWN: _ClassVar[Source]
+    SOURCE_VITRIN: _ClassVar[Source]
+    SOURCE_DIALOGS: _ClassVar[Source]
+
+class PrivacyType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PRIVACY_TYPE_INVITE: _ClassVar[PrivacyType]
+    PRIVACY_TYPE_PRESENCE: _ClassVar[PrivacyType]
+    PRIVACY_TYPE_MONEY_TRANSFER: _ClassVar[PrivacyType]
+
+class PrivacyStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PRIVACY_STATUS_EVERYONE: _ClassVar[PrivacyStatus]
+    PRIVACY_STATUS_CONTACTS: _ClassVar[PrivacyStatus]
+    PRIVACY_STATUS_NOBODY: _ClassVar[PrivacyStatus]
 SEND_TYPE_UNKNOWN: SendType
 SEND_TYPE_PHOTO: SendType
 SEND_TYPE_VIDEO: SendType
@@ -256,3 +320,40 @@ SEARCH_MESSAGE_SCOPE_SCOPE_PRIVATE: SearchMessageScope
 SEARCH_MESSAGE_SCOPE_SCOPE_GROUP: SearchMessageScope
 SEARCH_MESSAGE_SCOPE_SCOPE_CHANNEL: SearchMessageScope
 SEARCH_MESSAGE_SCOPE_SCOPE_BOT: SearchMessageScope
+CONTACT_TYPE_PHONE: ContactType
+CONTACT_TYPE_EMAIL: ContactType
+CONTACT_TYPE_WEB: ContactType
+CONTACT_TYPE_SOCIAL: ContactType
+PUPPET_UNKNOWN: Puppeteer
+PUPPET_BALE: Puppeteer
+PUPPET_IGAP: Puppeteer
+PUPPET_GAP: Puppeteer
+PUPPET_EITTA: Puppeteer
+PUPPET_RUBIKA: Puppeteer
+PUPPET_SPLUS: Puppeteer
+PUPPET_M7: Puppeteer
+PUPPET_M8: Puppeteer
+PRIVACY_BAR_MODE_UNKNOWN: PrivacyBarMode
+PRIVACY_BAR_MODE_NONE: PrivacyBarMode
+PRIVACY_BAR_MODE_SPAM: PrivacyBarMode
+ADVERTISEMENT_TYPE_NONE: AdvertisementType
+ADVERTISEMENT_TYPE_BANNER: AdvertisementType
+ADVERTISEMENT_TYPE_NATIVE: AdvertisementType
+ADVERTISEMENT_TYPE_BANNER_AND_NATIVE: AdvertisementType
+UNKNOWN_LAST_SEEN_UNKNOWN: UnknownLastSeenValue
+UNKNOWN_LAST_SEEN_RECENTLY: UnknownLastSeenValue
+UNKNOWN_LAST_SEEN_LAST_WEEK: UnknownLastSeenValue
+UNKNOWN_LAST_SEEN_LAST_MONTH: UnknownLastSeenValue
+GET_GROUP_MODE_UNKNOWN: GetGroupMode
+GET_GROUP_MODE_GROUPS: GetGroupMode
+GET_GROUP_MODE_CHANNELS: GetGroupMode
+GET_GROUP_MODE_BOTH: GetGroupMode
+SOURCE_UNKNOWN: Source
+SOURCE_VITRIN: Source
+SOURCE_DIALOGS: Source
+PRIVACY_TYPE_INVITE: PrivacyType
+PRIVACY_TYPE_PRESENCE: PrivacyType
+PRIVACY_TYPE_MONEY_TRANSFER: PrivacyType
+PRIVACY_STATUS_EVERYONE: PrivacyStatus
+PRIVACY_STATUS_CONTACTS: PrivacyStatus
+PRIVACY_STATUS_NOBODY: PrivacyStatus

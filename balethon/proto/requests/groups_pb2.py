@@ -26,57 +26,77 @@ from ..structs import peers_pb2 as structs_dot_peers__pb2
 from ..structs import files_pb2 as structs_dot_files__pb2
 from ..structs import collections_pb2 as structs_dot_collections__pb2
 from ..structs import groups_pb2 as structs_dot_groups__pb2
+from ..structs import messaging_pb2 as structs_dot_messaging__pb2
+from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15requests/groups.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x13structs/files.proto\x1a\x19structs/collections.proto\x1a\x14structs/groups.proto\"1\n\tJoinGroup\x12\r\n\x05token\x18\x01 \x01(\t\x12\x15\n\roptimizations\x18\x02 \x03(\x05\"E\n\x0fJoinPublicGroup\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x15\n\roptimizations\x18\x02 \x03(\x05\"p\n\nLeaveGroup\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x15\n\roptimizations\x18\x03 \x03(\x05\x12\x13\n\x0bmake_orphan\x18\x04 \x01(\x08\"3\n\x0cGetFullGroup\x12#\n\x04peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"n\n\nPinMessage\x12\x16\n\x0esender_user_id\x18\x01 \x01(\x05\x12)\n\ngroup_peer\x18\x02 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0c\n\x04\x64\x61te\x18\x03 \x01(\x03\x12\x0f\n\x07msg_rid\x18\x04 \x01(\x03\"\x8e\x01\n\x0f\x45\x64itGroupAvatar\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12,\n\rfile_location\x18\x03 \x01(\x0b\x32\x15.structs.FileLocation\x12\x0b\n\x03rid\x18\x04 \x01(\x03\x12\x15\n\roptimizations\x18\x05 \x03(\x05\"7\n\x10LoadGroupAvatars\x12#\n\x04peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"\x8a\x01\n\x11RemoveGroupAvatar\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x04 \x01(\x03\x12\x15\n\roptimizations\x18\x05 \x03(\x05\x12&\n\tavatar_id\x18\x06 \x01(\x0b\x32\x13.structs.Int64Value\"n\n\x0e\x45\x64itGroupTitle\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\r\n\x05title\x18\x03 \x01(\t\x12\x0b\n\x03rid\x18\x04 \x01(\x03\x12\x15\n\roptimizations\x18\x05 \x03(\x05\"n\n\x0e\x45\x64itGroupAbout\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\r\n\x05\x61\x62out\x18\x03 \x01(\t\x12\x15\n\roptimizations\x18\x05 \x03(\x05\"<\n\x0fRevokeInviteUrl\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"q\n\tUnBanUser\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\"\n\x04user\x18\x02 \x01(\x0b\x32\x14.structs.UserOutPeer\x12\x15\n\roptimizations\x18\x03 \x03(\x05\"}\n\x08KickUser\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\"\n\x04user\x18\x03 \x01(\x0b\x32\x14.structs.UserOutPeer\x12\x0b\n\x03rid\x18\x04 \x01(\x03\x12\x15\n\roptimizations\x18\x05 \x03(\x05\">\n\x11GetGroupInviteUrl\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"j\n\x0bInviteUsers\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12#\n\x05users\x18\x03 \x03(\x0b\x32\x14.structs.UserOutPeer\"\x8b\x01\n\x14SetMemberPermissions\x12$\n\x05group\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\"\n\x04user\x18\x02 \x01(\x0b\x32\x14.structs.UserOutPeer\x12)\n\x0bpermissions\x18\x03 \x01(\x0b\x32\x14.structs.Permissions\"\x82\x01\n\x0bLoadMembers\x12$\n\x05group\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\r\n\x05limit\x18\x02 \x01(\x05\x12\x0c\n\x04next\x18\x03 \x01(\x0c\x12\x30\n\tcondition\x18\x04 \x01(\x0b\x32\x1d.structs.LoadMembersCondition\"<\n\x14GetGroupMembersCount\x12$\n\x05group\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"W\n\x0fRemoveSinglePin\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x0c\n\x04\x64\x61te\x18\x03 \x01(\x03\"6\n\tRemovePin\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"e\n\x0fRemoveUserAdmin\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\'\n\tuser_peer\x18\x02 \x01(\x0b\x32\x14.structs.UserOutPeer\" \n\x0fGetGroupPreview\x12\r\n\x05token\x18\x01 \x01(\tb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15requests/groups.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x13structs/files.proto\x1a\x19structs/collections.proto\x1a\x14structs/groups.proto\x1a\x17structs/messaging.proto\x1a\x0b\x65nums.proto\"1\n\tJoinGroup\x12\r\n\x05token\x18\x01 \x01(\t\x12\x15\n\roptimizations\x18\x02 \x03(\x05\"E\n\x0fJoinPublicGroup\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x15\n\roptimizations\x18\x02 \x03(\x05\"p\n\nLeaveGroup\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x15\n\roptimizations\x18\x03 \x03(\x05\x12\x13\n\x0bmake_orphan\x18\x04 \x01(\x08\"3\n\x0cGetFullGroup\x12#\n\x04peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"n\n\nPinMessage\x12\x16\n\x0esender_user_id\x18\x01 \x01(\x05\x12)\n\ngroup_peer\x18\x02 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0c\n\x04\x64\x61te\x18\x03 \x01(\x03\x12\x0f\n\x07msg_rid\x18\x04 \x01(\x03\"\x8e\x01\n\x0f\x45\x64itGroupAvatar\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12,\n\rfile_location\x18\x03 \x01(\x0b\x32\x15.structs.FileLocation\x12\x0b\n\x03rid\x18\x04 \x01(\x03\x12\x15\n\roptimizations\x18\x05 \x03(\x05\"7\n\x10LoadGroupAvatars\x12#\n\x04peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"\x8a\x01\n\x11RemoveGroupAvatar\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x04 \x01(\x03\x12\x15\n\roptimizations\x18\x05 \x03(\x05\x12&\n\tavatar_id\x18\x06 \x01(\x0b\x32\x13.structs.Int64Value\"n\n\x0e\x45\x64itGroupTitle\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\r\n\x05title\x18\x03 \x01(\t\x12\x0b\n\x03rid\x18\x04 \x01(\x03\x12\x15\n\roptimizations\x18\x05 \x03(\x05\"n\n\x0e\x45\x64itGroupAbout\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\r\n\x05\x61\x62out\x18\x03 \x01(\t\x12\x15\n\roptimizations\x18\x05 \x03(\x05\"<\n\x0fRevokeInviteUrl\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"q\n\tUnBanUser\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\"\n\x04user\x18\x02 \x01(\x0b\x32\x14.structs.UserOutPeer\x12\x15\n\roptimizations\x18\x03 \x03(\x05\"}\n\x08KickUser\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\"\n\x04user\x18\x03 \x01(\x0b\x32\x14.structs.UserOutPeer\x12\x0b\n\x03rid\x18\x04 \x01(\x03\x12\x15\n\roptimizations\x18\x05 \x03(\x05\">\n\x11GetGroupInviteUrl\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"j\n\x0bInviteUsers\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12#\n\x05users\x18\x03 \x03(\x0b\x32\x14.structs.UserOutPeer\"\x8b\x01\n\x14SetMemberPermissions\x12$\n\x05group\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\"\n\x04user\x18\x02 \x01(\x0b\x32\x14.structs.UserOutPeer\x12)\n\x0bpermissions\x18\x03 \x01(\x0b\x32\x14.structs.Permissions\"\xc2\x01\n\x0bLoadMembers\x12$\n\x05group\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\r\n\x05limit\x18\x02 \x01(\x05\x12!\n\x04next\x18\x03 \x01(\x0b\x32\x13.structs.BytesValue\x12\x30\n\tcondition\x18\x04 \x01(\x0b\x32\x1d.structs.LoadMembersCondition\x12)\n\rfill_presence\x18\x05 \x01(\x0b\x32\x12.structs.BoolValue\"<\n\x14GetGroupMembersCount\x12$\n\x05group\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"W\n\x0fRemoveSinglePin\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x0c\n\x04\x64\x61te\x18\x03 \x01(\x03\"6\n\tRemovePin\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\"e\n\x0fRemoveUserAdmin\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\'\n\tuser_peer\x18\x02 \x01(\x0b\x32\x14.structs.UserOutPeer\" \n\x0fGetGroupPreview\x12\r\n\x05token\x18\x01 \x01(\t\"Q\n\x11TransferOwnership\x12)\n\ngroup_peer\x18\x01 \x01(\x0b\x32\x15.structs.GroupOutPeer\x12\x11\n\tnew_owner\x18\x02 \x01(\x05\"J\n\x14SetMemberCustomTitle\x12\x10\n\x08group_id\x18\x01 \x01(\x05\x12\x11\n\tmember_id\x18\x02 \x01(\x05\x12\r\n\x05title\x18\x03 \x01(\t\"\xf3\x01\n\x0b\x43reateGroup\x12\x0b\n\x03rid\x18\x01 \x01(\x03\x12\r\n\x05title\x18\x02 \x01(\t\x12#\n\x05users\x18\x03 \x03(\x0b\x32\x14.structs.UserOutPeer\x12$\n\ngroup_type\x18\x06 \x01(\x0e\x32\x10.enums.GroupType\x12\x30\n\roptimizations\x18\x07 \x03(\x0e\x32\x19.enums.UpdateOptimization\x12\"\n\x04nick\x18\x08 \x01(\x0b\x32\x14.structs.StringValue\x12\'\n\x0brestriction\x18\t \x01(\x0e\x32\x12.enums.Restriction\"]\n\x19\x43reateGroupWelcomeMessage\x12\x10\n\x08group_id\x18\x01 \x01(\x05\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12!\n\x07message\x18\x03 \x01(\x0b\x32\x10.structs.Message\"w\n\x0bGetMyGroups\x12%\n\x04mode\x18\x01 \x01(\x0e\x32\x13.enums.GetGroupModeB\x02\x18\x01\x12\x14\n\x08is_owner\x18\x02 \x01(\x08\x42\x02\x18\x01\x12+\n\x07\x66ilters\x18\x03 \x03(\x0b\x32\x1a.structs.GetMyGroupsFilter\"5\n\x0fGetMutualGroups\x12\"\n\x04peer\x18\x01 \x01(\x0b\x32\x14.structs.UserOutPeer\"8\n\x17GetGroupRecommendations\x12\x1d\n\x06source\x18\x01 \x01(\x0e\x32\r.enums.Sourceb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'requests.groups_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_JOINGROUP']._serialized_start=126
-  _globals['_JOINGROUP']._serialized_end=175
-  _globals['_JOINPUBLICGROUP']._serialized_start=177
-  _globals['_JOINPUBLICGROUP']._serialized_end=246
-  _globals['_LEAVEGROUP']._serialized_start=248
-  _globals['_LEAVEGROUP']._serialized_end=360
-  _globals['_GETFULLGROUP']._serialized_start=362
-  _globals['_GETFULLGROUP']._serialized_end=413
-  _globals['_PINMESSAGE']._serialized_start=415
-  _globals['_PINMESSAGE']._serialized_end=525
-  _globals['_EDITGROUPAVATAR']._serialized_start=528
-  _globals['_EDITGROUPAVATAR']._serialized_end=670
-  _globals['_LOADGROUPAVATARS']._serialized_start=672
-  _globals['_LOADGROUPAVATARS']._serialized_end=727
-  _globals['_REMOVEGROUPAVATAR']._serialized_start=730
-  _globals['_REMOVEGROUPAVATAR']._serialized_end=868
-  _globals['_EDITGROUPTITLE']._serialized_start=870
-  _globals['_EDITGROUPTITLE']._serialized_end=980
-  _globals['_EDITGROUPABOUT']._serialized_start=982
-  _globals['_EDITGROUPABOUT']._serialized_end=1092
-  _globals['_REVOKEINVITEURL']._serialized_start=1094
-  _globals['_REVOKEINVITEURL']._serialized_end=1154
-  _globals['_UNBANUSER']._serialized_start=1156
-  _globals['_UNBANUSER']._serialized_end=1269
-  _globals['_KICKUSER']._serialized_start=1271
-  _globals['_KICKUSER']._serialized_end=1396
-  _globals['_GETGROUPINVITEURL']._serialized_start=1398
-  _globals['_GETGROUPINVITEURL']._serialized_end=1460
-  _globals['_INVITEUSERS']._serialized_start=1462
-  _globals['_INVITEUSERS']._serialized_end=1568
-  _globals['_SETMEMBERPERMISSIONS']._serialized_start=1571
-  _globals['_SETMEMBERPERMISSIONS']._serialized_end=1710
-  _globals['_LOADMEMBERS']._serialized_start=1713
-  _globals['_LOADMEMBERS']._serialized_end=1843
-  _globals['_GETGROUPMEMBERSCOUNT']._serialized_start=1845
-  _globals['_GETGROUPMEMBERSCOUNT']._serialized_end=1905
-  _globals['_REMOVESINGLEPIN']._serialized_start=1907
-  _globals['_REMOVESINGLEPIN']._serialized_end=1994
-  _globals['_REMOVEPIN']._serialized_start=1996
-  _globals['_REMOVEPIN']._serialized_end=2050
-  _globals['_REMOVEUSERADMIN']._serialized_start=2052
-  _globals['_REMOVEUSERADMIN']._serialized_end=2153
-  _globals['_GETGROUPPREVIEW']._serialized_start=2155
-  _globals['_GETGROUPPREVIEW']._serialized_end=2187
+  _globals['_GETMYGROUPS'].fields_by_name['mode']._loaded_options = None
+  _globals['_GETMYGROUPS'].fields_by_name['mode']._serialized_options = b'\030\001'
+  _globals['_GETMYGROUPS'].fields_by_name['is_owner']._loaded_options = None
+  _globals['_GETMYGROUPS'].fields_by_name['is_owner']._serialized_options = b'\030\001'
+  _globals['_JOINGROUP']._serialized_start=164
+  _globals['_JOINGROUP']._serialized_end=213
+  _globals['_JOINPUBLICGROUP']._serialized_start=215
+  _globals['_JOINPUBLICGROUP']._serialized_end=284
+  _globals['_LEAVEGROUP']._serialized_start=286
+  _globals['_LEAVEGROUP']._serialized_end=398
+  _globals['_GETFULLGROUP']._serialized_start=400
+  _globals['_GETFULLGROUP']._serialized_end=451
+  _globals['_PINMESSAGE']._serialized_start=453
+  _globals['_PINMESSAGE']._serialized_end=563
+  _globals['_EDITGROUPAVATAR']._serialized_start=566
+  _globals['_EDITGROUPAVATAR']._serialized_end=708
+  _globals['_LOADGROUPAVATARS']._serialized_start=710
+  _globals['_LOADGROUPAVATARS']._serialized_end=765
+  _globals['_REMOVEGROUPAVATAR']._serialized_start=768
+  _globals['_REMOVEGROUPAVATAR']._serialized_end=906
+  _globals['_EDITGROUPTITLE']._serialized_start=908
+  _globals['_EDITGROUPTITLE']._serialized_end=1018
+  _globals['_EDITGROUPABOUT']._serialized_start=1020
+  _globals['_EDITGROUPABOUT']._serialized_end=1130
+  _globals['_REVOKEINVITEURL']._serialized_start=1132
+  _globals['_REVOKEINVITEURL']._serialized_end=1192
+  _globals['_UNBANUSER']._serialized_start=1194
+  _globals['_UNBANUSER']._serialized_end=1307
+  _globals['_KICKUSER']._serialized_start=1309
+  _globals['_KICKUSER']._serialized_end=1434
+  _globals['_GETGROUPINVITEURL']._serialized_start=1436
+  _globals['_GETGROUPINVITEURL']._serialized_end=1498
+  _globals['_INVITEUSERS']._serialized_start=1500
+  _globals['_INVITEUSERS']._serialized_end=1606
+  _globals['_SETMEMBERPERMISSIONS']._serialized_start=1609
+  _globals['_SETMEMBERPERMISSIONS']._serialized_end=1748
+  _globals['_LOADMEMBERS']._serialized_start=1751
+  _globals['_LOADMEMBERS']._serialized_end=1945
+  _globals['_GETGROUPMEMBERSCOUNT']._serialized_start=1947
+  _globals['_GETGROUPMEMBERSCOUNT']._serialized_end=2007
+  _globals['_REMOVESINGLEPIN']._serialized_start=2009
+  _globals['_REMOVESINGLEPIN']._serialized_end=2096
+  _globals['_REMOVEPIN']._serialized_start=2098
+  _globals['_REMOVEPIN']._serialized_end=2152
+  _globals['_REMOVEUSERADMIN']._serialized_start=2154
+  _globals['_REMOVEUSERADMIN']._serialized_end=2255
+  _globals['_GETGROUPPREVIEW']._serialized_start=2257
+  _globals['_GETGROUPPREVIEW']._serialized_end=2289
+  _globals['_TRANSFEROWNERSHIP']._serialized_start=2291
+  _globals['_TRANSFEROWNERSHIP']._serialized_end=2372
+  _globals['_SETMEMBERCUSTOMTITLE']._serialized_start=2374
+  _globals['_SETMEMBERCUSTOMTITLE']._serialized_end=2448
+  _globals['_CREATEGROUP']._serialized_start=2451
+  _globals['_CREATEGROUP']._serialized_end=2694
+  _globals['_CREATEGROUPWELCOMEMESSAGE']._serialized_start=2696
+  _globals['_CREATEGROUPWELCOMEMESSAGE']._serialized_end=2789
+  _globals['_GETMYGROUPS']._serialized_start=2791
+  _globals['_GETMYGROUPS']._serialized_end=2910
+  _globals['_GETMUTUALGROUPS']._serialized_start=2912
+  _globals['_GETMUTUALGROUPS']._serialized_end=2965
+  _globals['_GETGROUPRECOMMENDATIONS']._serialized_start=2967
+  _globals['_GETGROUPRECOMMENDATIONS']._serialized_end=3023
 # @@protoc_insertion_point(module_scope)

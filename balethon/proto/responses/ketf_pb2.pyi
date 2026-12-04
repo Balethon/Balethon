@@ -11,3 +11,9 @@ class SendInlineCallback(_message.Message):
     ANSWER_FIELD_NUMBER: _ClassVar[int]
     answer: _ketf_pb2.InlineCallbackAnswer
     def __init__(self, answer: _Optional[_Union[_ketf_pb2.InlineCallbackAnswer, _Mapping]] = ...) -> None: ...
+
+class GetBotInfo(_message.Message):
+    __slots__ = ("bot_info",)
+    BOT_INFO_FIELD_NUMBER: _ClassVar[int]
+    bot_info: _ketf_pb2.BotInfo
+    def __init__(self, bot_info: _Optional[_Union[_ketf_pb2.BotInfo, _Mapping]] = ...) -> None: ...

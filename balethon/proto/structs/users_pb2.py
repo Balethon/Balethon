@@ -28,29 +28,69 @@ from ..structs import peers_pb2 as structs_dot_peers__pb2
 from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13structs/users.proto\x12\x07structs\x1a\x19structs/collections.proto\x1a\x13structs/files.proto\x1a\x13structs/peers.proto\x1a\x0b\x65nums.proto\"N\n\nIntroPhoto\x12!\n\x05thumb\x18\x01 \x01(\x0b\x32\x12.structs.FastThumb\x12\r\n\x05width\x18\x02 \x01(\x05\x12\x0e\n\x06height\x18\x03 \x01(\x05\"L\n\x08IntroGif\x12!\n\x05thumb\x18\x01 \x01(\x0b\x32\x12.structs.FastThumb\x12\r\n\x05width\x18\x02 \x01(\x05\x12\x0e\n\x06height\x18\x03 \x01(\x05\"g\n\x08MediaExt\x12&\n\tintro_gif\x18\x01 \x01(\x0b\x32\x11.structs.IntroGifH\x00\x12*\n\x0bintro_photo\x18\x02 \x01(\x0b\x32\x13.structs.IntroPhotoH\x00\x42\x07\n\x05trait\"\x9b\x01\n\nIntroMedia\x12,\n\rfile_location\x18\x01 \x01(\x0b\x32\x15.structs.FileLocation\x12\x11\n\tfile_size\x18\x02 \x01(\x05\x12\x11\n\tmime_type\x18\x03 \x01(\t\x12\x11\n\tfile_name\x18\x04 \x01(\t\x12&\n\x0bmedia_extra\x18\x05 \x01(\x0b\x32\x11.structs.MediaExt\"V\n\x0cIntroMessage\x12\"\n\x04text\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\x12\"\n\x05media\x18\x02 \x01(\x0b\x32\x13.structs.IntroMedia\"\xd4\x01\n\x05Intro\x12\"\n\x04text\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\x12,\n\rfile_location\x18\x02 \x01(\x0b\x32\x15.structs.FileLocation\x12\r\n\x05width\x18\x03 \x01(\x05\x12\x0e\n\x06height\x18\x04 \x01(\x05\x12\x11\n\tfile_size\x18\x05 \x01(\x05\x12\x11\n\tmime_type\x18\x06 \x01(\t\x12\x11\n\tfile_name\x18\x07 \x01(\t\x12!\n\x05thumb\x18\x08 \x01(\x0b\x32\x12.structs.FastThumb\"\xe7\x01\n\tBotExInfo\x12.\n\x10\x62ot_active_users\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\x12-\n\x11has_main_mini_app\x18\x02 \x01(\x0b\x32\x12.structs.BoolValue\x12\x1d\n\x05intro\x18\x03 \x01(\x0b\x32\x0e.structs.Intro\x12,\n\rintro_message\x18\x04 \x01(\x0b\x32\x15.structs.IntroMessage\x12.\n\x12has_timche_profile\x18\x05 \x01(\x0b\x32\x12.structs.BoolValue\"\xfd\x02\n\x04User\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x13\n\x0b\x61\x63\x63\x65ss_hash\x18\x02 \x01(\x03\x12\x0c\n\x04name\x18\x03 \x01(\t\x12(\n\nlocal_name\x18\x04 \x01(\x0b\x32\x14.structs.StringValue\x12\x17\n\x03sex\x18\x05 \x01(\x0e\x32\n.enums.Sex\x12\x1f\n\x06\x61vatar\x18\x06 \x01(\x0b\x32\x0f.structs.Avatar\x12\"\n\x06is_bot\x18\x07 \x01(\x0b\x32\x12.structs.BoolValue\x12\"\n\x04nick\x18\t \x01(\x0b\x32\x14.structs.StringValue\x12&\n\nis_deleted\x18\x10 \x01(\x0b\x32\x12.structs.BoolValue\x12\'\n\ncreated_at\x18\x13 \x01(\x0b\x32\x13.structs.Int64Value\x12 \n\x07\x65x_info\x18\x14 \x01(\x0b\x32\x0f.structs.ExInfo\x12\'\n\x0b\x62ot_ex_info\x18\x15 \x01(\x0b\x32\x12.structs.BotExInfo\"I\n\rPhoneToImport\x12\x14\n\x0cphone_number\x18\x01 \x01(\x03\x12\"\n\x04name\x18\x02 \x01(\x0b\x32\x14.structs.StringValueb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13structs/users.proto\x12\x07structs\x1a\x19structs/collections.proto\x1a\x13structs/files.proto\x1a\x13structs/peers.proto\x1a\x0b\x65nums.proto\"Y\n\nUserOnline\x12\"\n\x04peer\x18\x01 \x01(\x0b\x32\x14.structs.UserOutPeer\x12\'\n\nexpires_at\x18\x02 \x01(\x0b\x32\x13.structs.Int64Value\"\xc6\x01\n\x0bUserOffline\x12\"\n\x04peer\x18\x01 \x01(\x0b\x32\x14.structs.UserOutPeer\x12\x32\n\x16user_last_seen_unknown\x18\x02 \x01(\x0b\x32\x12.structs.BoolValue\x12!\n\x04\x64\x61te\x18\x03 \x01(\x0b\x32\x13.structs.Int64Value\x12<\n\x17unknown_last_seen_value\x18\x04 \x01(\x0e\x32\x1b.enums.UnknownLastSeenValue\"d\n\x0cUserPresence\x12(\n\x0buser_online\x18\x01 \x01(\x0b\x32\x13.structs.UserOnline\x12*\n\x0cuser_offline\x18\x02 \x01(\x0b\x32\x14.structs.UserOffline\"N\n\nIntroPhoto\x12!\n\x05thumb\x18\x01 \x01(\x0b\x32\x12.structs.FastThumb\x12\r\n\x05width\x18\x02 \x01(\x05\x12\x0e\n\x06height\x18\x03 \x01(\x05\"L\n\x08IntroGif\x12!\n\x05thumb\x18\x01 \x01(\x0b\x32\x12.structs.FastThumb\x12\r\n\x05width\x18\x02 \x01(\x05\x12\x0e\n\x06height\x18\x03 \x01(\x05\"g\n\x08MediaExt\x12&\n\tintro_gif\x18\x01 \x01(\x0b\x32\x11.structs.IntroGifH\x00\x12*\n\x0bintro_photo\x18\x02 \x01(\x0b\x32\x13.structs.IntroPhotoH\x00\x42\x07\n\x05trait\"\x9b\x01\n\nIntroMedia\x12,\n\rfile_location\x18\x01 \x01(\x0b\x32\x15.structs.FileLocation\x12\x11\n\tfile_size\x18\x02 \x01(\x05\x12\x11\n\tmime_type\x18\x03 \x01(\t\x12\x11\n\tfile_name\x18\x04 \x01(\t\x12&\n\x0bmedia_extra\x18\x05 \x01(\x0b\x32\x11.structs.MediaExt\"V\n\x0cIntroMessage\x12\"\n\x04text\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\x12\"\n\x05media\x18\x02 \x01(\x0b\x32\x13.structs.IntroMedia\"\xd4\x01\n\x05Intro\x12\"\n\x04text\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\x12,\n\rfile_location\x18\x02 \x01(\x0b\x32\x15.structs.FileLocation\x12\r\n\x05width\x18\x03 \x01(\x05\x12\x0e\n\x06height\x18\x04 \x01(\x05\x12\x11\n\tfile_size\x18\x05 \x01(\x05\x12\x11\n\tmime_type\x18\x06 \x01(\t\x12\x11\n\tfile_name\x18\x07 \x01(\t\x12!\n\x05thumb\x18\x08 \x01(\x0b\x32\x12.structs.FastThumb\"5\n\x08StartBot\x12)\n\x0bstart_param\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\"e\n\x0bOpenMiniapp\x12(\n\nshort_name\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\x12,\n\x0estartapp_param\x18\x02 \x01(\x0b\x32\x14.structs.StringValue\"a\n\rServiceAction\x12$\n\tstart_bot\x18\x01 \x01(\x0b\x32\x11.structs.StartBot\x12*\n\x0copen_miniapp\x18\x02 \x01(\x0b\x32\x14.structs.OpenMiniapp\"\x85\x01\n\x07Service\x12\n\n\x02id\x18\x01 \x01(\x03\x12\x0c\n\x04name\x18\x02 \x01(\t\x12#\n\x04icon\x18\x04 \x01(\x0b\x32\x15.structs.FileLocation\x12\x13\n\x0bis_shortcut\x18\x05 \x01(\x08\x12&\n\x06\x61\x63tion\x18\x06 \x01(\x0b\x32\x16.structs.ServiceAction\"\xca\x02\n\tBotExInfo\x12.\n\x10\x62ot_active_users\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\x12-\n\x11has_main_mini_app\x18\x02 \x01(\x0b\x32\x12.structs.BoolValue\x12!\n\x05intro\x18\x03 \x01(\x0b\x32\x0e.structs.IntroB\x02\x18\x01\x12,\n\rintro_message\x18\x04 \x01(\x0b\x32\x15.structs.IntroMessage\x12.\n\x12has_timche_profile\x18\x05 \x01(\x0b\x32\x12.structs.BoolValue\x12\x1b\n\x13has_multiple_topics\x18\x06 \x01(\x08\x12\x1c\n\x14\x61llow_topic_creation\x18\x07 \x01(\x08\x12\"\n\x08services\x18\x08 \x03(\x0b\x32\x10.structs.Service\"\xfc\x01\n\rContactRecord\x12 \n\x04type\x18\x01 \x01(\x0e\x32\x12.enums.ContactType\x12*\n\x0cstring_value\x18\x02 \x01(\x0b\x32\x14.structs.StringValue\x12\'\n\nlong_value\x18\x03 \x01(\x0b\x32\x13.structs.Int64Value\x12#\n\x05title\x18\x04 \x01(\x0b\x32\x14.structs.StringValue\x12&\n\x08subtitle\x18\x05 \x01(\x0b\x32\x14.structs.StringValue\x12\'\n\ttype_spec\x18\x06 \x01(\x0b\x32\x14.structs.StringValue\"_\n\nBotCommand\x12\x15\n\rslash_command\x18\x01 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x02 \x01(\t\x12%\n\x07loc_key\x18\x03 \x01(\x0b\x32\x14.structs.StringValue\"\xe0\x04\n\x04User\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x13\n\x0b\x61\x63\x63\x65ss_hash\x18\x02 \x01(\x03\x12\x0c\n\x04name\x18\x03 \x01(\t\x12(\n\nlocal_name\x18\x04 \x01(\x0b\x32\x14.structs.StringValue\x12\x17\n\x03sex\x18\x05 \x01(\x0e\x32\n.enums.Sex\x12\x1f\n\x06\x61vatar\x18\x06 \x01(\x0b\x32\x0f.structs.Avatar\x12\"\n\x06is_bot\x18\x07 \x01(\x0b\x32\x12.structs.BoolValue\x12\"\n\x04nick\x18\t \x01(\x0b\x32\x14.structs.StringValue\x12#\n\x03\x65xt\x18\x0e \x03(\x0b\x32\x16.structs.User.ExtEntry\x12*\n\rstate_version\x18\x0f \x01(\x0b\x32\x13.structs.Int64Value\x12&\n\nis_deleted\x18\x10 \x01(\x0b\x32\x12.structs.BoolValue\x12,\n\x0c\x63ontact_info\x18\x11 \x03(\x0b\x32\x16.structs.ContactRecord\x12#\n\tpuppeteer\x18\x12 \x01(\x0e\x32\x10.enums.Puppeteer\x12\'\n\ncreated_at\x18\x13 \x01(\x0b\x32\x13.structs.Int64Value\x12 \n\x07\x65x_info\x18\x14 \x01(\x0b\x32\x0f.structs.ExInfo\x12\'\n\x0b\x62ot_ex_info\x18\x15 \x01(\x0b\x32\x12.structs.BotExInfo\x1a=\n\x08\x45xtEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12 \n\x05value\x18\x02 \x01(\x0b\x32\x11.structs.RawValue:\x02\x38\x01\"\xf1\x07\n\x08\x46ullUser\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x13\n\x0b\x61\x63\x63\x65ss_hash\x18\x02 \x01(\x03\x12\x0c\n\x04name\x18\x03 \x01(\t\x12(\n\nlocal_name\x18\x04 \x01(\x0b\x32\x14.structs.StringValue\x12\"\n\x04nick\x18\x05 \x01(\x0b\x32\x14.structs.StringValue\x12\x1f\n\x06\x61vatar\x18\x06 \x01(\x0b\x32\x0f.structs.Avatar\x12#\n\x05\x61\x62out\x18\x07 \x01(\x0b\x32\x14.structs.StringValue\x12,\n\x0c\x63ontact_info\x18\x08 \x03(\x0b\x32\x16.structs.ContactRecord\x12\"\n\x06is_bot\x18\t \x01(\x0b\x32\x12.structs.BoolValue\x12\x17\n\x03sex\x18\n \x01(\x0e\x32\n.enums.Sex\x12 \n\x07\x65x_info\x18\x0b \x01(\x0b\x32\x0f.structs.ExInfo\x12)\n\x0c\x62ot_commands\x18\x0c \x03(\x0b\x32\x13.structs.BotCommand\x12&\n\nis_blocked\x18\r \x01(\x0b\x32\x12.structs.BoolValue\x12&\n\nis_deleted\x18\x0e \x01(\x0b\x32\x12.structs.BoolValue\x12&\n\nis_contact\x18\x0f \x01(\x0b\x32\x12.structs.BoolValue\x12\'\n\x03\x65xt\x18\x10 \x03(\x0b\x32\x1a.structs.FullUser.ExtEntry\x12\x1b\n\x13preferred_languages\x18\x11 \x03(\t\x12\'\n\ttime_zone\x18\x12 \x01(\x0b\x32\x14.structs.StringValue\x12\x32\n\x14\x64\x65\x66\x61ult_bank_account\x18\x13 \x01(\x0b\x32\x14.structs.StringValue\x12\x31\n\x13\x64\x65\x66\x61ult_card_number\x18\x14 \x01(\x0b\x32\x14.structs.StringValue\x12#\n\tpuppeteer\x18\x15 \x01(\x0e\x32\x10.enums.Puppeteer\x12\'\n\ncreated_at\x18\x16 \x01(\x0b\x32\x13.structs.Int64Value\x12/\n\x10privacy_bar_mode\x18\x17 \x01(\x0e\x32\x15.enums.PrivacyBarMode\x12\x35\n\x19privacy_allowed_to_invite\x18\x18 \x01(\x0b\x32\x12.structs.BoolValue\x12\'\n\x0b\x62ot_ex_info\x18\x19 \x01(\x0b\x32\x12.structs.BotExInfo\x1a=\n\x08\x45xtEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12 \n\x05value\x18\x02 \x01(\x0b\x32\x11.structs.RawValue:\x02\x38\x01\"\x85\x06\n\x0e\x46ullUserLegacy\x12\n\n\x02id\x18\x01 \x01(\x05\x12,\n\x0c\x63ontact_info\x18\x02 \x03(\x0b\x32\x16.structs.ContactRecord\x12#\n\x05\x61\x62out\x18\x03 \x01(\x0b\x32\x14.structs.StringValue\x12\x1b\n\x13preferred_languages\x18\x04 \x03(\t\x12\'\n\ttime_zone\x18\x05 \x01(\x0b\x32\x14.structs.StringValue\x12)\n\x0c\x62ot_commands\x18\x06 \x03(\x0b\x32\x13.structs.BotCommand\x12-\n\x03\x65xt\x18\x07 \x03(\x0b\x32 .structs.FullUserLegacy.ExtEntry\x12&\n\nis_blocked\x18\x08 \x01(\x0b\x32\x12.structs.BoolValue\x12 \n\x07\x65x_info\x18\t \x01(\x0b\x32\x0f.structs.ExInfo\x12\x32\n\x14\x64\x65\x66\x61ult_bank_account\x18\n \x01(\x0b\x32\x14.structs.StringValue\x12\x31\n\x13\x64\x65\x66\x61ult_card_number\x18\x0b \x01(\x0b\x32\x14.structs.StringValue\x12&\n\nis_deleted\x18\x0c \x01(\x0b\x32\x12.structs.BoolValue\x12&\n\nis_contact\x18\r \x01(\x0b\x32\x12.structs.BoolValue\x12#\n\tpuppeteer\x18\x0e \x01(\x0e\x32\x10.enums.Puppeteer\x12\'\n\ncreated_at\x18\x0f \x01(\x0b\x32\x13.structs.Int64Value\x12/\n\x10privacy_bar_mode\x18\x10 \x01(\x0e\x32\x15.enums.PrivacyBarMode\x12\x35\n\x19privacy_allowed_to_invite\x18\x11 \x01(\x0b\x32\x12.structs.BoolValue\x1a=\n\x08\x45xtEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12 \n\x05value\x18\x02 \x01(\x0b\x32\x11.structs.RawValue:\x02\x38\x01\"I\n\rPhoneToImport\x12\x14\n\x0cphone_number\x18\x01 \x01(\x03\x12\"\n\x04name\x18\x02 \x01(\x0b\x32\x14.structs.StringValue\"\x9d\x01\n\x07Privacy\x12,\n\x0einvite_privacy\x18\x01 \x01(\x0e\x32\x14.enums.PrivacyStatus\x12.\n\x10presence_privacy\x18\x02 \x01(\x0e\x32\x14.enums.PrivacyStatus\x12\x34\n\x16money_transfer_privacy\x18\x03 \x01(\x0e\x32\x14.enums.PrivacyStatus\"6\n\nUserCardNo\x12\x0f\n\x07user_id\x18\x01 \x01(\x05\x12\x17\n\x0f\x64\x65\x66\x61ult_card_no\x18\x02 \x01(\tb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'structs.users_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_INTROPHOTO']._serialized_start=114
-  _globals['_INTROPHOTO']._serialized_end=192
-  _globals['_INTROGIF']._serialized_start=194
-  _globals['_INTROGIF']._serialized_end=270
-  _globals['_MEDIAEXT']._serialized_start=272
-  _globals['_MEDIAEXT']._serialized_end=375
-  _globals['_INTROMEDIA']._serialized_start=378
-  _globals['_INTROMEDIA']._serialized_end=533
-  _globals['_INTROMESSAGE']._serialized_start=535
-  _globals['_INTROMESSAGE']._serialized_end=621
-  _globals['_INTRO']._serialized_start=624
-  _globals['_INTRO']._serialized_end=836
-  _globals['_BOTEXINFO']._serialized_start=839
-  _globals['_BOTEXINFO']._serialized_end=1070
-  _globals['_USER']._serialized_start=1073
-  _globals['_USER']._serialized_end=1454
-  _globals['_PHONETOIMPORT']._serialized_start=1456
-  _globals['_PHONETOIMPORT']._serialized_end=1529
+  _globals['_BOTEXINFO'].fields_by_name['intro']._loaded_options = None
+  _globals['_BOTEXINFO'].fields_by_name['intro']._serialized_options = b'\030\001'
+  _globals['_USER_EXTENTRY']._loaded_options = None
+  _globals['_USER_EXTENTRY']._serialized_options = b'8\001'
+  _globals['_FULLUSER_EXTENTRY']._loaded_options = None
+  _globals['_FULLUSER_EXTENTRY']._serialized_options = b'8\001'
+  _globals['_FULLUSERLEGACY_EXTENTRY']._loaded_options = None
+  _globals['_FULLUSERLEGACY_EXTENTRY']._serialized_options = b'8\001'
+  _globals['_USERONLINE']._serialized_start=114
+  _globals['_USERONLINE']._serialized_end=203
+  _globals['_USEROFFLINE']._serialized_start=206
+  _globals['_USEROFFLINE']._serialized_end=404
+  _globals['_USERPRESENCE']._serialized_start=406
+  _globals['_USERPRESENCE']._serialized_end=506
+  _globals['_INTROPHOTO']._serialized_start=508
+  _globals['_INTROPHOTO']._serialized_end=586
+  _globals['_INTROGIF']._serialized_start=588
+  _globals['_INTROGIF']._serialized_end=664
+  _globals['_MEDIAEXT']._serialized_start=666
+  _globals['_MEDIAEXT']._serialized_end=769
+  _globals['_INTROMEDIA']._serialized_start=772
+  _globals['_INTROMEDIA']._serialized_end=927
+  _globals['_INTROMESSAGE']._serialized_start=929
+  _globals['_INTROMESSAGE']._serialized_end=1015
+  _globals['_INTRO']._serialized_start=1018
+  _globals['_INTRO']._serialized_end=1230
+  _globals['_STARTBOT']._serialized_start=1232
+  _globals['_STARTBOT']._serialized_end=1285
+  _globals['_OPENMINIAPP']._serialized_start=1287
+  _globals['_OPENMINIAPP']._serialized_end=1388
+  _globals['_SERVICEACTION']._serialized_start=1390
+  _globals['_SERVICEACTION']._serialized_end=1487
+  _globals['_SERVICE']._serialized_start=1490
+  _globals['_SERVICE']._serialized_end=1623
+  _globals['_BOTEXINFO']._serialized_start=1626
+  _globals['_BOTEXINFO']._serialized_end=1956
+  _globals['_CONTACTRECORD']._serialized_start=1959
+  _globals['_CONTACTRECORD']._serialized_end=2211
+  _globals['_BOTCOMMAND']._serialized_start=2213
+  _globals['_BOTCOMMAND']._serialized_end=2308
+  _globals['_USER']._serialized_start=2311
+  _globals['_USER']._serialized_end=2919
+  _globals['_USER_EXTENTRY']._serialized_start=2858
+  _globals['_USER_EXTENTRY']._serialized_end=2919
+  _globals['_FULLUSER']._serialized_start=2922
+  _globals['_FULLUSER']._serialized_end=3931
+  _globals['_FULLUSER_EXTENTRY']._serialized_start=2858
+  _globals['_FULLUSER_EXTENTRY']._serialized_end=2919
+  _globals['_FULLUSERLEGACY']._serialized_start=3934
+  _globals['_FULLUSERLEGACY']._serialized_end=4707
+  _globals['_FULLUSERLEGACY_EXTENTRY']._serialized_start=2858
+  _globals['_FULLUSERLEGACY_EXTENTRY']._serialized_end=2919
+  _globals['_PHONETOIMPORT']._serialized_start=4709
+  _globals['_PHONETOIMPORT']._serialized_end=4782
+  _globals['_PRIVACY']._serialized_start=4785
+  _globals['_PRIVACY']._serialized_end=4942
+  _globals['_USERCARDNO']._serialized_start=4944
+  _globals['_USERCARDNO']._serialized_end=4998
 # @@protoc_insertion_point(module_scope)

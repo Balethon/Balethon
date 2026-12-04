@@ -29,7 +29,7 @@ from ..structs import users_pb2 as structs_dot_users__pb2
 from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14requests/users.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x19structs/collections.proto\x1a\x13structs/files.proto\x1a\x13structs/users.proto\x1a\x0b\x65nums.proto\"\x18\n\x08\x45\x64itName\x12\x0c\n\x04name\x18\x01 \x01(\t\"0\n\tEditAbout\x12#\n\x05\x61\x62out\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\"1\n\x0bLoadAvatars\x12\"\n\x04peer\x18\x01 \x01(\x0b\x32\x14.structs.UserOutPeer\":\n\nEditAvatar\x12,\n\rfile_location\x18\x01 \x01(\x0b\x32\x15.structs.FileLocation\"6\n\x0cRemoveAvatar\x12&\n\tavatar_id\x18\x01 \x01(\x0b\x32\x13.structs.Int64Value\"5\n\tLoadUsers\x12(\n\nuser_peers\x18\x01 \x03(\x0b\x32\x14.structs.UserOutPeer\"9\n\rLoadFullUsers\x12(\n\nuser_peers\x18\x01 \x03(\x0b\x32\x14.structs.UserOutPeer\"8\n\x0eSearchContacts\x12\x0f\n\x07request\x18\x01 \x01(\t\x12\x15\n\roptimizations\x18\x02 \x03(\x05\"j\n\x0eImportContacts\x12&\n\x06phones\x18\x01 \x03(\x0b\x32\x16.structs.PhoneToImport\x12\x30\n\roptimizations\x18\x03 \x03(\x0e\x32\x19.enums.UpdateOptimizationb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14requests/users.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x19structs/collections.proto\x1a\x13structs/files.proto\x1a\x13structs/users.proto\x1a\x0b\x65nums.proto\"\x18\n\x08\x45\x64itName\x12\x0c\n\x04name\x18\x01 \x01(\t\"0\n\tEditAbout\x12#\n\x05\x61\x62out\x18\x01 \x01(\x0b\x32\x14.structs.StringValue\"1\n\x0bLoadAvatars\x12\"\n\x04peer\x18\x01 \x01(\x0b\x32\x14.structs.UserOutPeer\":\n\nEditAvatar\x12,\n\rfile_location\x18\x01 \x01(\x0b\x32\x15.structs.FileLocation\"\"\n\x07\x45\x64itSex\x12\x17\n\x03sex\x18\x01 \x01(\x0e\x32\n.enums.Sex\"6\n\x0cRemoveAvatar\x12&\n\tavatar_id\x18\x01 \x01(\x0b\x32\x13.structs.Int64Value\"5\n\tLoadUsers\x12(\n\nuser_peers\x18\x01 \x03(\x0b\x32\x14.structs.UserOutPeer\"9\n\rLoadFullUsers\x12(\n\nuser_peers\x18\x01 \x03(\x0b\x32\x14.structs.UserOutPeer\"S\n\x0eSearchContacts\x12\x0f\n\x07request\x18\x01 \x01(\t\x12\x30\n\roptimizations\x18\x02 \x03(\x0e\x32\x19.enums.UpdateOptimization\"j\n\x0eImportContacts\x12&\n\x06phones\x18\x01 \x03(\x0b\x32\x16.structs.PhoneToImport\x12\x30\n\roptimizations\x18\x03 \x03(\x0e\x32\x19.enums.UpdateOptimization\"1\n\x0bGetFullUser\x12\"\n\x04peer\x18\x01 \x01(\x0b\x32\x14.structs.UserOutPeer\"o\n\x14SetUserPrivacyStatus\x12\x0f\n\x07user_id\x18\x01 \x01(\x05\x12 \n\x04type\x18\x02 \x01(\x0e\x32\x12.enums.PrivacyType\x12$\n\x06status\x18\x03 \x01(\x0e\x32\x14.enums.PrivacyStatus\"%\n\x12GetUserFullPrivacy\x12\x0f\n\x07user_id\x18\x01 \x01(\x05\"I\n\x14GetUserPrivacyStatus\x12\x0f\n\x07user_id\x18\x01 \x01(\x05\x12 \n\x04type\x18\x02 \x01(\x0e\x32\x12.enums.PrivacyType\",\n\x19GetUsersDefaultCardNumber\x12\x0f\n\x07user_id\x18\x01 \x03(\x05\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -44,14 +44,26 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_LOADAVATARS']._serialized_end=262
   _globals['_EDITAVATAR']._serialized_start=264
   _globals['_EDITAVATAR']._serialized_end=322
-  _globals['_REMOVEAVATAR']._serialized_start=324
-  _globals['_REMOVEAVATAR']._serialized_end=378
-  _globals['_LOADUSERS']._serialized_start=380
-  _globals['_LOADUSERS']._serialized_end=433
-  _globals['_LOADFULLUSERS']._serialized_start=435
-  _globals['_LOADFULLUSERS']._serialized_end=492
-  _globals['_SEARCHCONTACTS']._serialized_start=494
-  _globals['_SEARCHCONTACTS']._serialized_end=550
-  _globals['_IMPORTCONTACTS']._serialized_start=552
-  _globals['_IMPORTCONTACTS']._serialized_end=658
+  _globals['_EDITSEX']._serialized_start=324
+  _globals['_EDITSEX']._serialized_end=358
+  _globals['_REMOVEAVATAR']._serialized_start=360
+  _globals['_REMOVEAVATAR']._serialized_end=414
+  _globals['_LOADUSERS']._serialized_start=416
+  _globals['_LOADUSERS']._serialized_end=469
+  _globals['_LOADFULLUSERS']._serialized_start=471
+  _globals['_LOADFULLUSERS']._serialized_end=528
+  _globals['_SEARCHCONTACTS']._serialized_start=530
+  _globals['_SEARCHCONTACTS']._serialized_end=613
+  _globals['_IMPORTCONTACTS']._serialized_start=615
+  _globals['_IMPORTCONTACTS']._serialized_end=721
+  _globals['_GETFULLUSER']._serialized_start=723
+  _globals['_GETFULLUSER']._serialized_end=772
+  _globals['_SETUSERPRIVACYSTATUS']._serialized_start=774
+  _globals['_SETUSERPRIVACYSTATUS']._serialized_end=885
+  _globals['_GETUSERFULLPRIVACY']._serialized_start=887
+  _globals['_GETUSERFULLPRIVACY']._serialized_end=924
+  _globals['_GETUSERPRIVACYSTATUS']._serialized_start=926
+  _globals['_GETUSERPRIVACYSTATUS']._serialized_end=999
+  _globals['_GETUSERSDEFAULTCARDNUMBER']._serialized_start=1001
+  _globals['_GETUSERSDEFAULTCARDNUMBER']._serialized_end=1045
 # @@protoc_insertion_point(module_scope)

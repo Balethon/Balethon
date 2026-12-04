@@ -22,16 +22,24 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from ..structs import collections_pb2 as structs_dot_collections__pb2
+from ..structs import files_pb2 as structs_dot_files__pb2
 from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x12structs/ketf.proto\x12\x07structs\x1a\x0b\x65nums.proto\"S\n\x14InlineCallbackAnswer\x12\x0c\n\x04text\x18\x01 \x01(\t\x12-\n\x04type\x18\x02 \x01(\x0e\x32\x1f.enums.InlineCallbackAnswerTypeb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x12structs/ketf.proto\x12\x07structs\x1a\x19structs/collections.proto\x1a\x13structs/files.proto\x1a\x0b\x65nums.proto\"S\n\x14InlineCallbackAnswer\x12\x0c\n\x04text\x18\x01 \x01(\t\x12-\n\x04type\x18\x02 \x01(\x0e\x32\x1f.enums.InlineCallbackAnswerType\"H\n\nInlineMode\x12\x0f\n\x07\x65nabled\x18\x01 \x01(\x08\x12)\n\x0bplaceholder\x18\x02 \x01(\x0b\x32\x14.structs.StringValue\"t\n\x06WebApp\x12\x0b\n\x03url\x18\x01 \x01(\t\x12\x12\n\nshort_name\x18\x02 \x01(\t\x12\r\n\x05title\x18\x03 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x04 \x01(\t\x12%\n\x05image\x18\x05 \x01(\x0b\x32\x16.structs.ImageLocation\"U\n\x07\x42otInfo\x12 \n\x07web_app\x18\x02 \x03(\x0b\x32\x0f.structs.WebApp\x12(\n\x0binline_mode\x18\x03 \x01(\x0b\x32\x13.structs.InlineModeb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'structs.ketf_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_INLINECALLBACKANSWER']._serialized_start=44
-  _globals['_INLINECALLBACKANSWER']._serialized_end=127
+  _globals['_INLINECALLBACKANSWER']._serialized_start=92
+  _globals['_INLINECALLBACKANSWER']._serialized_end=175
+  _globals['_INLINEMODE']._serialized_start=177
+  _globals['_INLINEMODE']._serialized_end=249
+  _globals['_WEBAPP']._serialized_start=251
+  _globals['_WEBAPP']._serialized_end=367
+  _globals['_BOTINFO']._serialized_start=369
+  _globals['_BOTINFO']._serialized_end=454
 # @@protoc_insertion_point(module_scope)

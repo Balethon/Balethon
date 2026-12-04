@@ -336,3 +336,31 @@ class MessageOutReference(_message.Message):
     seq: _collections_pb2.Int64Value
     story: StoryReference
     def __init__(self, peer: _Optional[_Union[_peers_pb2.OutPeer, _Mapping]] = ..., rid: _Optional[int] = ..., date: _Optional[_Union[_collections_pb2.Int64Value, _Mapping]] = ..., seq: _Optional[_Union[_collections_pb2.Int64Value, _Mapping]] = ..., story: _Optional[_Union[StoryReference, _Mapping]] = ...) -> None: ...
+
+class GroupWelcomeMessage(_message.Message):
+    __slots__ = ("rid", "created_at", "message")
+    RID_FIELD_NUMBER: _ClassVar[int]
+    CREATED_AT_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    rid: int
+    created_at: int
+    message: Message
+    def __init__(self, rid: _Optional[int] = ..., created_at: _Optional[int] = ..., message: _Optional[_Union[Message, _Mapping]] = ...) -> None: ...
+
+class CategoryInfo(_message.Message):
+    __slots__ = ("id", "title", "hashtags")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    HASHTAGS_FIELD_NUMBER: _ClassVar[int]
+    id: int
+    title: str
+    hashtags: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, id: _Optional[int] = ..., title: _Optional[str] = ..., hashtags: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class MessageCategory(_message.Message):
+    __slots__ = ("category_info", "search_params")
+    CATEGORY_INFO_FIELD_NUMBER: _ClassVar[int]
+    SEARCH_PARAMS_FIELD_NUMBER: _ClassVar[int]
+    category_info: CategoryInfo
+    search_params: bytes
+    def __init__(self, category_info: _Optional[_Union[CategoryInfo, _Mapping]] = ..., search_params: _Optional[bytes] = ...) -> None: ...

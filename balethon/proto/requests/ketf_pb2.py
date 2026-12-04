@@ -27,7 +27,7 @@ from ..structs import messaging_pb2 as structs_dot_messaging__pb2
 from ..structs import collections_pb2 as structs_dot_collections__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13requests/ketf.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x17structs/messaging.proto\x1a\x19structs/collections.proto\"\x7f\n\x12SendInlineCallback\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12&\n\nmessage_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\x12\"\n\x04\x64\x61ta\x18\x03 \x01(\x0b\x32\x14.structs.StringValueb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13requests/ketf.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x17structs/messaging.proto\x1a\x19structs/collections.proto\"\x7f\n\x12SendInlineCallback\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12&\n\nmessage_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\x12\"\n\x04\x64\x61ta\x18\x03 \x01(\x0b\x32\x14.structs.StringValue\"!\n\nGetBotInfo\x12\x13\n\x0b\x62ot_user_id\x18\x01 \x01(\x05\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -36,4 +36,6 @@ if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_SENDINLINECALLBACK']._serialized_start=106
   _globals['_SENDINLINECALLBACK']._serialized_end=233
+  _globals['_GETBOTINFO']._serialized_start=235
+  _globals['_GETBOTINFO']._serialized_end=268
 # @@protoc_insertion_point(module_scope)
