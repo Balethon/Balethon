@@ -20,6 +20,9 @@ class User(Object):
             last_name: str = None,
             language_code: str = None,
             is_bot: bool = None,
+            has_main_web_app: bool = None,
+            has_topics_enabled: bool = None,
+            allows_users_to_create_topics: bool = None,
             **kwargs
     ):
         super().__init__(**kwargs)
@@ -29,6 +32,9 @@ class User(Object):
         self.last_name: str = last_name
         self.language_code: str = language_code
         self.is_bot: bool = is_bot
+        self.has_main_web_app: bool = has_main_web_app
+        self.has_topics_enabled: bool = has_topics_enabled
+        self.allows_users_to_create_topics: bool = allows_users_to_create_topics
 
     def mention(self, text=None):
         text = text or self.full_name
