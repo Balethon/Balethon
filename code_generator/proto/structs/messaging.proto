@@ -63,6 +63,48 @@ message TextMessage {
   repeated int64 mentions = 2;
 }
 
+message InlineKeyboardMarkup {
+  repeated InlineKeyboardButtonList list_of_button_lists = 1;
+}
+
+message InlineKeyboardButtonList {
+  repeated InlineKeyboardButton button_list = 1;
+}
+
+message InlineKeyboardButton {
+  string text = 1;
+  StringValue url = 2;
+  StringValue callback_data = 3;
+}
+
+message ReplyKeyboardMarkup {
+  repeated ListOfKeyboardButton list_of_button_lists = 1;
+}
+
+message ListOfKeyboardButton {
+  repeated KeyboardButton button_list = 1;
+}
+
+message KeyboardButton {
+  string text = 1;
+  BoolValue request_contact = 2;
+  BoolValue request_location = 3;
+}
+
+message ReplyKeyboardRemove {
+  bool remove_keyboard = 1;
+  BoolValue selective = 2;
+}
+
+message TemplateMessage {
+  Message general_message = 1;
+  int64 template_message_id = 2;
+  StringValue response_type = 4;
+  InlineKeyboardMarkup inline_keyboard_markup = 5;
+  ReplyKeyboardMarkup reply_keyboard_markup = 6;
+  ReplyKeyboardRemove reply_keyboard_remove = 7;
+}
+
 message JsonMessage {
   string raw_json = 1;
 }
@@ -89,6 +131,7 @@ message Message {
   DocumentMessage document_message = 4;
   JsonMessage json_message = 7;
   StickerMessage sticker_message = 12;
+  TemplateMessage template_message = 13;
   TextMessage text_message = 15;
   PollMessage poll_message = 29;
 }

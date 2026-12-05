@@ -105,6 +105,74 @@ class TextMessage(_message.Message):
     mentions: _containers.RepeatedScalarFieldContainer[int]
     def __init__(self, text: _Optional[str] = ..., mentions: _Optional[_Iterable[int]] = ...) -> None: ...
 
+class InlineKeyboardMarkup(_message.Message):
+    __slots__ = ("list_of_button_lists",)
+    LIST_OF_BUTTON_LISTS_FIELD_NUMBER: _ClassVar[int]
+    list_of_button_lists: _containers.RepeatedCompositeFieldContainer[InlineKeyboardButtonList]
+    def __init__(self, list_of_button_lists: _Optional[_Iterable[_Union[InlineKeyboardButtonList, _Mapping]]] = ...) -> None: ...
+
+class InlineKeyboardButtonList(_message.Message):
+    __slots__ = ("button_list",)
+    BUTTON_LIST_FIELD_NUMBER: _ClassVar[int]
+    button_list: _containers.RepeatedCompositeFieldContainer[InlineKeyboardButton]
+    def __init__(self, button_list: _Optional[_Iterable[_Union[InlineKeyboardButton, _Mapping]]] = ...) -> None: ...
+
+class InlineKeyboardButton(_message.Message):
+    __slots__ = ("text", "url", "callback_data")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    CALLBACK_DATA_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    url: _collections_pb2.StringValue
+    callback_data: _collections_pb2.StringValue
+    def __init__(self, text: _Optional[str] = ..., url: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., callback_data: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ...) -> None: ...
+
+class ReplyKeyboardMarkup(_message.Message):
+    __slots__ = ("list_of_button_lists",)
+    LIST_OF_BUTTON_LISTS_FIELD_NUMBER: _ClassVar[int]
+    list_of_button_lists: _containers.RepeatedCompositeFieldContainer[ListOfKeyboardButton]
+    def __init__(self, list_of_button_lists: _Optional[_Iterable[_Union[ListOfKeyboardButton, _Mapping]]] = ...) -> None: ...
+
+class ListOfKeyboardButton(_message.Message):
+    __slots__ = ("button_list",)
+    BUTTON_LIST_FIELD_NUMBER: _ClassVar[int]
+    button_list: _containers.RepeatedCompositeFieldContainer[KeyboardButton]
+    def __init__(self, button_list: _Optional[_Iterable[_Union[KeyboardButton, _Mapping]]] = ...) -> None: ...
+
+class KeyboardButton(_message.Message):
+    __slots__ = ("text", "request_contact", "request_location")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    REQUEST_CONTACT_FIELD_NUMBER: _ClassVar[int]
+    REQUEST_LOCATION_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    request_contact: _collections_pb2.BoolValue
+    request_location: _collections_pb2.BoolValue
+    def __init__(self, text: _Optional[str] = ..., request_contact: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., request_location: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
+
+class ReplyKeyboardRemove(_message.Message):
+    __slots__ = ("remove_keyboard", "selective")
+    REMOVE_KEYBOARD_FIELD_NUMBER: _ClassVar[int]
+    SELECTIVE_FIELD_NUMBER: _ClassVar[int]
+    remove_keyboard: bool
+    selective: _collections_pb2.BoolValue
+    def __init__(self, remove_keyboard: bool = ..., selective: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
+
+class TemplateMessage(_message.Message):
+    __slots__ = ("general_message", "template_message_id", "response_type", "inline_keyboard_markup", "reply_keyboard_markup", "reply_keyboard_remove")
+    GENERAL_MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    TEMPLATE_MESSAGE_ID_FIELD_NUMBER: _ClassVar[int]
+    RESPONSE_TYPE_FIELD_NUMBER: _ClassVar[int]
+    INLINE_KEYBOARD_MARKUP_FIELD_NUMBER: _ClassVar[int]
+    REPLY_KEYBOARD_MARKUP_FIELD_NUMBER: _ClassVar[int]
+    REPLY_KEYBOARD_REMOVE_FIELD_NUMBER: _ClassVar[int]
+    general_message: Message
+    template_message_id: int
+    response_type: _collections_pb2.StringValue
+    inline_keyboard_markup: InlineKeyboardMarkup
+    reply_keyboard_markup: ReplyKeyboardMarkup
+    reply_keyboard_remove: ReplyKeyboardRemove
+    def __init__(self, general_message: _Optional[_Union[Message, _Mapping]] = ..., template_message_id: _Optional[int] = ..., response_type: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., inline_keyboard_markup: _Optional[_Union[InlineKeyboardMarkup, _Mapping]] = ..., reply_keyboard_markup: _Optional[_Union[ReplyKeyboardMarkup, _Mapping]] = ..., reply_keyboard_remove: _Optional[_Union[ReplyKeyboardRemove, _Mapping]] = ...) -> None: ...
+
 class JsonMessage(_message.Message):
     __slots__ = ("raw_json",)
     RAW_JSON_FIELD_NUMBER: _ClassVar[int]
@@ -144,18 +212,20 @@ class PollMessage(_message.Message):
     def __init__(self, question: _Optional[str] = ..., options: _Optional[_Iterable[_Union[_poll_pb2.PollOption, _Mapping]]] = ..., is_anonymous: bool = ..., type: _Optional[_Union[_enums_pb2.PollType, str]] = ..., result: _Optional[_Union[_poll_pb2.PollResult, _Mapping]] = ..., poll_id: _Optional[int] = ...) -> None: ...
 
 class Message(_message.Message):
-    __slots__ = ("document_message", "json_message", "sticker_message", "text_message", "poll_message")
+    __slots__ = ("document_message", "json_message", "sticker_message", "template_message", "text_message", "poll_message")
     DOCUMENT_MESSAGE_FIELD_NUMBER: _ClassVar[int]
     JSON_MESSAGE_FIELD_NUMBER: _ClassVar[int]
     STICKER_MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    TEMPLATE_MESSAGE_FIELD_NUMBER: _ClassVar[int]
     TEXT_MESSAGE_FIELD_NUMBER: _ClassVar[int]
     POLL_MESSAGE_FIELD_NUMBER: _ClassVar[int]
     document_message: DocumentMessage
     json_message: JsonMessage
     sticker_message: StickerMessage
+    template_message: TemplateMessage
     text_message: TextMessage
     poll_message: PollMessage
-    def __init__(self, document_message: _Optional[_Union[DocumentMessage, _Mapping]] = ..., json_message: _Optional[_Union[JsonMessage, _Mapping]] = ..., sticker_message: _Optional[_Union[StickerMessage, _Mapping]] = ..., text_message: _Optional[_Union[TextMessage, _Mapping]] = ..., poll_message: _Optional[_Union[PollMessage, _Mapping]] = ...) -> None: ...
+    def __init__(self, document_message: _Optional[_Union[DocumentMessage, _Mapping]] = ..., json_message: _Optional[_Union[JsonMessage, _Mapping]] = ..., sticker_message: _Optional[_Union[StickerMessage, _Mapping]] = ..., template_message: _Optional[_Union[TemplateMessage, _Mapping]] = ..., text_message: _Optional[_Union[TextMessage, _Mapping]] = ..., poll_message: _Optional[_Union[PollMessage, _Mapping]] = ...) -> None: ...
 
 class DeleteDates(_message.Message):
     __slots__ = ("dates",)
