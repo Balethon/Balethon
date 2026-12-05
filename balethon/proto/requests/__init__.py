@@ -1,25 +1,25 @@
+from .magazine_pb2 import *
 from .abacus_pb2 import *
-from .auth_pb2 import *
-from .configs_pb2 import *
 from .files_pb2 import *
+from .search_pb2 import *
+from .request_pb2 import *
+from .users_pb2 import *
+from .messaging_pb2 import *
 from .groups_pb2 import *
 from .ketf_pb2 import *
-from .magazine_pb2 import *
-from .messaging_pb2 import *
-from .poll_pb2 import *
+from .auth_pb2 import *
 from .presence_pb2 import *
-from .request_pb2 import *
-from .search_pb2 import *
+from .poll_pb2 import *
 from .story_pb2 import *
-from .users_pb2 import *
+from .configs_pb2 import *
 
-GetMessageViews.service_name = "bale.abacus.v1.Abacus"
-GetMessageViews.method = "GetMessagesViews"
-GetMessageViews.http2 = False
+SendInlineCallback.service_name = "bale.ketf.v1.Ketf"
+SendInlineCallback.method = "SendInlineCallback"
+SendInlineCallback.http2 = False
 
-MessageSetReaction.service_name = "bale.abacus.v1.Abacus"
-MessageSetReaction.method = "MessageSetReaction"
-MessageSetReaction.http2 = False
+GetBotInfo.service_name = "bale.ketf.v1.Ketf"
+GetBotInfo.method = "GetBotInfo"
+GetBotInfo.http2 = False
 
 StartPhoneAuth.service_name = "bale.auth.v1.Auth"
 StartPhoneAuth.method = "StartPhoneAuth"
@@ -49,17 +49,141 @@ SignOut.service_name = "bale.auth.v1.Auth"
 SignOut.method = "SignOut"
 SignOut.http2 = True
 
-EditParameter.service_name = "bale.v1.Configs"
-EditParameter.method = "EditParameter"
-EditParameter.http2 = False
+SearchPeer.service_name = "bale.search.v1.Search"
+SearchPeer.method = "SearchPeer"
+SearchPeer.http2 = False
 
-GetNasimFileUploadUrl.service_name = "ai.bale.server.Files"
-GetNasimFileUploadUrl.method = "GetNasimFileUploadUrl"
-GetNasimFileUploadUrl.http2 = False
+EditName.service_name = "bale.users.v1.Users"
+EditName.method = "EditName"
+EditName.http2 = False
 
-GetNasimFileUrl.service_name = "ai.bale.server.Files"
-GetNasimFileUrl.method = "GetNasimFileUrl"
-GetNasimFileUrl.http2 = False
+EditAbout.service_name = "bale.users.v1.Users"
+EditAbout.method = "EditAbout"
+EditAbout.http2 = False
+
+LoadAvatars.service_name = "bale.users.v1.Users"
+LoadAvatars.method = "LoadAvatars"
+LoadAvatars.http2 = False
+
+EditAvatar.service_name = "bale.users.v1.Users"
+EditAvatar.method = "EditAvatar"
+EditAvatar.http2 = False
+
+EditSex.service_name = "bale.users.v1.Users"
+EditSex.method = "EditSex"
+EditSex.http2 = False
+
+RemoveAvatar.service_name = "bale.users.v1.Users"
+RemoveAvatar.method = "RemoveAvatar"
+RemoveAvatar.http2 = False
+
+LoadUsers.service_name = "bale.users.v1.Users"
+LoadUsers.method = "LoadUsers"
+LoadUsers.http2 = False
+
+LoadFullUsers.service_name = "bale.users.v1.Users"
+LoadFullUsers.method = "LoadFullUsers"
+LoadFullUsers.http2 = False
+
+SearchContacts.service_name = "bale.users.v1.Users"
+SearchContacts.method = "SearchContacts"
+SearchContacts.http2 = False
+
+ImportContacts.service_name = "bale.users.v1.Users"
+ImportContacts.method = "ImportContacts"
+ImportContacts.http2 = False
+
+GetFullUser.service_name = "bale.users.v1.Users"
+GetFullUser.method = "GetFullUser"
+GetFullUser.http2 = False
+
+SetUserPrivacyStatus.service_name = "bale.users.v1.Users"
+SetUserPrivacyStatus.method = "SetUserPrivacyStatus"
+SetUserPrivacyStatus.http2 = False
+
+GetUserFullPrivacy.service_name = "bale.users.v1.Users"
+GetUserFullPrivacy.method = "GetUserFullPrivacy"
+GetUserFullPrivacy.http2 = False
+
+GetUserPrivacyStatus.service_name = "bale.users.v1.Users"
+GetUserPrivacyStatus.method = "GetUserPrivacyStatus"
+GetUserPrivacyStatus.http2 = False
+
+GetUsersDefaultCardNumber.service_name = "bale.users.v1.Users"
+GetUsersDefaultCardNumber.method = "GetUsersDefaultCardNumber"
+GetUsersDefaultCardNumber.http2 = False
+
+GetAllStories.service_name = "bale.story.v1.Story"
+GetAllStories.method = "GetAllStories"
+GetAllStories.http2 = False
+
+GetStoryById.service_name = "bale.story.v1.Story"
+GetStoryById.method = "GetStoryById"
+GetStoryById.http2 = False
+
+GetStoriesByList.service_name = "bale.story.v1.Story"
+GetStoriesByList.method = "GetStoriesByList"
+GetStoriesByList.http2 = False
+
+GetStories.service_name = "bale.story.v1.Story"
+GetStories.method = "GetStories"
+GetStories.http2 = False
+
+GetChannelStories.service_name = "bale.story.v1.Story"
+GetChannelStories.method = "GetChannelStories"
+GetChannelStories.http2 = False
+
+GetStoryReactionEmojis.service_name = "bale.story.v1.Story"
+GetStoryReactionEmojis.method = "GetStoryReactionEmojis"
+GetStoryReactionEmojis.http2 = False
+
+GetDefaultStoryBackgrounds.service_name = "bale.story.v1.Story"
+GetDefaultStoryBackgrounds.method = "GetDefaultStoryBackgrounds"
+GetDefaultStoryBackgrounds.http2 = False
+
+GetStoryTags.service_name = "bale.story.v1.Story"
+GetStoryTags.method = "GetStoryTags"
+GetStoryTags.http2 = False
+
+GetMostPopularStories.service_name = "bale.story.v1.Story"
+GetMostPopularStories.method = "GetMostPopularStories"
+GetMostPopularStories.http2 = False
+
+GetViewers.service_name = "bale.story.v1.Story"
+GetViewers.method = "GetViewers"
+GetViewers.http2 = False
+
+GetViewersCount.service_name = "bale.story.v1.Story"
+GetViewersCount.method = "GetViewersCount"
+GetViewersCount.http2 = False
+
+GetStoryWidgets.service_name = "bale.story.v1.Story"
+GetStoryWidgets.method = "GetStoryWidgets"
+GetStoryWidgets.http2 = False
+
+AddStory.service_name = "bale.story.v1.Story"
+AddStory.method = "AddStory"
+AddStory.http2 = False
+
+AddBotStory.service_name = "bale.story.v1.Story"
+AddBotStory.method = "AddBotStory"
+AddBotStory.http2 = False
+
+AddChannelStory.service_name = "bale.story.v1.Story"
+AddChannelStory.method = "AddChannelStory"
+AddChannelStory.http2 = False
+
+ReactToStory.service_name = "bale.story.v1.Story"
+ReactToStory.method = "ReactToStory"
+ReactToStory.http2 = False
+
+CheckLinkValidity.service_name = "bale.story.v1.Story"
+CheckLinkValidity.method = "CheckLinkValidity"
+CheckLinkValidity.http2 = False
+
+RemoveStory.service_name = "bale.story.v1.Story"
+RemoveStory.method = "RemoveStory"
+RemoveStory.http2 = False
 
 JoinGroup.service_name = "bale.groups.v1.Groups"
 JoinGroup.method = "JoinGroup"
@@ -177,14 +301,6 @@ GetGroupRecommendations.service_name = "bale.groups.v1.Groups"
 GetGroupRecommendations.method = "GetGroupRecommendations"
 GetGroupRecommendations.http2 = False
 
-SendInlineCallback.service_name = "bale.ketf.v1.Ketf"
-SendInlineCallback.method = "SendInlineCallback"
-SendInlineCallback.http2 = False
-
-GetBotInfo.service_name = "bale.ketf.v1.Ketf"
-GetBotInfo.method = "GetBotInfo"
-GetBotInfo.http2 = False
-
 UpvotePost.service_name = "bale.magazine.v1.Magazine"
 UpvotePost.method = "UpvotePost"
 UpvotePost.http2 = False
@@ -200,6 +316,42 @@ GetMessageUpvoters.http2 = False
 GetMyUpvotes.service_name = "bale.magazine.v1.Magazine"
 GetMyUpvotes.method = "GetMyUpvotes"
 GetMyUpvotes.http2 = False
+
+GetMessageViews.service_name = "bale.abacus.v1.Abacus"
+GetMessageViews.method = "GetMessagesViews"
+GetMessageViews.http2 = False
+
+MessageSetReaction.service_name = "bale.abacus.v1.Abacus"
+MessageSetReaction.method = "MessageSetReaction"
+MessageSetReaction.http2 = False
+
+GetNasimFileUploadUrl.service_name = "ai.bale.server.Files"
+GetNasimFileUploadUrl.method = "GetNasimFileUploadUrl"
+GetNasimFileUploadUrl.http2 = False
+
+GetNasimFileUrl.service_name = "ai.bale.server.Files"
+GetNasimFileUrl.method = "GetNasimFileUrl"
+GetNasimFileUrl.http2 = False
+
+EditParameter.service_name = "bale.v1.Configs"
+EditParameter.method = "EditParameter"
+EditParameter.http2 = False
+
+SetOnline.service_name = "bale.presence.v1.Presence"
+SetOnline.method = "SetOnline"
+SetOnline.http2 = False
+
+Typing.service_name = "bale.presence.v1.Presence"
+Typing.method = "Typing"
+Typing.http2 = False
+
+GetUsersPresence.service_name = "bale.presence.v1.Presence"
+GetUsersPresence.method = "GetUsersPresence"
+GetUsersPresence.http2 = False
+
+Vote.service_name = "bale.poll.v1.Poll"
+Vote.method = "Vote"
+Vote.http2 = False
 
 SendMessage.service_name = "bale.messaging.v2.Messaging"
 SendMessage.method = "SendMessage"
@@ -240,155 +392,3 @@ SendMultiMediaMessage.http2 = False
 LoadDialogs.service_name = "bale.messaging.v2.Messaging"
 LoadDialogs.method = "LoadDialogs"
 LoadDialogs.http2 = False
-
-Vote.service_name = "bale.poll.v1.Poll"
-Vote.method = "Vote"
-Vote.http2 = False
-
-SetOnline.service_name = "bale.presence.v1.Presence"
-SetOnline.method = "SetOnline"
-SetOnline.http2 = False
-
-Typing.service_name = "bale.presence.v1.Presence"
-Typing.method = "Typing"
-Typing.http2 = False
-
-GetUsersPresence.service_name = "bale.presence.v1.Presence"
-GetUsersPresence.method = "GetUsersPresence"
-GetUsersPresence.http2 = False
-
-SearchPeer.service_name = "bale.search.v1.Search"
-SearchPeer.method = "SearchPeer"
-SearchPeer.http2 = False
-
-GetAllStories.service_name = "bale.story.v1.Story"
-GetAllStories.method = "GetAllStories"
-GetAllStories.http2 = False
-
-GetStoryById.service_name = "bale.story.v1.Story"
-GetStoryById.method = "GetStoryById"
-GetStoryById.http2 = False
-
-GetStoriesByList.service_name = "bale.story.v1.Story"
-GetStoriesByList.method = "GetStoriesByList"
-GetStoriesByList.http2 = False
-
-GetStories.service_name = "bale.story.v1.Story"
-GetStories.method = "GetStories"
-GetStories.http2 = False
-
-GetChannelStories.service_name = "bale.story.v1.Story"
-GetChannelStories.method = "GetChannelStories"
-GetChannelStories.http2 = False
-
-GetStoryReactionEmojis.service_name = "bale.story.v1.Story"
-GetStoryReactionEmojis.method = "GetStoryReactionEmojis"
-GetStoryReactionEmojis.http2 = False
-
-GetDefaultStoryBackgrounds.service_name = "bale.story.v1.Story"
-GetDefaultStoryBackgrounds.method = "GetDefaultStoryBackgrounds"
-GetDefaultStoryBackgrounds.http2 = False
-
-GetStoryTags.service_name = "bale.story.v1.Story"
-GetStoryTags.method = "GetStoryTags"
-GetStoryTags.http2 = False
-
-GetMostPopularStories.service_name = "bale.story.v1.Story"
-GetMostPopularStories.method = "GetMostPopularStories"
-GetMostPopularStories.http2 = False
-
-GetViewers.service_name = "bale.story.v1.Story"
-GetViewers.method = "GetViewers"
-GetViewers.http2 = False
-
-GetViewersCount.service_name = "bale.story.v1.Story"
-GetViewersCount.method = "GetViewersCount"
-GetViewersCount.http2 = False
-
-GetStoryWidgets.service_name = "bale.story.v1.Story"
-GetStoryWidgets.method = "GetStoryWidgets"
-GetStoryWidgets.http2 = False
-
-AddStory.service_name = "bale.story.v1.Story"
-AddStory.method = "AddStory"
-AddStory.http2 = False
-
-AddBotStory.service_name = "bale.story.v1.Story"
-AddBotStory.method = "AddBotStory"
-AddBotStory.http2 = False
-
-AddChannelStory.service_name = "bale.story.v1.Story"
-AddChannelStory.method = "AddChannelStory"
-AddChannelStory.http2 = False
-
-ReactToStory.service_name = "bale.story.v1.Story"
-ReactToStory.method = "ReactToStory"
-ReactToStory.http2 = False
-
-CheckLinkValidity.service_name = "bale.story.v1.Story"
-CheckLinkValidity.method = "CheckLinkValidity"
-CheckLinkValidity.http2 = False
-
-RemoveStory.service_name = "bale.story.v1.Story"
-RemoveStory.method = "RemoveStory"
-RemoveStory.http2 = False
-
-EditName.service_name = "bale.users.v1.Users"
-EditName.method = "EditName"
-EditName.http2 = False
-
-EditAbout.service_name = "bale.users.v1.Users"
-EditAbout.method = "EditAbout"
-EditAbout.http2 = False
-
-LoadAvatars.service_name = "bale.users.v1.Users"
-LoadAvatars.method = "LoadAvatars"
-LoadAvatars.http2 = False
-
-EditAvatar.service_name = "bale.users.v1.Users"
-EditAvatar.method = "EditAvatar"
-EditAvatar.http2 = False
-
-EditSex.service_name = "bale.users.v1.Users"
-EditSex.method = "EditSex"
-EditSex.http2 = False
-
-RemoveAvatar.service_name = "bale.users.v1.Users"
-RemoveAvatar.method = "RemoveAvatar"
-RemoveAvatar.http2 = False
-
-LoadUsers.service_name = "bale.users.v1.Users"
-LoadUsers.method = "LoadUsers"
-LoadUsers.http2 = False
-
-LoadFullUsers.service_name = "bale.users.v1.Users"
-LoadFullUsers.method = "LoadFullUsers"
-LoadFullUsers.http2 = False
-
-SearchContacts.service_name = "bale.users.v1.Users"
-SearchContacts.method = "SearchContacts"
-SearchContacts.http2 = False
-
-ImportContacts.service_name = "bale.users.v1.Users"
-ImportContacts.method = "ImportContacts"
-ImportContacts.http2 = False
-
-GetFullUser.service_name = "bale.users.v1.Users"
-GetFullUser.method = "GetFullUser"
-GetFullUser.http2 = False
-
-SetUserPrivacyStatus.service_name = "bale.users.v1.Users"
-SetUserPrivacyStatus.method = "SetUserPrivacyStatus"
-SetUserPrivacyStatus.http2 = False
-
-GetUserFullPrivacy.service_name = "bale.users.v1.Users"
-GetUserFullPrivacy.method = "GetUserFullPrivacy"
-GetUserFullPrivacy.http2 = False
-
-GetUserPrivacyStatus.service_name = "bale.users.v1.Users"
-GetUserPrivacyStatus.method = "GetUserPrivacyStatus"
-GetUserPrivacyStatus.http2 = False
-
-GetUsersDefaultCardNumber.service_name = "bale.users.v1.Users"
-GetUsersDefaultCardNumber.method = "GetUsersDefaultCardNumber"
-GetUsersDefaultCardNumber.http2 = False
