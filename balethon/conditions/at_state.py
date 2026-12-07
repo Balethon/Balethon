@@ -14,5 +14,9 @@ class AtState(Condition):
             return False
         if self.state_machine is None:
             return event.author.get_state() == self.state
-        else:
-            return self.state_machine[event.author.id] == self.state
+
+        current_state = self.state_machine[event.author.id]
+        if isinstance(current_state, State):
+            current_state = str(current_state)
+
+        return current_state == self.state
