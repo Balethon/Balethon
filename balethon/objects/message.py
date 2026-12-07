@@ -315,7 +315,7 @@ class Message(Object):
             self,
             media: List["objects.InputMedia"]
     ):
-        return await self.client.send_media_group(self.chat.id, media)
+        return await self.client.send_media_group(self.chat.id, media, reply_to_message_id=self.id)
 
     async def reply_photo(
             self,
@@ -341,7 +341,16 @@ class Message(Object):
             caption: str = None,
             reply_markup: "objects.ReplyMarkup" = None
     ):
-        return await self.client.send_video(self.chat.id, video, duration, width, height, caption, reply_markup)
+        return await self.client.send_video(
+            self.chat.id,
+            video,
+            duration,
+            width,
+            height,
+            caption,
+            reply_markup,
+            self.id
+        )
 
     async def reply_voice(
             self,
