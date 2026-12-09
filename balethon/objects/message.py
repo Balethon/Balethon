@@ -324,13 +324,13 @@ class Message(Object):
             longitude: int,
             reply_markup: "objects.ReplyMarkup" = None
     ):
-        return await self.client.send_location(self.chat.id, longitude, latitude, reply_markup, self.id)
+        return await self.client.send_location(self.chat.id, latitude, longitude, reply_markup, self.id)
 
     async def reply_media_group(
             self,
             media: List["objects.InputMedia"]
     ):
-        return await self.client.send_media_group(self.chat.id, media)
+        return await self.client.send_media_group(self.chat.id, media, reply_to_message_id=self.id)
 
     async def reply_photo(
             self,
@@ -356,7 +356,16 @@ class Message(Object):
             caption: str = None,
             reply_markup: "objects.ReplyMarkup" = None
     ):
-        return await self.client.send_video(self.chat.id, video, duration, width, height, caption, reply_markup)
+        return await self.client.send_video(
+            self.chat.id,
+            video,
+            duration,
+            width,
+            height,
+            caption,
+            reply_markup,
+            self.id
+        )
 
     async def reply_voice(
             self,
@@ -485,8 +494,8 @@ class Message(Object):
         elif self.location:
             return await self.client.send_location(
                 chat_id,
-                self.location.longitude,
                 self.location.latitude,
+                self.location.longitude,
                 reply_markup=reply_markup,
                 reply_to_message_id=reply_to_message_id
             )
