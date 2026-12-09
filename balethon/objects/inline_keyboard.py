@@ -7,6 +7,15 @@ from balethon import objects
 
 
 class InlineKeyboard(ReplyMarkup):
+    @classmethod
+    def from_protobuf(cls, protobuf_data):
+        inline_keyboard = cls()
+        for button_list in protobuf_data.list_of_button_lists:
+            inline_keyboard.add_row()
+            for button in button_list.button_list:
+                inline_keyboard.add_button(InlineKeyboardButton.from_protobuf(button))
+        return inline_keyboard
+
     def __init__(
             self,
             *rows: List[Union["objects.InlineKeyboardButton", Tuple[str, str]]],

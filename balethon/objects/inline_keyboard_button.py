@@ -6,6 +6,13 @@ from balethon import enums, objects
 
 
 class InlineKeyboardButton(Object):
+    @classmethod
+    def from_protobuf(cls, protobuf_data):
+        return cls(
+            text=protobuf_data.text,
+            callback_data=protobuf_data.callback_data.value,
+            url=protobuf_data.url.value
+        )
 
     def __init__(
             self,

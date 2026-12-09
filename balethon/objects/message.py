@@ -43,24 +43,38 @@ class Message(Object):
     @classmethod
     def from_protobuf(cls, protobuf_data):
         from ..proto import structs
+        from .inline_keyboard import InlineKeyboard
         is_forward_message = (
             not isinstance(protobuf_data, structs.QuotedMessage) and
             not protobuf_data.message.ListFields() and
             protobuf_data.quoted_message.ListFields()
         )
+
         if isinstance(protobuf_data, structs.QuotedMessage):
             id = str(MessageId(rid=protobuf_data.message_id.value, date=protobuf_data.message_date))
             author = User.from_protobuf(protobuf_data.sender_user_id)
             chat = Chat.from_protobuf(protobuf_data.quoted_peer)
             date = Date.from_protobuf(protobuf_data.message_date)
             message = protobuf_data.quoted_message_content
+            reply_markup = None
         else:
             id = str(MessageId(rid=protobuf_data.rid, date=protobuf_data.date))
             author = User.from_protobuf(protobuf_data.sender_uid)
             chat = Chat.from_protobuf(protobuf_data.peer)
             date = Date.from_protobuf(protobuf_data.date)
-            message = protobuf_data.message if protobuf_data.message.ListFields() \
-                else protobuf_data.quoted_message.quoted_message_content
+            if protobuf_data.message.ListFields() and protobuf_data.message.HasField("template_message"):
+                template_message = protobuf_data.message.template_message
+                message = template_message.general_message
+                if template_message.HasField("inline_keyboard_markup"):
+                    reply_markup = template_message.inline_keyboard_markup
+                else:
+                    reply_markup = None
+            elif protobuf_data.message.ListFields():
+                message = protobuf_data.message
+                reply_markup = None
+            else:
+                message = protobuf_data.quoted_message.quoted_message_content
+                reply_markup = None
 
         return cls(
             id=id,
@@ -148,7 +162,8 @@ class Message(Object):
                 Poll.from_protobuf(message.poll_message)
                 if message.HasField("poll_message")
                 else None
-            )
+            ),
+            reply_markup=InlineKeyboard.from_protobuf(reply_markup) if reply_markup else None
         )
 
     def __init__(
