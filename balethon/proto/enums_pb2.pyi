@@ -222,6 +222,12 @@ class PrivacyStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     PRIVACY_STATUS_EVERYONE: _ClassVar[PrivacyStatus]
     PRIVACY_STATUS_CONTACTS: _ClassVar[PrivacyStatus]
     PRIVACY_STATUS_NOBODY: _ClassVar[PrivacyStatus]
+
+class StartPhoneAuthOption(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    START_PHONE_AUTH_OPTION_SUPPORT_TELEGRAM_GATEWAY: _ClassVar[StartPhoneAuthOption]
+    START_PHONE_AUTH_OPTION_SIX_DIGIT_OTP: _ClassVar[StartPhoneAuthOption]
+    START_PHONE_AUTH_OPTION_SUPPORT_FLASH_CALL: _ClassVar[StartPhoneAuthOption]
 SEND_TYPE_UNKNOWN: SendType
 SEND_TYPE_PHOTO: SendType
 SEND_TYPE_VIDEO: SendType
@@ -357,3 +363,6 @@ PRIVACY_TYPE_MONEY_TRANSFER: PrivacyType
 PRIVACY_STATUS_EVERYONE: PrivacyStatus
 PRIVACY_STATUS_CONTACTS: PrivacyStatus
 PRIVACY_STATUS_NOBODY: PrivacyStatus
+START_PHONE_AUTH_OPTION_SUPPORT_TELEGRAM_GATEWAY: StartPhoneAuthOption
+START_PHONE_AUTH_OPTION_SIX_DIGIT_OTP: StartPhoneAuthOption
+START_PHONE_AUTH_OPTION_SUPPORT_FLASH_CALL: StartPhoneAuthOption

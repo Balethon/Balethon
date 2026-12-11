@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package requests;
 
+import "enums.proto";
 import "structs/collections.proto";
 
 // Service name: bale.auth.v1.Auth
@@ -14,6 +15,7 @@ message StartPhoneAuth {
   string device_hash = 4;
   string device_title = 5;
   int32 send_code_type = 9;
+  repeated enums.StartPhoneAuthOption options = 10;
 }
 
 // HTTP2
