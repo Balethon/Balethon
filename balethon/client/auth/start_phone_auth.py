@@ -18,11 +18,13 @@ class StartPhoneAuth:
             device_hash: str = None,
             device_title: str = "Chrome_158.0.0.0, Windows",
             send_code_type: int = 1,
-            options: List[enums.StartPhoneAuthOption] = [
-                enums.START_PHONE_AUTH_OPTION_SUPPORT_TELEGRAM_GATEWAY,
-                enums.START_PHONE_AUTH_OPTION_SIX_DIGIT_OTP
-            ]
+            options: List[enums.StartPhoneAuthOption] = None
     ) -> "responses.StartPhoneAuth":
+        if options is None:
+            options = [
+                enums.StartPhoneAuthOption.START_PHONE_AUTH_OPTION_SUPPORT_TELEGRAM_GATEWAY,
+                enums.StartPhoneAuthOption.START_PHONE_AUTH_OPTION_SIX_DIGIT_OTP
+            ]
         if device_hash is None:
             device_hash = str(uuid.uuid4())
         phone_number = int(phone_number)
