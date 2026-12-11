@@ -42,6 +42,10 @@ bot.run()
 pip install Balethon
 ```
 
+## Sponsors
+
+<a href="https://paasta.cloud" target="_blank" title="Paasta cloud is our approved choice for hosting Balethon bots"><img src="https://paasta.cloud/brand/paasta-cloud.svg" width="500"></a>
+
 ## Links
 
 - [Documentation](https://balethon.ir)
