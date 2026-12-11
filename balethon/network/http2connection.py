@@ -16,9 +16,9 @@ class HTTP2Connection:
     TIMEOUT = 20
     BASE_URL = "https://next-ws.bale.ai"
     ORIGIN = "https://web.bale.ai"
-    APP_VERSION = "147558"
+    APP_VERSION = "193962"
     BROWSER_TYPE = "1"
-    BROWSER_VERSION = "137.0.0.0"
+    BROWSER_VERSION = "158.0.0.0"
     OS_TYPE = "3"
 
     def __init__(
@@ -59,11 +59,18 @@ class HTTP2Connection:
         return {
             "content-type": "application/grpc-web+proto",
             "app_version": self.APP_VERSION,
+            "mt_app_version": self.APP_VERSION,
             "browser_type": self.BROWSER_TYPE,
+            "mt_browser_type": self.BROWSER_TYPE,
             "browser_version": self.BROWSER_VERSION,
+            "mt_browser_version": self.BROWSER_VERSION,
             "os_type": self.OS_TYPE,
+            "mt_os_type": self.OS_TYPE,
             "origin": self.ORIGIN,
-            "session_id": self.session_id
+            "session_id": self.session_id,
+            "mt_session_id": self.session_id,
+            "language": "fa",
+            "mt_language": "fa"
         }
 
     def build_request_cookies(self):

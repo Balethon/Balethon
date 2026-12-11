@@ -28,9 +28,9 @@ class WSConnection:
     TIMEOUT = 20
     WEBSOCKET_URI = "wss://next-ws.bale.ai/ws/"
     ORIGIN = "https://web.bale.ai"
-    APP_VERSION = "86550"
+    APP_VERSION = "193962"
     BROWSER_TYPE = "1"
-    BROWSER_VERSION = "137.0.0.0"
+    BROWSER_VERSION = "158.0.0.0"
     OS_TYPE = "3"
     RETRIES = 3
 
