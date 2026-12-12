@@ -44,9 +44,8 @@ pip install Balethon
 
 ## Sponsors
 
-[![Paasta Cloud](https://paasta.cloud/brand/paasta-cloud.svg#gh-light-mode-only)](https://paasta.cloud)
-
-[![Paasta Cloud](paasta-cloud-dark.svg#gh-dark-mode-only)](https://paasta.cloud)
+![Paasta Cloud](https://paasta.cloud/brand/paasta-cloud.svg#gh-light-mode-only)
+![Paasta Cloud](paasta-cloud-dark.svg#gh-dark-mode-only)
 
 ## Links
 
