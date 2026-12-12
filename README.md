@@ -44,10 +44,9 @@ pip install Balethon
 
 ## Sponsors
 
-<a href="https://paasta.cloud" target="_blank" title="Paasta cloud is our approved choice for hosting Balethon bots">
-    <img src="https://paasta.cloud/brand/paasta-cloud.svg#gh-light-mode-only" width="500" alt="Paasta Cloud">
-    <img src="paasta-cloud-dark.svg#gh-dark-mode-only" width="500" alt="Paasta Cloud">
-</a>
+[![Paasta Cloud](https://paasta.cloud/brand/paasta-cloud.svg#gh-light-mode-only)](https://paasta.cloud)
+
+[![Paasta Cloud](paasta-cloud-dark.svg#gh-dark-mode-only)](https://paasta.cloud)
 
 ## Links
 
