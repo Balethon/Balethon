@@ -21,6 +21,7 @@ else:
 from .messages import Messages
 from .updates import Updates
 from .users import Users
+from .settings import Settings
 from .attachments import Attachments
 from .chats import Chats
 from .bot_commands import BotCommands
@@ -42,7 +43,7 @@ except ImportError:
 
 
 @add_sync_support_to_object
-class Client(Chain, Messages, Updates, Users, Attachments, Chats, BotCommands, InviteLinks, Payments, Stickers, Auth):
+class Client(Chain, Messages, Updates, Users, Settings, Attachments, Chats, BotCommands, InviteLinks, Payments, Stickers, Auth):
     WORKDIR = Path(sys.argv[0]).parent
     TOKEN_REFRESH_THRESHOLD = timedelta(days=30)
 

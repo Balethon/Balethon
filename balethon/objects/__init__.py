@@ -52,3 +52,6 @@ from .chat_id import ChatId
 from .chat_permissions import ChatPermissions
 from .bot_command import BotCommand
 from .forum_topic import ForumTopic
+from .bot_name import BotName
+from .bot_description import BotDescription
+from .bot_short_description import BotShortDescription

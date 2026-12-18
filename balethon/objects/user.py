@@ -23,6 +23,7 @@ class User(Object):
             has_main_web_app: bool = None,
             has_topics_enabled: bool = None,
             allows_users_to_create_topics: bool = None,
+            can_join_groups: bool = None,
             **kwargs
     ):
         super().__init__(**kwargs)
@@ -35,6 +36,7 @@ class User(Object):
         self.has_main_web_app: bool = has_main_web_app
         self.has_topics_enabled: bool = has_topics_enabled
         self.allows_users_to_create_topics: bool = allows_users_to_create_topics
+        self.can_join_groups: bool = can_join_groups
 
     def mention(self, text=None):
         text = text or self.full_name
