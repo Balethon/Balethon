@@ -150,3 +150,8 @@ message GetMyGroupsFilter {
   FilterRestriction filter_restriction = 4;
   FilterMembersCount filter_members_count = 5;
 }
+
+message BannedUser {
+  structs.UserOutPeer banned_user = 1;
+  structs.UserOutPeer banner_user = 2;
+}

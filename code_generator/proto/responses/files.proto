@@ -4,14 +4,50 @@ package responses;
 
 import "structs/files.proto";
 
-message GetNasimFileUrl {
-  structs.FileUrlDescription file_url = 1;
-}
-
 message GetNasimFileUploadUrl {
   int64 file_id = 1;
   string url = 2;
   bool duplicate = 3;
   int32 chunk_size = 4;
   int64 block_size = 5;
+  structs.UploadAllowance permanent = 6;
+  structs.UploadAllowance temporary = 7;
+  int64 temporary_expires_at = 8;
+}
+
+message GetNasimFileUploadResume {
+  structs.FileUrlDescription file_url = 1;
+  bool can_resume = 2;
+}
+
+message FileUploadCancel {
+  bool canceled = 1;
+}
+
+message GetUploadLimits {
+  int64 upload_limit_bytes = 1 [deprecated = true];
+  int64 temporary_max_bytes = 2 [deprecated = true];
+  int64 permanent_max_bytes = 3 [deprecated = true];
+  int64 bought_capacity_remaining_bytes = 4 [deprecated = true];
+  bool bought_capacity_unlimited = 5 [deprecated = true];
+  structs.UploadAllowance permanent = 6;
+  structs.UploadAllowance temporary = 7;
+  int32 temporary_lifetime_days = 8;
+}
+
+message GetNasimFileUrl {
+  structs.FileUrlDescription file_url = 1;
+}
+
+message GetNasimFileUrls {
+  repeated structs.FileUrlDescription file_urls = 1;
+}
+
+message GetNasimFilePublicUrl {
+  structs.FileUrlDescription file_url = 1;
+}
+
+message GetFileHashes {
+  int32 chunk_size = 1;
+  repeated structs.FileChunkHash hashes = 2;
 }

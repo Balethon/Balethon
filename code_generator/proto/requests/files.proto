@@ -4,6 +4,8 @@ package requests;
 
 import "structs/peers.proto";
 import "structs/files.proto";
+import "structs/collections.proto";
+import "enums.proto";
 
 // Service name: ai.bale.server.Files
 
@@ -16,8 +18,37 @@ message GetNasimFileUploadUrl {
   structs.ExPeer ex_peer = 6;
   structs.SendTypeValue send_type = 7;
   int64 chunk_size = 8;
+  int32 compressed_size = 9;
+  enums.FileKind file_kind = 10;
+  int32 temporary_lifetime_days = 11;
 }
+
+message GetNasimFileUploadResume {
+  structs.FileLocation file = 1;
+}
+
+message FileUploadCancel {
+  structs.FileLocation file = 1;
+}
+
+message GetUploadLimits {}
 
 message GetNasimFileUrl {
   structs.FileLocation file = 1;
+}
+
+message GetNasimFileUrls {
+  repeated structs.FileLocation files = 1;
+  bool ciphertext = 2;
+}
+
+message GetNasimFilePublicUrl {
+  structs.Peer peer = 1;
+  structs.FileLocation file = 2;
+  structs.StringValue filename = 3;
+}
+
+message GetFileHashes {
+  structs.FileLocation file = 1;
+  int64 offset = 2;
 }

@@ -1,6 +1,8 @@
 syntax = "proto3";
 
 package requests;
+import "structs/peers.proto";
+import "structs/messaging.proto";
 
 // Service name: bale.poll.v1.Poll
 
@@ -9,4 +11,22 @@ message Vote {
   bool is_retract = 2;
   int64 vote_at = 3;
   repeated int32 option_ids = 4;
+}
+
+message CreatePoll {
+  structs.PollMessage poll_message = 1;
+  int64 create_at = 2 [deprecated = true];
+  structs.ExPeer ex_peer = 3;
+}
+
+message GetFullPollResult {
+  int64 poll_id = 1;
+}
+
+message GetPollResults {
+  repeated int64 poll_ids = 1;
+}
+
+message ClosePoll {
+  int64 poll_id = 1;
 }

@@ -2,11 +2,25 @@ syntax = "proto3";
 
 package requests;
 import "structs/search.proto";
+import "structs/peers.proto";
+import "structs/collections.proto";
 import "enums.proto";
 
 // Service name: bale.search.v1.Search
 
 message SearchPeer {
   repeated structs.SearchCondition query = 1;
+  repeated enums.UpdateOptimization optimizations = 2;
+}
+
+message SearchMembers {
+  structs.SearchPieceText query = 1;
+  structs.ExPeer ex_peer = 2;
+  structs.BytesValue load_more_state = 3;
+  repeated structs.UserOutPeer users = 4;
+}
+
+message SearchMessages {
+  structs.SearchCondition query = 1;
   repeated enums.UpdateOptimization optimizations = 2;
 }

@@ -3,6 +3,7 @@ syntax = "proto3";
 package structs;
 import "structs/peers.proto";
 import "enums.proto";
+import "structs/messaging.proto";
 import "structs/collections.proto";
 
 
@@ -78,4 +79,17 @@ message PeerSearchResult {
   structs.Int32Value creator = 6;
   structs.BoolValue is_public = 7;
   structs.BoolValue is_joined = 8;
+}
+
+message MessageSearchResult {
+  structs.Peer peer = 1;
+  int64 rid = 2;
+  int64 date = 3;
+  int32 sender_id = 4;
+  structs.Message content = 5;
+  structs.MessageContainer message_container = 6;
+}
+
+message MessageSearchItem {
+  MessageSearchResult result = 1;
 }

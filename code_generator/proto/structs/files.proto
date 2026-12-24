@@ -47,11 +47,37 @@ message Avatars {
   repeated Avatar avatars = 1;
 }
 
+message FileChunkHash {
+  int64 offset = 1;
+  int32 limit = 2;
+  bytes hash = 3;
+}
+
+message HTTPHeader {
+  string key = 1;
+  string value = 2;
+}
+
 message FileUrlDescription {
   int64 file_id = 1;
   string url = 2;
   int32 timeout = 3;
-  //repeated string unsigned_url_headers = 5;
-  string unsigned_url = 6;
-  Int32Value chunk_size = 7;
+  structs.StringValue unsigned_url = 5;
+  repeated structs.HTTPHeader unsigned_url_headers = 6;
+  structs.Int32Value chunk_size = 7;
+  bytes file_key = 8;
+  string alg = 9;
+  bytes nonce = 10;
+  enums.FileIntegrityAlg integrity_alg = 12;
+  bytes integrity = 13;
+  int64 size = 14;
+  optional int64 expires_at = 15;
+}
+
+message UploadAllowance {
+  int64 expires_at = 1;
+  int64 max_file_bytes = 2;
+  int64 remaining_bytes = 3;
+  int64 danger_zone_entrance_bytes = 4;
+  bool unlimited = 5;
 }
