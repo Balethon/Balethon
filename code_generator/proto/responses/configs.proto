@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package responses;
+
+import "structs/configs.proto";
+
+message GetParameters {
+  repeated structs.Parameter parameters = 1;
+}
+
+message GetInAppUpdate {
+  int64 file_id = 1;
+  int64 access_hash = 2;
+  int32 file_size = 3;
+}

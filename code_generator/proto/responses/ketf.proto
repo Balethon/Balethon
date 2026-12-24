@@ -3,6 +3,7 @@ syntax = "proto3";
 package responses;
 
 import "structs/ketf.proto";
+import "structs/collections.proto";
 
 message SendInlineCallback {
   structs.InlineCallbackAnswer answer = 1;
@@ -10,4 +11,12 @@ message SendInlineCallback {
 
 message GetBotInfo {
   structs.BotInfo bot_info = 1;
+}
+
+message GetBotGroupPermissions {
+  bool has_access_to_messages = 1;
+}
+
+message GetBotWhiteList {
+  structs.ArrayValue list = 1;
 }

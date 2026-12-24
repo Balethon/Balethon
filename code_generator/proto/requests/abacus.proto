@@ -4,14 +4,16 @@ package requests;
 
 import "structs/peers.proto";
 import "structs/messaging.proto";
+import "enums.proto";
 
 // Service name: bale.abacus.v1.Abacus
 
-// Method: GetMessagesViews
 message GetMessageViews {
   structs.Peer peer = 1;
   repeated structs.MessageId mids = 2;
   bool increment = 3;
+  repeated structs.MessageId correct_mids = 4;
+  enums.ReactionsSource source = 5;
 }
 
 message MessageSetReaction {
@@ -19,4 +21,47 @@ message MessageSetReaction {
   int64 rid = 2;
   string code = 3;
   int64 date = 4;
+  enums.ReactionsSource source = 5;
+  structs.MessageId topic_id = 6;
 }
+
+message MessageRemoveReaction {
+  structs.Peer peer = 1;
+  int64 rid = 2;
+  string code = 3;
+  int64 date = 4;
+  enums.ReactionsSource source = 5;
+}
+
+message MessageReactionsRead {
+  structs.Peer peer = 1;
+  structs.MessageId message_id = 2;
+  structs.MessageId topic_id = 3;
+}
+
+message GetMessageReactionsList {
+  structs.Peer peer = 1;
+  int64 rid = 2;
+  int64 date = 3;
+  string code = 4;
+  int32 page = 5;
+  int32 limit = 6;
+}
+
+message GetMessagesReactions {
+  structs.Peer peer = 1;
+  repeated structs.MessageId mids = 2;
+  structs.Peer origin_peer = 3;
+  repeated structs.MessageId origin_mids = 4;
+  enums.ReactionsSource source = 5;
+}
+
+message LoadReactions {
+  structs.Peer peer = 1;
+  repeated structs.MessageId mids = 2;
+  bool ignore_count_views = 3;
+}
+
+message GetShowReactionFlag {}
+
+message EnableShowReactionFlag {}

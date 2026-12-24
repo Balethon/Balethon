@@ -17,3 +17,13 @@ message SendInlineCallback {
 message GetBotInfo {
   int32 bot_user_id = 1;
 }
+
+message GetBotGroupPermissions {
+  int32 bot_user_id = 1;
+  int32 group_id = 2;
+}
+
+message GetBotWhiteList {
+  int32 bot_user_id = 1;
+}
+

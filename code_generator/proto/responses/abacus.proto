@@ -7,3 +7,20 @@ import "structs/messaging.proto";
 message GetMessageViews {
   repeated structs.MessagesViews containers = 1;
 }
+
+message GetMessageReactionsList {
+  repeated structs.UserReaction user_reactions = 1;
+}
+
+message GetMessagesReactions {
+  repeated structs.ReactionContainer containers = 1;
+}
+
+message LoadReactions {
+  repeated structs.ReactionContainer containers = 1;
+}
+
+message GetShowReactionFlag {
+  int32 user_id = 1;
+  bool is_enable = 2;
+}

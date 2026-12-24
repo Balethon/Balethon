@@ -20,3 +20,14 @@ message PollResult {
   int64 poll_id = 5;
   int32 voters_count = 6;
 }
+
+message Voter {
+  int32 user_id = 1;
+  int64 voted_at = 2;
+}
+
+message FullOptionResult {
+  int32 option_id = 1;
+  int32 votes_count = 2;
+  repeated Voter voters = 3;
+}

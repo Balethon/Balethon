@@ -162,6 +162,21 @@ message CreateGroupWelcomeMessage {
   structs.Message message = 3;
 }
 
+message EditGroupWelcomeMessage {
+  int32 group_id = 1;
+  int64 rid = 2;
+  structs.Message message = 3;
+}
+
+message GetGroupWelcomeMessages {
+  int32 group_id = 1;
+}
+
+message DeleteGroupWelcomeMessage {
+  int32 group_id = 1;
+  int64 rid = 2;
+}
+
 message GetMyGroups {
   enums.GetGroupMode mode = 1 [deprecated = true];
   bool is_owner = 2 [deprecated = true];
@@ -174,4 +189,75 @@ message GetMutualGroups {
 
 message GetGroupRecommendations {
   enums.Source source = 1;
+}
+
+message GetBannedUsers {
+  structs.GroupOutPeer group = 1;
+}
+
+message SetSlowMode {
+  structs.GroupOutPeer group = 1;
+  structs.Int32Value seconds = 2;
+}
+
+message SetAvailableReactions {
+  structs.GroupOutPeer group = 1;
+  repeated string codes = 2;
+}
+
+message SetCanSeeHistory {
+  structs.GroupOutPeer group_peer = 1;
+  bool can_see_history = 2;
+}
+
+message SetRestriction {
+  structs.GroupOutPeer group_out_peer = 1;
+  enums.Restriction restriction = 2;
+  structs.StringValue nick = 3;
+}
+
+message AddDiscussionGroupAdmin {
+  structs.GroupOutPeer channel = 1;
+  structs.GroupOutPeer discussion_group = 2;
+}
+
+message LoadGroups {
+  repeated structs.GroupOutPeer peers = 1;
+}
+
+message RemoveDiscussionGroup {
+  int64 rid = 1;
+  structs.GroupOutPeer channel = 2;
+}
+
+message SetTopics {
+  int32 group_id = 1;
+  bool topics_enabled = 2;
+  enums.TopicsView topics_view = 3;
+}
+
+message GetMemberPermissions {
+  structs.GroupOutPeer group = 1;
+  structs.UserOutPeer user = 2;
+}
+
+message FetchGroupAdmins {
+  structs.GroupOutPeer group_out_peer = 1;
+}
+
+message EditChannelNick {
+  structs.GroupOutPeer group_peer = 1;
+  string nick = 2;
+  int64 random_id = 3;
+}
+
+message SetGroupDefaultPermissions {
+  structs.GroupOutPeer group = 1;
+  structs.Permissions permissions = 2;
+}
+
+message SetMessageCategories {
+  int32 channel_id = 1;
+  bool is_enabled = 2;
+  repeated structs.CategoryInfo category_info = 3;
 }

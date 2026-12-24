@@ -86,3 +86,27 @@ message GetMutualGroups {
 message GetGroupRecommendations {
   repeated structs.GroupOutPeer groups = 1;
 }
+
+message GetBannedUsers {
+  repeated structs.BannedUser banned_users = 3;
+}
+
+message SetSlowMode {
+}
+
+message GetGroupWelcomeMessages {
+  repeated structs.GroupWelcomeMessage messages = 1;
+}
+
+message LoadGroups {
+  repeated structs.Group groups = 1;
+}
+
+message GetMemberPermissions {
+  structs.Permissions permissions = 1;
+}
+
+message FetchGroupAdmins {
+  repeated structs.UserOutPeer users = 1;
+  repeated structs.Member admins = 2;
+}

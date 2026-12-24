@@ -10,3 +10,7 @@ message EditParameter {
   string key = 1;
   structs.StringValue value = 2;
 }
+
+message GetParameters {}
+
+message GetInAppUpdate {}

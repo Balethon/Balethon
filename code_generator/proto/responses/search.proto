@@ -5,11 +5,27 @@ import "structs/users.proto";
 import "structs/peers.proto";
 import "structs/groups.proto";
 import "structs/search.proto";
+import "structs/collections.proto";
 
-message ResponseSearchPeer {
+message SearchPeer {
   repeated structs.PeerSearchResult search_results = 1;
   repeated structs.User users = 2;
   repeated structs.Group groups = 3;
   repeated structs.UserOutPeer user_peers = 4;
   repeated structs.GroupOutPeer group_peers = 5;
+}
+
+message SearchMembers {
+  repeated structs.UserOutPeer users = 1;
+  structs.BytesValue load_more_state = 2;
+}
+
+message SearchMessages {
+  repeated structs.MessageSearchItem search_results = 1;
+  repeated structs.User users = 2;
+  repeated structs.Group groups = 3;
+  structs.BytesValue load_more_state = 4;
+  repeated structs.UserOutPeer user_out_peers = 5;
+  repeated structs.GroupOutPeer group_out_peers = 6;
+  int32 result_count = 7;
 }

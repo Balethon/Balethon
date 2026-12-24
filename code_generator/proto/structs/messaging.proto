@@ -255,3 +255,15 @@ message MessageCategory {
   CategoryInfo category_info = 1;
   bytes search_params = 2;
 }
+
+message UserReaction {
+  int32 user_id = 1;
+  string code = 2;
+  int64 reaction_time = 3;
+}
+
+message ReactionContainer {
+  int64 rid = 1;
+  int64 date = 2;
+  repeated MessageReaction reactions = 3;
+}

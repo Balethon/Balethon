@@ -6,3 +6,15 @@ import "structs/poll.proto";
 message Vote {
   structs.PollResult poll_result = 1;
 }
+
+message CreatePoll {
+  int64 poll_id = 1;
+}
+
+message GetFullPollResult {
+  repeated structs.FullOptionResult full_poll_result = 1;
+}
+
+message GetPollResults {
+  repeated structs.PollResult poll_results = 1;
+}
