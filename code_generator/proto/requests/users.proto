@@ -18,16 +18,28 @@ message EditAbout {
   structs.StringValue about = 1;
 }
 
+message EditNickName {
+  structs.StringValue nickname = 1;
+}
+
+message EditSex {
+  enums.Sex sex = 1;
+}
+
+message EditBirthDate {
+  int64 date = 1;
+}
+
+message EditMyTimeZone {
+  string tz = 1;
+}
+
 message LoadAvatars {
   structs.UserOutPeer peer = 1;
 }
 
 message EditAvatar {
   structs.FileLocation file_location = 1;
-}
-
-message EditSex {
-  enums.Sex sex = 1;
 }
 
 message RemoveAvatar {
@@ -42,9 +54,23 @@ message LoadFullUsers {
   repeated structs.UserOutPeer user_peers = 1;
 }
 
+message GetFullUser {
+  structs.UserOutPeer peer = 1;
+}
+
 message SearchContacts {
   string request = 1;
   repeated enums.UpdateOptimization optimizations = 2;
+}
+
+message AddContact {
+  int32 uid = 1;
+  int64 access_hash = 2;
+}
+
+message RemoveContact {
+  int32 uid = 1;
+  int64 access_hash = 2;
 }
 
 message ImportContacts {
@@ -52,9 +78,22 @@ message ImportContacts {
   repeated enums.UpdateOptimization optimizations = 3;
 }
 
-message GetFullUser {
+message GetContacts {
+  string contacts_hash = 1;
+  repeated enums.UpdateOptimization optimizations = 2;
+}
+
+message ResetContacts {}
+
+message BlockUser {
   structs.UserOutPeer peer = 1;
 }
+
+message UnblockUser {
+  structs.UserOutPeer peer = 1;
+}
+
+message LoadBlockedUsers {}
 
 message SetUserPrivacyStatus {
   int32 user_id = 1;
@@ -73,4 +112,45 @@ message GetUserPrivacyStatus {
 
 message GetUsersDefaultCardNumber {
   repeated int32 user_id = 1;
+}
+
+message CheckNickName {
+  string nickname = 1;
+}
+
+message IsNameAllowed {
+  string name = 1;
+}
+
+message EditUserLocalName {
+  int32 uid = 1;
+  int64 access_hash = 2;
+  string name = 3;
+}
+
+message NotifyAboutDeviceInfo {
+  repeated string preferred_languages = 1;
+  structs.StringValue time_zone = 2;
+}
+
+message EditMyPreferredLanguages {
+  repeated string preferred_languages = 1;
+}
+
+message ChangePhoneNumber {
+  int64 phone_number = 1;
+}
+
+message ConfirmPhoneNumber {
+  string code = 1;
+}
+
+message AddCard {
+  string bank_code = 1;
+}
+
+message RemoveDefaultCardNumber {}
+
+message ChangeDefaultCardNumber {
+  structs.StringValue default_card_number = 1;
 }

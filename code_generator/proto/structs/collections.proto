@@ -47,3 +47,8 @@ message MapValue {
 message Int32Value {
   int32 value = 1;
 }
+
+message DateRangeValue {
+  int64 since = 1;
+  int64 until = 2;
+}

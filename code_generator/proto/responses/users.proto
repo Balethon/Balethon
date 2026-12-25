@@ -20,6 +20,10 @@ message LoadFullUsers {
   repeated structs.FullUserLegacy full_users = 1;
 }
 
+message GetFullUser {
+  structs.FullUser full_user = 1;
+}
+
 message SearchContacts {
   repeated structs.User users = 1;
   repeated structs.UserOutPeer user_peers = 2;
@@ -34,8 +38,14 @@ message ImportContacts {
   repeated structs.UserOutPeer user_peers = 4;
 }
 
-message GetFullUser {
-  structs.FullUser full_user = 1;
+message GetContacts {
+  repeated structs.User users = 1;
+  bool is_not_changed = 2;
+  repeated structs.UserOutPeer user_peers = 3;
+}
+
+message LoadBlockedUsers {
+  repeated structs.UserOutPeer user_peers = 1;
 }
 
 message GetUserFullPrivacy {
@@ -49,3 +59,5 @@ message GetUserPrivacyStatus {
 message GetUsersDefaultCardNumber {
   repeated structs.UserCardNo default_card_no = 1;
 }
+
+

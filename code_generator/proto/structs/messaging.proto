@@ -6,6 +6,7 @@ import "structs/collections.proto";
 import "structs/files.proto";
 import "structs/peers.proto";
 import "structs/poll.proto";
+import "structs/enrichment.proto";
 import "enums.proto";
 
 message DocumentExPhoto {
@@ -47,6 +48,59 @@ message DocumentEx {
   DocumentExAudio document_ex_audio = 5;
 }
 
+message MessageTag {
+  string text = 1;
+}
+
+message TextCommand {
+  string command = 1;
+  string args = 2;
+}
+
+message TextExMarkdown {
+  string markdown = 2;
+}
+
+message ParagraphStyle {
+  structs.BoolValue show_paragraph = 1;
+  structs.Color paragraph_color = 2;
+  structs.Color bg_color = 3;
+}
+
+message TextModernField {
+  string title = 1;
+  string value = 2;
+  structs.BoolValue is_short = 3;
+}
+
+message TextModernAttach {
+  structs.StringValue title = 1;
+  structs.StringValue title_url = 2;
+  structs.ImageLocation title_icon = 3;
+  structs.StringValue text = 4;
+  structs.ParagraphStyle style = 5;
+  repeated TextModernField fields = 6;
+}
+
+message TextModernMessage {
+  structs.StringValue text = 1;
+  structs.StringValue sender_name_override = 2;
+  structs.Avatar sender_photo_override = 3;
+  ParagraphStyle style = 4;
+  repeated TextModernAttach attaches = 5;
+}
+
+message TextLinkPreview {
+  structs.LinkPreview link_preview = 1;
+}
+
+message TextMessageEx {
+  TextCommand text_command = 1;
+  TextExMarkdown text_ex_markdown = 2;
+  TextModernMessage text_modern_message = 3;
+  TextLinkPreview text_link_preview = 4;
+}
+
 message DocumentMessage {
   int64 file_id = 1;
   int64 access_hash = 2;
@@ -56,11 +110,19 @@ message DocumentMessage {
   FastThumb thumb = 6;
   DocumentEx ext = 7;
   TextMessage caption = 8;
+  structs.StringValue check_sum = 9;
+  structs.StringValue algorithm = 10;
+  structs.Int32Value file_storage_version = 11;
+  structs.Int64Value grouped_id = 12;
+  MessageTag message_tag = 13;
+  int64 expires_at = 14;
 }
 
 message TextMessage {
   string text = 1;
   repeated int64 mentions = 2;
+  TextMessageEx ext = 3;
+  MessageTag message_tag = 4;
 }
 
 message InlineKeyboardMarkup {
@@ -109,6 +171,146 @@ message JsonMessage {
   string raw_json = 1;
 }
 
+message ServiceExBecameOrphaned {}
+
+message ServiceExChangedAbout {
+  structs.StringValue about = 1;
+}
+
+message ServiceExChangedAvatar {
+  structs.Avatar avatar = 1;
+}
+
+message ServiceExChangedNick {
+  structs.StringValue nick = 1;
+}
+
+message ServiceExChangedTitle {
+  string title = 1;
+}
+
+message ServiceExChangedTopic {
+  structs.StringValue topic = 1;
+}
+
+message ServiceExChatArchived {}
+
+message ServiceExChatRestored {}
+
+message ServiceExContactRegistered {
+  int32 uid = 1;
+}
+
+message ServiceExGroupCreated {}
+
+message ServiceExPhoneCall {
+  int32 duration = 1;
+  structs.Int64Value start_date = 2;
+  enums.CallDiscardReason discard_reason = 3;
+  structs.BoolValue is_video = 5;
+//  structs.Call call = 8;
+}
+
+message ServiceExPhoneMissed {}
+
+message ServiceExUserInvited {
+  int32 invited_uid = 1;
+}
+
+message ServiceExUserJoined {}
+
+message ServiceExUserKicked {
+  int32 kicked_uid = 1;
+}
+
+message ServiceExUserLeft {
+  int32 left_uid = 1;
+}
+
+message ServiceExGiftPacketOpened {
+  int32 user_id = 1;
+  int64 msg_rid = 2;
+  int64 msg_date = 3;
+}
+
+message ServiceExGiftPacketOpenedCompact {
+  int32 last_user_id = 1;
+  int32 others_count = 2;
+  int64 msg_rid = 3;
+  int64 msg_date = 4;
+}
+
+message ServiceExNewUserWelcome {}
+
+message ServiceExMiniAppDataSent {}
+
+message ServiceExAnonymousContact {
+  structs.StringValue desc = 1;
+}
+
+message ServiceExPassportDataSent {}
+
+message ServiceExTopicCreated {
+  structs.StringValue title = 1;
+  structs.StringValue emoji = 2;
+}
+
+message ServiceExTopicOpened {
+  structs.MessageId topic_id = 1;
+  int32 opener_id = 2;
+}
+
+message ServiceExTopicClosed {
+  structs.MessageId topic_id = 1;
+  int32 closer_id = 2;
+}
+
+message ServiceExTopicRenamed {
+  structs.MessageId topic_id = 1;
+  string title = 2;
+  string emoji = 3;
+  int32 renamer_id = 4;
+  string previous_title = 5;
+  string previous_emoji = 6;
+}
+
+message ServiceEx {
+  ServiceExBecameOrphaned service_ex_became_orphaned = 1;
+  ServiceExChangedAbout service_ex_changed_about = 2;
+  ServiceExChangedAvatar service_ex_changed_avatar = 3;
+  ServiceExChangedNick service_ex_changed_nick = 4;
+  ServiceExChangedTitle service_ex_changed_title = 5;
+  ServiceExChangedTopic service_ex_changed_topic = 6;
+  ServiceExChatArchived service_ex_chat_archived = 7;
+  ServiceExChatRestored service_ex_chat_restored = 8;
+  ServiceExContactRegistered service_ex_contact_registered = 9;
+  ServiceExGroupCreated service_ex_group_created = 10;
+  ServiceExPhoneCall service_ex_phone_call = 11;
+  ServiceExPhoneMissed service_ex_phone_missed = 12;
+  ServiceExUserInvited service_ex_user_invited = 13;
+  ServiceExUserJoined service_ex_user_joined = 14;
+  ServiceExUserKicked service_ex_user_kicked = 15;
+  ServiceExUserLeft service_ex_user_left = 16;
+  ServiceExGiftPacketOpened service_ex_gift_packet_opened = 17;
+  ServiceExGiftPacketOpenedCompact service_ex_gift_packet_opened_compact = 18;
+  ServiceExNewUserWelcome service_ex_new_user_welcome = 19;
+  //ServiceExGroupCallStarted service_ex_group_call_started = 20;
+  //ServiceExGroupCallEnded service_ex_group_call_ended = 21;
+  //ServiceExCallRecordStateChanged service_ex_call_record_state_changed = 22;
+  ServiceExMiniAppDataSent service_ex_mini_app_data_sent = 23;
+  ServiceExAnonymousContact service_ex_anonymous_contact = 24;
+  ServiceExPassportDataSent service_ex_passport_data_sent = 25;
+  ServiceExTopicCreated service_ex_topic_created = 26;
+  ServiceExTopicOpened service_ex_topic_opened = 27;
+  ServiceExTopicClosed service_ex_topic_closed = 28;
+  ServiceExTopicRenamed service_ex_topic_renamed = 29;
+}
+
+message ServiceMessage {
+  string text = 1;
+  ServiceEx ext = 2;
+}
+
 message StickerMessage {
   Int32Value sticker_id = 1;
   BytesValue fast_preview = 2;
@@ -116,6 +318,8 @@ message StickerMessage {
   ImageLocation image256 = 4;
   Int32Value sticker_collection_id = 5;
   Int64Value sticker_collection_access_hash = 6;
+  enums.StickerFormat format = 7;
+  structs.ImageLocation animation = 8;
 }
 
 message PollMessage {
@@ -130,6 +334,7 @@ message PollMessage {
 message Message {
   DocumentMessage document_message = 4;
   JsonMessage json_message = 7;
+  ServiceMessage service_message = 11;
   StickerMessage sticker_message = 12;
   TemplateMessage template_message = 13;
   TextMessage text_message = 15;
@@ -172,6 +377,8 @@ message QuotedMessage {
   int64 message_date = 4;
   Message quoted_message_content = 5;
   OutPeer quoted_peer = 6;
+  structs.StoryReference story = 8;
+  structs.StringValue author_sign = 10;
 }
 
 message MessageContainer {
@@ -192,6 +399,7 @@ message MessageContainer {
   bool has_comment = 15;
   Replies replies = 16;
   MessageId reply_to_top_id = 17;
+  structs.StringValue author_sign = 19;
 }
 
 message MessagesViews {
@@ -220,10 +428,16 @@ message Dialog {
   Message message = 7;
   int32 state = 8;
   Int64Value first_unread_date = 9;
+  MessageAttributes attributes = 10;
   ExInfo ex_info = 13;
   bool is_message_forwarded = 14;
+  repeated MessageId unread_mentions = 15;
+  repeated MessageId unread_reactions = 16;
   bool marked_as_unread = 17;
   bool is_mute = 18;
+  structs.ExPeer ex_peer = 19;
+  repeated Topic topics = 20;
+  enums.TopicsView topics_view = 21;
 }
 
 message StoryReference {
@@ -267,3 +481,65 @@ message ReactionContainer {
   int64 date = 2;
   repeated MessageReaction reactions = 3;
 }
+
+message PeerInfo {
+  structs.ExPeer peer = 1;
+  int64 last_message_date = 2;
+}
+
+message Topic {
+  structs.MessageId topic_id = 1;
+  string title = 2;
+  int64 last_msg_date = 3;
+  int64 last_msg_rid = 4;
+  structs.Message message = 5;
+  enums.TopicState state = 6;
+  bool is_message_forwarded = 7;
+  int32 sender_uid = 8;
+  structs.Int64Value first_unread_date = 9;
+  string emoji = 10;
+  int32 unread_count = 11;
+  int32 creator_uid = 12;
+  int64 closed_at = 13;
+  repeated structs.MessageId unread_mentions = 15;
+  repeated structs.MessageId unread_reactions = 16;
+  bool is_pinned = 17;
+}
+
+message DialogShort {
+  structs.Peer peer = 1 [deprecated = true];
+  int32 counter = 2;
+  int64 date = 3;
+  structs.ExInfo ex_info = 4 [deprecated = true];
+  structs.Int64Value first_unread_date = 5;
+  structs.BoolValue marked_as_unread = 6;
+  structs.ExPeer ex_peer = 7;
+}
+
+message DialogGroup {
+  string title = 1;
+  string key = 2;
+  repeated DialogShort dialogs = 3;
+}
+
+message Folder {
+  int32 id = 1;
+  string name = 2;
+  repeated structs.ExPeer peers = 3;
+  repeated structs.ExPeer unread_peers = 4 [deprecated = true];
+  bool is_reserved = 5;
+}
+
+message UnreadPeer {
+  structs.ExPeer peer = 1;
+  int64 last_message_date = 2;
+  bool is_muted = 3;
+  bool marked_as_unread = 4;
+}
+
+message RepliesContainer {
+  int64 rid = 1;
+  int64 date = 2;
+  Replies replies_info = 3;
+}
+

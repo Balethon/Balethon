@@ -34,6 +34,7 @@ message Group {
   enums.Restriction restriction = 40;
   structs.BoolValue sign_messages = 41;
   structs.BoolValue slow_mode_enabled = 42;
+  structs.BoolValue topics_enabled = 43;
 }
 
 message FullGroup {
@@ -70,6 +71,10 @@ message FullGroup {
   Int64Value slow_mode_next_send_date = 31;
   structs.BoolValue message_categorization_enabled = 32;
   repeated structs.MessageCategory message_categories = 33;
+  structs.BoolValue topics_enabled = 34;
+  repeated structs.MessageContainer pins = 35;
+  int32 total_pins = 36;
+  int32 pins_page_size = 37;
 }
 
 message PublicGroup {
@@ -103,6 +108,7 @@ message Permissions {
   structs.BoolValue send_forwarded_message = 18;
   structs.BoolValue add_story = 19;
   structs.BoolValue manage_call = 20;
+  structs.BoolValue create_topic = 21;
 }
 
 message LoadMembersCondition {
