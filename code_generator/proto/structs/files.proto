@@ -81,3 +81,16 @@ message UploadAllowance {
   int64 danger_zone_entrance_bytes = 4;
   bool unlimited = 5;
 }
+
+message RgbColor {
+  int32 rgb = 1;
+}
+
+message PredefinedColor {
+  enums.Colors color = 1;
+}
+
+message Color {
+  RgbColor rgb_color = 1;
+  PredefinedColor predefined_color = 2;
+}

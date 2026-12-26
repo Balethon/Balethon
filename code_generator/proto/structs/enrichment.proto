@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package structs;
+
+import "enums.proto";
+
+message OpenGraphImage {
+  string url = 1;
+  string secure_url = 2;
+  string type = 3;
+  int32 height = 4;
+  int32 width = 5;
+}
+
+message OpenGraphObject {
+  string type = 1;
+  string url = 2;
+  string title = 3;
+  string description = 4;
+  repeated OpenGraphImage images = 5;
+}
+
+message LinkPreview {
+  enums.LinkPreviewType link_preview_type = 1;
+  OpenGraphObject open_graph_object = 2;
+}

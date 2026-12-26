@@ -4,6 +4,8 @@ package requests;
 
 import "structs/peers.proto";
 import "structs/messaging.proto";
+import "structs/collections.proto";
+import "enums.proto";
 
 // Service name: bale.messaging.v2.Messaging
 
@@ -14,6 +16,7 @@ message SendMessage {
   structs.MessageOutReference quoted_message_reference = 5;
   structs.Peer ex_peer = 6;
   structs.MessageId thread_id = 8;
+  structs.BoolValue receive_full_message_update = 9;
 }
 
 message UpdateMessage {
@@ -33,6 +36,9 @@ message ForwardMessages {
   structs.Peer peer = 1;
   repeated int64 rid = 2;
   repeated structs.HistoryMessageIdentifier forwarded_messages = 3;
+  structs.Int64Value grouped_id = 4;
+  bool hide_sender = 5;
+  structs.MessageId thread_id = 6;
 }
 
 message LoadHistory {
@@ -43,7 +49,6 @@ message LoadHistory {
   repeated int32 optimizations = 6;
 }
 
-// Method: PinMessage
 message PinMessages {
   structs.Peer peer = 1;
   structs.MessageId message_id = 2;
@@ -63,8 +68,9 @@ message LoadPinnedMessages {
 message SendMultiMediaMessage {
   structs.ExPeer peer = 1;
   repeated structs.SingleMedia multi_media = 2;
-  //structs.MessageOutReference replied_message = 3;
+  structs.MessageOutReference replied_message = 3;
   uint64 grouped_id = 4;
+  structs.MessageId thread_id = 5;
 }
 
 message LoadDialogs {
@@ -74,4 +80,205 @@ message LoadDialogs {
   int32 dialog_type = 4;
   bool exclude_pinned_dialogs = 5;
   int32 archive_filter = 6;
+}
+
+message LoadPeers {}
+
+message LoadPeerDialogs {
+  repeated structs.OutPeer peers = 1;
+}
+
+message CreateTopic {
+  structs.ExPeer ex_peer = 1;
+  string title = 2;
+  int64 rid = 3;
+  string emoji = 4;
+}
+
+message GetTopics {
+  structs.ExPeer ex_peer = 1;
+  int64 min_date = 2;
+  int32 limit = 3;
+}
+
+message EditTopic {
+  structs.ExPeer ex_peer = 1;
+  structs.MessageId topic_id = 2;
+  string title = 3;
+  string emoji = 4;
+  enums.TopicState state = 5;
+  int64 rid = 7;
+}
+
+message DeleteTopic {
+  structs.ExPeer ex_peer = 1;
+  structs.MessageId topic_id = 2;
+}
+
+message PinTopics {
+  structs.ExPeer ex_peer = 1;
+  repeated structs.MessageId topic_ids = 2;
+}
+
+message UnpinTopics {
+  structs.ExPeer ex_peer = 1;
+  repeated structs.MessageId topic_ids = 2;
+}
+
+message GetTopicByID {
+  structs.ExPeer ex_peer = 1;
+  structs.MessageId topic_id = 2;
+}
+
+message SetTopicsView {
+  structs.ExPeer ex_peer = 1;
+  enums.TopicsView topics_view = 2;
+}
+
+message ClearTopic {
+  structs.ExPeer ex_peer = 1;
+  structs.MessageId topic_id = 2;
+}
+
+message ReorderPinnedTopics {
+  structs.ExPeer ex_peer = 1;
+  repeated structs.MessageId topic_ids = 2;
+}
+
+message MarkDialogsAsUnread {
+  repeated structs.ExPeer peers = 1;
+}
+
+message PinDialogs {
+  repeated structs.ExPeer peers = 1;
+  int32 folder_id = 2;
+}
+
+message UnpinDialogs {
+  repeated structs.ExPeer peers = 1;
+  int32 folder_id = 2;
+}
+
+message LoadPinnedDialogs {
+  int32 folder_id = 1;
+}
+
+message LoadGroupedDialogs {
+  repeated enums.UpdateOptimization optimizations = 1;
+  enums.ArchiveFilter archive_filter = 2;
+}
+
+message ReorderPinnedDialogs {
+  repeated structs.ExPeer peers = 1;
+  int32 folder_id = 2;
+}
+
+message ArchiveDialogs {
+  repeated structs.ExPeer ex_peers = 1;
+}
+
+message UnArchiveDialogs {
+  repeated structs.ExPeer ex_peers = 1;
+}
+
+message LoadArchived {
+  structs.BytesValue next_offset = 1;
+  int32 limit = 2;
+  repeated enums.UpdateOptimization optimizations = 3;
+}
+
+message MarkDialogsAsRead {
+  repeated structs.ExPeer peers = 1;
+}
+
+message LoadFolderDialogs {
+  int64 min_date = 1;
+  int32 limit = 2;
+  int32 folder_id = 3;
+  enums.ArchiveFilter archive_filter = 4;
+}
+
+message LoadFolders {
+  bool include_muted_unread_peers = 1;
+  bool is_new_user = 2;
+}
+
+message CreateFolder {
+  string name = 1;
+  repeated structs.ExPeer peers = 2;
+}
+
+message EditFolder {
+  int32 folder_id = 1;
+  string name = 2;
+  repeated structs.ExPeer added_peers = 3;
+  repeated structs.ExPeer deleted_peers = 4;
+}
+
+message DeleteFolder {
+  int32 folder_id = 1;
+}
+
+message ReorderFolders {
+  repeated int32 folder_ids = 1;
+}
+
+message CreateReservedFolder {
+  int32 folder_id = 1;
+}
+
+message CreateThread {
+  structs.OutExPeer peer = 1;
+  int64 date = 2;
+  int64 random_id = 3;
+  string title = 4;
+}
+
+message DeleteChat {
+  structs.OutPeer peer = 1;
+}
+
+message ClearChat {
+  structs.OutPeer peer = 1;
+}
+
+message MessageRead {
+  structs.OutPeer peer = 1 [deprecated = true];
+  int64 date = 2;
+  structs.ExPeer ex_peer = 3;
+  structs.MessageId thread_id = 4;
+}
+
+message GetMessagesRepliesInfo {
+  structs.ExPeer peer = 1;
+  repeated structs.MessageId mids = 2;
+}
+
+message GetDiscussionMessage {
+  structs.ExPeer peer = 1;
+  structs.MessageId message_id = 2;
+}
+
+message MessageReceived {
+  structs.OutPeer peer = 1;
+  int64 date = 2;
+}
+
+message LoadReplies {
+  structs.ExPeer peer = 1;
+  structs.MessageId thread_id = 2;
+  int64 date = 3;
+  enums.ListLoadMode load_mode = 4;
+  int32 limit = 5;
+}
+
+message MentionRead {
+  structs.ExPeer peer = 1;
+  structs.MessageId message_id = 2;
+  structs.MessageId topic_id = 4;
+}
+
+message FetchProtectedMessage {
+  structs.OutExPeer peer = 1;
+  structs.MessageId message_id = 2;
 }

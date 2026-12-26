@@ -6,6 +6,7 @@ import "structs/messaging.proto";
 import "structs/groups.proto";
 import "structs/users.proto";
 import "structs/peers.proto";
+import "structs/collections.proto";
 
 message LoadHistory {
   repeated structs.MessageContainer history = 1;
@@ -21,4 +22,119 @@ message LoadDialogs {
 
 message LoadPinnedMessages {
   repeated structs.MessageContainer pinned_messages = 1;
+}
+
+message LoadPeers {
+  repeated structs.PeerInfo peers = 2;
+}
+
+message LoadPeerDialogs {
+  repeated structs.Dialog dialogs = 1;
+  repeated structs.Group groups = 2;
+  repeated structs.User users = 3;
+  repeated structs.UserOutPeer user_peers = 4;
+  repeated structs.GroupOutPeer group_peers = 5;
+}
+
+message CreateTopic {
+  structs.MessageId topic_id = 1;
+}
+
+message GetTopics {
+  repeated structs.Topic topics = 1;
+}
+
+message PinTopics {
+  repeated structs.MessageId topic_ids = 1;
+}
+
+message GetTopicByID {
+  structs.Topic topic = 1;
+}
+
+message ReorderPinnedTopics {
+  repeated structs.MessageId topic_ids = 1;
+}
+
+message PinDialogs {
+  repeated structs.Dialog dialogs = 1;
+  repeated structs.ExPeer peers = 2;
+}
+
+message LoadPinnedDialogs {
+  repeated structs.Dialog dialogs = 1;
+}
+
+message LoadGroupedDialogs {
+  repeated structs.DialogGroup dialogs = 1;
+  repeated structs.User users = 2;
+  repeated structs.Group groups = 3;
+  structs.BoolValue show_archived = 4;
+  structs.BoolValue show_invite = 5;
+  repeated structs.UserOutPeer user_peers = 6;
+  repeated structs.GroupOutPeer group_peers = 7;
+}
+
+message ReorderPinnedDialogs {
+  repeated structs.Dialog dialogs = 1;
+  repeated structs.ExPeer peers = 2;
+}
+
+message LoadArchived {
+  repeated structs.Group groups = 1;
+  repeated structs.User users = 2;
+  repeated structs.Dialog dialogs = 3;
+  structs.BytesValue next_offset = 4;
+  repeated structs.UserOutPeer user_peers = 5;
+  repeated structs.GroupOutPeer group_peers = 6;
+}
+
+message LoadFolderDialogs {
+  repeated structs.Dialog dialogs = 1;
+}
+
+message LoadFolders {
+  repeated structs.Folder folders = 1;
+  repeated structs.UnreadPeer unread_peers = 2;
+}
+
+message CreateFolder {
+  int32 folder_id = 1;
+  int32 index = 2;
+  repeated structs.ExPeer unread_peers = 3;
+}
+
+message EditFolder {
+  repeated structs.ExPeer unread_peers = 1;
+}
+
+message ReorderFolders {
+  repeated int32 folder_ids = 1;
+}
+
+message CreateReservedFolder {
+  int32 index = 1;
+  repeated structs.ExPeer unread_peers = 2;
+}
+
+message CreateThread {
+  int32 thread_id = 1;
+}
+
+message GetMessagesRepliesInfo {
+  repeated structs.RepliesContainer containers = 1;
+}
+
+message GetDiscussionMessage {
+  structs.MessageContainer discussion_message = 1;
+}
+
+message LoadReplies {
+  repeated structs.MessageContainer history = 1;
+  repeated structs.User users = 2;
+  repeated structs.UserOutPeer user_peers = 3;
+}
+
+message FetchProtectedMessage {
+  structs.MessageContainer history = 1;
 }
