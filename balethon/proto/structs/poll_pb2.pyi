@@ -37,3 +37,21 @@ class PollResult(_message.Message):
     poll_id: int
     voters_count: int
     def __init__(self, option_results: _Optional[_Iterable[_Union[OptionResult, _Mapping]]] = ..., recent_voters: _Optional[_Iterable[int]] = ..., chosen_option_ids: _Optional[_Iterable[int]] = ..., is_closed: bool = ..., poll_id: _Optional[int] = ..., voters_count: _Optional[int] = ...) -> None: ...
+
+class Voter(_message.Message):
+    __slots__ = ("user_id", "voted_at")
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    VOTED_AT_FIELD_NUMBER: _ClassVar[int]
+    user_id: int
+    voted_at: int
+    def __init__(self, user_id: _Optional[int] = ..., voted_at: _Optional[int] = ...) -> None: ...
+
+class FullOptionResult(_message.Message):
+    __slots__ = ("option_id", "votes_count", "voters")
+    OPTION_ID_FIELD_NUMBER: _ClassVar[int]
+    VOTES_COUNT_FIELD_NUMBER: _ClassVar[int]
+    VOTERS_FIELD_NUMBER: _ClassVar[int]
+    option_id: int
+    votes_count: int
+    voters: _containers.RepeatedCompositeFieldContainer[Voter]
+    def __init__(self, option_id: _Optional[int] = ..., votes_count: _Optional[int] = ..., voters: _Optional[_Iterable[_Union[Voter, _Mapping]]] = ...) -> None: ...

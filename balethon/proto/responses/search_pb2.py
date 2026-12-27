@@ -26,15 +26,20 @@ from ..structs import users_pb2 as structs_dot_users__pb2
 from ..structs import peers_pb2 as structs_dot_peers__pb2
 from ..structs import groups_pb2 as structs_dot_groups__pb2
 from ..structs import search_pb2 as structs_dot_search__pb2
+from ..structs import collections_pb2 as structs_dot_collections__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16responses/search.proto\x12\tresponses\x1a\x13structs/users.proto\x1a\x13structs/peers.proto\x1a\x14structs/groups.proto\x1a\x14structs/search.proto\"\xdb\x01\n\x12ResponseSearchPeer\x12\x31\n\x0esearch_results\x18\x01 \x03(\x0b\x32\x19.structs.PeerSearchResult\x12\x1c\n\x05users\x18\x02 \x03(\x0b\x32\r.structs.User\x12\x1e\n\x06groups\x18\x03 \x03(\x0b\x32\x0e.structs.Group\x12(\n\nuser_peers\x18\x04 \x03(\x0b\x32\x14.structs.UserOutPeer\x12*\n\x0bgroup_peers\x18\x05 \x03(\x0b\x32\x15.structs.GroupOutPeerb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16responses/search.proto\x12\tresponses\x1a\x13structs/users.proto\x1a\x13structs/peers.proto\x1a\x14structs/groups.proto\x1a\x14structs/search.proto\x1a\x19structs/collections.proto\"\xd3\x01\n\nSearchPeer\x12\x31\n\x0esearch_results\x18\x01 \x03(\x0b\x32\x19.structs.PeerSearchResult\x12\x1c\n\x05users\x18\x02 \x03(\x0b\x32\r.structs.User\x12\x1e\n\x06groups\x18\x03 \x03(\x0b\x32\x0e.structs.Group\x12(\n\nuser_peers\x18\x04 \x03(\x0b\x32\x14.structs.UserOutPeer\x12*\n\x0bgroup_peers\x18\x05 \x03(\x0b\x32\x15.structs.GroupOutPeer\"b\n\rSearchMembers\x12#\n\x05users\x18\x01 \x03(\x0b\x32\x14.structs.UserOutPeer\x12,\n\x0fload_more_state\x18\x02 \x01(\x0b\x32\x13.structs.BytesValue\"\xa4\x02\n\x0eSearchMessages\x12\x32\n\x0esearch_results\x18\x01 \x03(\x0b\x32\x1a.structs.MessageSearchItem\x12\x1c\n\x05users\x18\x02 \x03(\x0b\x32\r.structs.User\x12\x1e\n\x06groups\x18\x03 \x03(\x0b\x32\x0e.structs.Group\x12,\n\x0fload_more_state\x18\x04 \x01(\x0b\x32\x13.structs.BytesValue\x12,\n\x0euser_out_peers\x18\x05 \x03(\x0b\x32\x14.structs.UserOutPeer\x12.\n\x0fgroup_out_peers\x18\x06 \x03(\x0b\x32\x15.structs.GroupOutPeer\x12\x14\n\x0cresult_count\x18\x07 \x01(\x05\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'responses.search_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_RESPONSESEARCHPEER']._serialized_start=124
-  _globals['_RESPONSESEARCHPEER']._serialized_end=343
+  _globals['_SEARCHPEER']._serialized_start=151
+  _globals['_SEARCHPEER']._serialized_end=362
+  _globals['_SEARCHMEMBERS']._serialized_start=364
+  _globals['_SEARCHMEMBERS']._serialized_end=462
+  _globals['_SEARCHMESSAGES']._serialized_start=465
+  _globals['_SEARCHMESSAGES']._serialized_end=757
 # @@protoc_insertion_point(module_scope)

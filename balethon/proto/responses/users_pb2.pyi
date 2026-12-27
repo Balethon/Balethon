@@ -29,6 +29,12 @@ class LoadFullUsers(_message.Message):
     full_users: _containers.RepeatedCompositeFieldContainer[_users_pb2.FullUserLegacy]
     def __init__(self, full_users: _Optional[_Iterable[_Union[_users_pb2.FullUserLegacy, _Mapping]]] = ...) -> None: ...
 
+class GetFullUser(_message.Message):
+    __slots__ = ("full_user",)
+    FULL_USER_FIELD_NUMBER: _ClassVar[int]
+    full_user: _users_pb2.FullUser
+    def __init__(self, full_user: _Optional[_Union[_users_pb2.FullUser, _Mapping]] = ...) -> None: ...
+
 class SearchContacts(_message.Message):
     __slots__ = ("users", "user_peers", "groups", "group_peers")
     USERS_FIELD_NUMBER: _ClassVar[int]
@@ -53,11 +59,21 @@ class ImportContacts(_message.Message):
     user_peers: _containers.RepeatedCompositeFieldContainer[_peers_pb2.UserOutPeer]
     def __init__(self, users: _Optional[_Iterable[_Union[_users_pb2.User, _Mapping]]] = ..., seq: _Optional[int] = ..., state: _Optional[bytes] = ..., user_peers: _Optional[_Iterable[_Union[_peers_pb2.UserOutPeer, _Mapping]]] = ...) -> None: ...
 
-class GetFullUser(_message.Message):
-    __slots__ = ("full_user",)
-    FULL_USER_FIELD_NUMBER: _ClassVar[int]
-    full_user: _users_pb2.FullUser
-    def __init__(self, full_user: _Optional[_Union[_users_pb2.FullUser, _Mapping]] = ...) -> None: ...
+class GetContacts(_message.Message):
+    __slots__ = ("users", "is_not_changed", "user_peers")
+    USERS_FIELD_NUMBER: _ClassVar[int]
+    IS_NOT_CHANGED_FIELD_NUMBER: _ClassVar[int]
+    USER_PEERS_FIELD_NUMBER: _ClassVar[int]
+    users: _containers.RepeatedCompositeFieldContainer[_users_pb2.User]
+    is_not_changed: bool
+    user_peers: _containers.RepeatedCompositeFieldContainer[_peers_pb2.UserOutPeer]
+    def __init__(self, users: _Optional[_Iterable[_Union[_users_pb2.User, _Mapping]]] = ..., is_not_changed: bool = ..., user_peers: _Optional[_Iterable[_Union[_peers_pb2.UserOutPeer, _Mapping]]] = ...) -> None: ...
+
+class LoadBlockedUsers(_message.Message):
+    __slots__ = ("user_peers",)
+    USER_PEERS_FIELD_NUMBER: _ClassVar[int]
+    user_peers: _containers.RepeatedCompositeFieldContainer[_peers_pb2.UserOutPeer]
+    def __init__(self, user_peers: _Optional[_Iterable[_Union[_peers_pb2.UserOutPeer, _Mapping]]] = ...) -> None: ...
 
 class GetUserFullPrivacy(_message.Message):
     __slots__ = ("privacy",)

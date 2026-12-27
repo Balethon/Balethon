@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from ..structs import poll_pb2 as structs_dot_poll__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14responses/poll.proto\x12\tresponses\x1a\x12structs/poll.proto\"0\n\x04Vote\x12(\n\x0bpoll_result\x18\x01 \x01(\x0b\x32\x13.structs.PollResultb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14responses/poll.proto\x12\tresponses\x1a\x12structs/poll.proto\"0\n\x04Vote\x12(\n\x0bpoll_result\x18\x01 \x01(\x0b\x32\x13.structs.PollResult\"\x1d\n\nCreatePoll\x12\x0f\n\x07poll_id\x18\x01 \x01(\x03\"H\n\x11GetFullPollResult\x12\x33\n\x10\x66ull_poll_result\x18\x01 \x03(\x0b\x32\x19.structs.FullOptionResult\";\n\x0eGetPollResults\x12)\n\x0cpoll_results\x18\x01 \x03(\x0b\x32\x13.structs.PollResultb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,4 +34,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_VOTE']._serialized_start=55
   _globals['_VOTE']._serialized_end=103
+  _globals['_CREATEPOLL']._serialized_start=105
+  _globals['_CREATEPOLL']._serialized_end=134
+  _globals['_GETFULLPOLLRESULT']._serialized_start=136
+  _globals['_GETFULLPOLLRESULT']._serialized_end=208
+  _globals['_GETPOLLRESULTS']._serialized_start=210
+  _globals['_GETPOLLRESULTS']._serialized_end=269
 # @@protoc_insertion_point(module_scope)

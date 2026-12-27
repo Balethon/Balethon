@@ -24,33 +24,115 @@ _sym_db = _symbol_database.Default()
 
 from ..structs import peers_pb2 as structs_dot_peers__pb2
 from ..structs import messaging_pb2 as structs_dot_messaging__pb2
+from ..structs import collections_pb2 as structs_dot_collections__pb2
+from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18requests/messaging.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x17structs/messaging.proto\"\xe1\x01\n\x0bSendMessage\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12!\n\x07message\x18\x03 \x01(\x0b\x32\x10.structs.Message\x12>\n\x18quoted_message_reference\x18\x05 \x01(\x0b\x32\x1c.structs.MessageOutReference\x12\x1e\n\x07\x65x_peer\x18\x06 \x01(\x0b\x32\r.structs.Peer\x12%\n\tthread_id\x18\x08 \x01(\x0b\x32\x12.structs.MessageId\"d\n\rUpdateMessage\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12)\n\x0fupdated_message\x18\x03 \x01(\x0b\x32\x10.structs.Message\"r\n\rDeleteMessage\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0c\n\x04rids\x18\x02 \x03(\x03\x12#\n\x05\x64\x61tes\x18\x03 \x01(\x0b\x32\x14.structs.DeleteDates\x12\x11\n\tjust_mine\x18\x04 \x01(\x08\"z\n\x0f\x46orwardMessages\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x03(\x03\x12=\n\x12\x66orwarded_messages\x18\x03 \x03(\x0b\x32!.structs.HistoryMessageIdentifier\"q\n\x0bLoadHistory\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0c\n\x04\x64\x61te\x18\x02 \x01(\x03\x12\x11\n\tload_mode\x18\x04 \x01(\x05\x12\r\n\x05limit\x18\x05 \x01(\x05\x12\x15\n\roptimizations\x18\x06 \x03(\x05\"e\n\x0bPinMessages\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12&\n\nmessage_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\x12\x11\n\tjust_mine\x18\x03 \x01(\x08\"d\n\rUnPinMessages\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12\'\n\x0bmessage_ids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\x12\x0b\n\x03\x61ll\x18\x03 \x01(\x08\"3\n\x12LoadPinnedMessages\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\"u\n\x15SendMultiMediaMessage\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12)\n\x0bmulti_media\x18\x02 \x03(\x0b\x32\x14.structs.SingleMedia\x12\x12\n\ngrouped_id\x18\x04 \x01(\x04\"\x92\x01\n\x0bLoadDialogs\x12\x10\n\x08min_date\x18\x01 \x01(\x03\x12\r\n\x05limit\x18\x02 \x01(\x05\x12\x15\n\roptimizations\x18\x03 \x03(\x05\x12\x13\n\x0b\x64ialog_type\x18\x04 \x01(\x05\x12\x1e\n\x16\x65xclude_pinned_dialogs\x18\x05 \x01(\x08\x12\x16\n\x0e\x61rchive_filter\x18\x06 \x01(\x05\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18requests/messaging.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x17structs/messaging.proto\x1a\x19structs/collections.proto\x1a\x0b\x65nums.proto\"\x9a\x02\n\x0bSendMessage\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12!\n\x07message\x18\x03 \x01(\x0b\x32\x10.structs.Message\x12>\n\x18quoted_message_reference\x18\x05 \x01(\x0b\x32\x1c.structs.MessageOutReference\x12\x1e\n\x07\x65x_peer\x18\x06 \x01(\x0b\x32\r.structs.Peer\x12%\n\tthread_id\x18\x08 \x01(\x0b\x32\x12.structs.MessageId\x12\x37\n\x1breceive_full_message_update\x18\t \x01(\x0b\x32\x12.structs.BoolValue\"d\n\rUpdateMessage\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12)\n\x0fupdated_message\x18\x03 \x01(\x0b\x32\x10.structs.Message\"r\n\rDeleteMessage\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0c\n\x04rids\x18\x02 \x03(\x03\x12#\n\x05\x64\x61tes\x18\x03 \x01(\x0b\x32\x14.structs.DeleteDates\x12\x11\n\tjust_mine\x18\x04 \x01(\x08\"\xdf\x01\n\x0f\x46orwardMessages\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x03(\x03\x12=\n\x12\x66orwarded_messages\x18\x03 \x03(\x0b\x32!.structs.HistoryMessageIdentifier\x12\'\n\ngrouped_id\x18\x04 \x01(\x0b\x32\x13.structs.Int64Value\x12\x13\n\x0bhide_sender\x18\x05 \x01(\x08\x12%\n\tthread_id\x18\x06 \x01(\x0b\x32\x12.structs.MessageId\"q\n\x0bLoadHistory\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0c\n\x04\x64\x61te\x18\x02 \x01(\x03\x12\x11\n\tload_mode\x18\x04 \x01(\x05\x12\r\n\x05limit\x18\x05 \x01(\x05\x12\x15\n\roptimizations\x18\x06 \x03(\x05\"e\n\x0bPinMessages\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12&\n\nmessage_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\x12\x11\n\tjust_mine\x18\x03 \x01(\x08\"d\n\rUnPinMessages\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12\'\n\x0bmessage_ids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\x12\x0b\n\x03\x61ll\x18\x03 \x01(\x08\"3\n\x12LoadPinnedMessages\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\"\xd3\x01\n\x15SendMultiMediaMessage\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12)\n\x0bmulti_media\x18\x02 \x03(\x0b\x32\x14.structs.SingleMedia\x12\x35\n\x0freplied_message\x18\x03 \x01(\x0b\x32\x1c.structs.MessageOutReference\x12\x12\n\ngrouped_id\x18\x04 \x01(\x04\x12%\n\tthread_id\x18\x05 \x01(\x0b\x32\x12.structs.MessageId\"\x92\x01\n\x0bLoadDialogs\x12\x10\n\x08min_date\x18\x01 \x01(\x03\x12\r\n\x05limit\x18\x02 \x01(\x05\x12\x15\n\roptimizations\x18\x03 \x03(\x05\x12\x13\n\x0b\x64ialog_type\x18\x04 \x01(\x05\x12\x1e\n\x16\x65xclude_pinned_dialogs\x18\x05 \x01(\x08\x12\x16\n\x0e\x61rchive_filter\x18\x06 \x01(\x05\"\x0b\n\tLoadPeers\"2\n\x0fLoadPeerDialogs\x12\x1f\n\x05peers\x18\x01 \x03(\x0b\x32\x10.structs.OutPeer\"Z\n\x0b\x43reateTopic\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12\r\n\x05title\x18\x02 \x01(\t\x12\x0b\n\x03rid\x18\x03 \x01(\x03\x12\r\n\x05\x65moji\x18\x04 \x01(\t\"N\n\tGetTopics\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12\x10\n\x08min_date\x18\x02 \x01(\x03\x12\r\n\x05limit\x18\x03 \x01(\x05\"\xa0\x01\n\tEditTopic\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12$\n\x08topic_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\x12\r\n\x05title\x18\x03 \x01(\t\x12\r\n\x05\x65moji\x18\x04 \x01(\t\x12 \n\x05state\x18\x05 \x01(\x0e\x32\x11.enums.TopicState\x12\x0b\n\x03rid\x18\x07 \x01(\x03\"U\n\x0b\x44\x65leteTopic\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12$\n\x08topic_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\"T\n\tPinTopics\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12%\n\ttopic_ids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\"V\n\x0bUnpinTopics\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12%\n\ttopic_ids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\"V\n\x0cGetTopicByID\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12$\n\x08topic_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\"Y\n\rSetTopicsView\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12&\n\x0btopics_view\x18\x02 \x01(\x0e\x32\x11.enums.TopicsView\"T\n\nClearTopic\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12$\n\x08topic_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\"^\n\x13ReorderPinnedTopics\x12 \n\x07\x65x_peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12%\n\ttopic_ids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\"5\n\x13MarkDialogsAsUnread\x12\x1e\n\x05peers\x18\x01 \x03(\x0b\x32\x0f.structs.ExPeer\"?\n\nPinDialogs\x12\x1e\n\x05peers\x18\x01 \x03(\x0b\x32\x0f.structs.ExPeer\x12\x11\n\tfolder_id\x18\x02 \x01(\x05\"A\n\x0cUnpinDialogs\x12\x1e\n\x05peers\x18\x01 \x03(\x0b\x32\x0f.structs.ExPeer\x12\x11\n\tfolder_id\x18\x02 \x01(\x05\"&\n\x11LoadPinnedDialogs\x12\x11\n\tfolder_id\x18\x01 \x01(\x05\"t\n\x12LoadGroupedDialogs\x12\x30\n\roptimizations\x18\x01 \x03(\x0e\x32\x19.enums.UpdateOptimization\x12,\n\x0e\x61rchive_filter\x18\x02 \x01(\x0e\x32\x14.enums.ArchiveFilter\"I\n\x14ReorderPinnedDialogs\x12\x1e\n\x05peers\x18\x01 \x03(\x0b\x32\x0f.structs.ExPeer\x12\x11\n\tfolder_id\x18\x02 \x01(\x05\"3\n\x0e\x41rchiveDialogs\x12!\n\x08\x65x_peers\x18\x01 \x03(\x0b\x32\x0f.structs.ExPeer\"5\n\x10UnArchiveDialogs\x12!\n\x08\x65x_peers\x18\x01 \x03(\x0b\x32\x0f.structs.ExPeer\"y\n\x0cLoadArchived\x12(\n\x0bnext_offset\x18\x01 \x01(\x0b\x32\x13.structs.BytesValue\x12\r\n\x05limit\x18\x02 \x01(\x05\x12\x30\n\roptimizations\x18\x03 \x03(\x0e\x32\x19.enums.UpdateOptimization\"3\n\x11MarkDialogsAsRead\x12\x1e\n\x05peers\x18\x01 \x03(\x0b\x32\x0f.structs.ExPeer\"u\n\x11LoadFolderDialogs\x12\x10\n\x08min_date\x18\x01 \x01(\x03\x12\r\n\x05limit\x18\x02 \x01(\x05\x12\x11\n\tfolder_id\x18\x03 \x01(\x05\x12,\n\x0e\x61rchive_filter\x18\x04 \x01(\x0e\x32\x14.enums.ArchiveFilter\"F\n\x0bLoadFolders\x12\"\n\x1ainclude_muted_unread_peers\x18\x01 \x01(\x08\x12\x13\n\x0bis_new_user\x18\x02 \x01(\x08\"<\n\x0c\x43reateFolder\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x1e\n\x05peers\x18\x02 \x03(\x0b\x32\x0f.structs.ExPeer\"{\n\nEditFolder\x12\x11\n\tfolder_id\x18\x01 \x01(\x05\x12\x0c\n\x04name\x18\x02 \x01(\t\x12$\n\x0b\x61\x64\x64\x65\x64_peers\x18\x03 \x03(\x0b\x32\x0f.structs.ExPeer\x12&\n\rdeleted_peers\x18\x04 \x03(\x0b\x32\x0f.structs.ExPeer\"!\n\x0c\x44\x65leteFolder\x12\x11\n\tfolder_id\x18\x01 \x01(\x05\"$\n\x0eReorderFolders\x12\x12\n\nfolder_ids\x18\x01 \x03(\x05\")\n\x14\x43reateReservedFolder\x12\x11\n\tfolder_id\x18\x01 \x01(\x05\"`\n\x0c\x43reateThread\x12 \n\x04peer\x18\x01 \x01(\x0b\x32\x12.structs.OutExPeer\x12\x0c\n\x04\x64\x61te\x18\x02 \x01(\x03\x12\x11\n\trandom_id\x18\x03 \x01(\x03\x12\r\n\x05title\x18\x04 \x01(\t\",\n\nDeleteChat\x12\x1e\n\x04peer\x18\x01 \x01(\x0b\x32\x10.structs.OutPeer\"+\n\tClearChat\x12\x1e\n\x04peer\x18\x01 \x01(\x0b\x32\x10.structs.OutPeer\"\x88\x01\n\x0bMessageRead\x12\"\n\x04peer\x18\x01 \x01(\x0b\x32\x10.structs.OutPeerB\x02\x18\x01\x12\x0c\n\x04\x64\x61te\x18\x02 \x01(\x03\x12 \n\x07\x65x_peer\x18\x03 \x01(\x0b\x32\x0f.structs.ExPeer\x12%\n\tthread_id\x18\x04 \x01(\x0b\x32\x12.structs.MessageId\"Y\n\x16GetMessagesRepliesInfo\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12 \n\x04mids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\"]\n\x14GetDiscussionMessage\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12&\n\nmessage_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\"?\n\x0fMessageReceived\x12\x1e\n\x04peer\x18\x01 \x01(\x0b\x32\x10.structs.OutPeer\x12\x0c\n\x04\x64\x61te\x18\x02 \x01(\x03\"\x98\x01\n\x0bLoadReplies\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12%\n\tthread_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\x12\x0c\n\x04\x64\x61te\x18\x03 \x01(\x03\x12&\n\tload_mode\x18\x04 \x01(\x0e\x32\x13.enums.ListLoadMode\x12\r\n\x05limit\x18\x05 \x01(\x05\"z\n\x0bMentionRead\x12\x1d\n\x04peer\x18\x01 \x01(\x0b\x32\x0f.structs.ExPeer\x12&\n\nmessage_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\x12$\n\x08topic_id\x18\x04 \x01(\x0b\x32\x12.structs.MessageId\"a\n\x15\x46\x65tchProtectedMessage\x12 \n\x04peer\x18\x01 \x01(\x0b\x32\x12.structs.OutExPeer\x12&\n\nmessage_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageIdb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'requests.messaging_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_SENDMESSAGE']._serialized_start=85
-  _globals['_SENDMESSAGE']._serialized_end=310
-  _globals['_UPDATEMESSAGE']._serialized_start=312
-  _globals['_UPDATEMESSAGE']._serialized_end=412
-  _globals['_DELETEMESSAGE']._serialized_start=414
-  _globals['_DELETEMESSAGE']._serialized_end=528
-  _globals['_FORWARDMESSAGES']._serialized_start=530
-  _globals['_FORWARDMESSAGES']._serialized_end=652
-  _globals['_LOADHISTORY']._serialized_start=654
-  _globals['_LOADHISTORY']._serialized_end=767
-  _globals['_PINMESSAGES']._serialized_start=769
-  _globals['_PINMESSAGES']._serialized_end=870
-  _globals['_UNPINMESSAGES']._serialized_start=872
-  _globals['_UNPINMESSAGES']._serialized_end=972
-  _globals['_LOADPINNEDMESSAGES']._serialized_start=974
-  _globals['_LOADPINNEDMESSAGES']._serialized_end=1025
-  _globals['_SENDMULTIMEDIAMESSAGE']._serialized_start=1027
-  _globals['_SENDMULTIMEDIAMESSAGE']._serialized_end=1144
-  _globals['_LOADDIALOGS']._serialized_start=1147
-  _globals['_LOADDIALOGS']._serialized_end=1293
+  _globals['_MESSAGEREAD'].fields_by_name['peer']._loaded_options = None
+  _globals['_MESSAGEREAD'].fields_by_name['peer']._serialized_options = b'\030\001'
+  _globals['_SENDMESSAGE']._serialized_start=125
+  _globals['_SENDMESSAGE']._serialized_end=407
+  _globals['_UPDATEMESSAGE']._serialized_start=409
+  _globals['_UPDATEMESSAGE']._serialized_end=509
+  _globals['_DELETEMESSAGE']._serialized_start=511
+  _globals['_DELETEMESSAGE']._serialized_end=625
+  _globals['_FORWARDMESSAGES']._serialized_start=628
+  _globals['_FORWARDMESSAGES']._serialized_end=851
+  _globals['_LOADHISTORY']._serialized_start=853
+  _globals['_LOADHISTORY']._serialized_end=966
+  _globals['_PINMESSAGES']._serialized_start=968
+  _globals['_PINMESSAGES']._serialized_end=1069
+  _globals['_UNPINMESSAGES']._serialized_start=1071
+  _globals['_UNPINMESSAGES']._serialized_end=1171
+  _globals['_LOADPINNEDMESSAGES']._serialized_start=1173
+  _globals['_LOADPINNEDMESSAGES']._serialized_end=1224
+  _globals['_SENDMULTIMEDIAMESSAGE']._serialized_start=1227
+  _globals['_SENDMULTIMEDIAMESSAGE']._serialized_end=1438
+  _globals['_LOADDIALOGS']._serialized_start=1441
+  _globals['_LOADDIALOGS']._serialized_end=1587
+  _globals['_LOADPEERS']._serialized_start=1589
+  _globals['_LOADPEERS']._serialized_end=1600
+  _globals['_LOADPEERDIALOGS']._serialized_start=1602
+  _globals['_LOADPEERDIALOGS']._serialized_end=1652
+  _globals['_CREATETOPIC']._serialized_start=1654
+  _globals['_CREATETOPIC']._serialized_end=1744
+  _globals['_GETTOPICS']._serialized_start=1746
+  _globals['_GETTOPICS']._serialized_end=1824
+  _globals['_EDITTOPIC']._serialized_start=1827
+  _globals['_EDITTOPIC']._serialized_end=1987
+  _globals['_DELETETOPIC']._serialized_start=1989
+  _globals['_DELETETOPIC']._serialized_end=2074
+  _globals['_PINTOPICS']._serialized_start=2076
+  _globals['_PINTOPICS']._serialized_end=2160
+  _globals['_UNPINTOPICS']._serialized_start=2162
+  _globals['_UNPINTOPICS']._serialized_end=2248
+  _globals['_GETTOPICBYID']._serialized_start=2250
+  _globals['_GETTOPICBYID']._serialized_end=2336
+  _globals['_SETTOPICSVIEW']._serialized_start=2338
+  _globals['_SETTOPICSVIEW']._serialized_end=2427
+  _globals['_CLEARTOPIC']._serialized_start=2429
+  _globals['_CLEARTOPIC']._serialized_end=2513
+  _globals['_REORDERPINNEDTOPICS']._serialized_start=2515
+  _globals['_REORDERPINNEDTOPICS']._serialized_end=2609
+  _globals['_MARKDIALOGSASUNREAD']._serialized_start=2611
+  _globals['_MARKDIALOGSASUNREAD']._serialized_end=2664
+  _globals['_PINDIALOGS']._serialized_start=2666
+  _globals['_PINDIALOGS']._serialized_end=2729
+  _globals['_UNPINDIALOGS']._serialized_start=2731
+  _globals['_UNPINDIALOGS']._serialized_end=2796
+  _globals['_LOADPINNEDDIALOGS']._serialized_start=2798
+  _globals['_LOADPINNEDDIALOGS']._serialized_end=2836
+  _globals['_LOADGROUPEDDIALOGS']._serialized_start=2838
+  _globals['_LOADGROUPEDDIALOGS']._serialized_end=2954
+  _globals['_REORDERPINNEDDIALOGS']._serialized_start=2956
+  _globals['_REORDERPINNEDDIALOGS']._serialized_end=3029
+  _globals['_ARCHIVEDIALOGS']._serialized_start=3031
+  _globals['_ARCHIVEDIALOGS']._serialized_end=3082
+  _globals['_UNARCHIVEDIALOGS']._serialized_start=3084
+  _globals['_UNARCHIVEDIALOGS']._serialized_end=3137
+  _globals['_LOADARCHIVED']._serialized_start=3139
+  _globals['_LOADARCHIVED']._serialized_end=3260
+  _globals['_MARKDIALOGSASREAD']._serialized_start=3262
+  _globals['_MARKDIALOGSASREAD']._serialized_end=3313
+  _globals['_LOADFOLDERDIALOGS']._serialized_start=3315
+  _globals['_LOADFOLDERDIALOGS']._serialized_end=3432
+  _globals['_LOADFOLDERS']._serialized_start=3434
+  _globals['_LOADFOLDERS']._serialized_end=3504
+  _globals['_CREATEFOLDER']._serialized_start=3506
+  _globals['_CREATEFOLDER']._serialized_end=3566
+  _globals['_EDITFOLDER']._serialized_start=3568
+  _globals['_EDITFOLDER']._serialized_end=3691
+  _globals['_DELETEFOLDER']._serialized_start=3693
+  _globals['_DELETEFOLDER']._serialized_end=3726
+  _globals['_REORDERFOLDERS']._serialized_start=3728
+  _globals['_REORDERFOLDERS']._serialized_end=3764
+  _globals['_CREATERESERVEDFOLDER']._serialized_start=3766
+  _globals['_CREATERESERVEDFOLDER']._serialized_end=3807
+  _globals['_CREATETHREAD']._serialized_start=3809
+  _globals['_CREATETHREAD']._serialized_end=3905
+  _globals['_DELETECHAT']._serialized_start=3907
+  _globals['_DELETECHAT']._serialized_end=3951
+  _globals['_CLEARCHAT']._serialized_start=3953
+  _globals['_CLEARCHAT']._serialized_end=3996
+  _globals['_MESSAGEREAD']._serialized_start=3999
+  _globals['_MESSAGEREAD']._serialized_end=4135
+  _globals['_GETMESSAGESREPLIESINFO']._serialized_start=4137
+  _globals['_GETMESSAGESREPLIESINFO']._serialized_end=4226
+  _globals['_GETDISCUSSIONMESSAGE']._serialized_start=4228
+  _globals['_GETDISCUSSIONMESSAGE']._serialized_end=4321
+  _globals['_MESSAGERECEIVED']._serialized_start=4323
+  _globals['_MESSAGERECEIVED']._serialized_end=4386
+  _globals['_LOADREPLIES']._serialized_start=4389
+  _globals['_LOADREPLIES']._serialized_end=4541
+  _globals['_MENTIONREAD']._serialized_start=4543
+  _globals['_MENTIONREAD']._serialized_end=4665
+  _globals['_FETCHPROTECTEDMESSAGE']._serialized_start=4667
+  _globals['_FETCHPROTECTEDMESSAGE']._serialized_end=4764
 # @@protoc_insertion_point(module_scope)

@@ -23,3 +23,17 @@ class GetBotInfo(_message.Message):
     BOT_USER_ID_FIELD_NUMBER: _ClassVar[int]
     bot_user_id: int
     def __init__(self, bot_user_id: _Optional[int] = ...) -> None: ...
+
+class GetBotGroupPermissions(_message.Message):
+    __slots__ = ("bot_user_id", "group_id")
+    BOT_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    GROUP_ID_FIELD_NUMBER: _ClassVar[int]
+    bot_user_id: int
+    group_id: int
+    def __init__(self, bot_user_id: _Optional[int] = ..., group_id: _Optional[int] = ...) -> None: ...
+
+class GetBotWhiteList(_message.Message):
+    __slots__ = ("bot_user_id",)
+    BOT_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    bot_user_id: int
+    def __init__(self, bot_user_id: _Optional[int] = ...) -> None: ...

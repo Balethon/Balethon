@@ -24,17 +24,31 @@ _sym_db = _symbol_database.Default()
 
 from ..structs import peers_pb2 as structs_dot_peers__pb2
 from ..structs import files_pb2 as structs_dot_files__pb2
+from ..structs import collections_pb2 as structs_dot_collections__pb2
+from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14requests/files.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x13structs/files.proto\"\xca\x01\n\x15GetNasimFileUploadUrl\x12\x15\n\rexpected_size\x18\x01 \x01(\x05\x12\x0b\n\x03\x63rc\x18\x02 \x01(\x03\x12\x0b\n\x03uid\x18\x03 \x01(\x03\x12\x0c\n\x04name\x18\x04 \x01(\t\x12\x11\n\tmime_type\x18\x05 \x01(\t\x12 \n\x07\x65x_peer\x18\x06 \x01(\x0b\x32\x0f.structs.ExPeer\x12)\n\tsend_type\x18\x07 \x01(\x0b\x32\x16.structs.SendTypeValue\x12\x12\n\nchunk_size\x18\x08 \x01(\x03\"6\n\x0fGetNasimFileUrl\x12#\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x15.structs.FileLocationb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14requests/files.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x13structs/files.proto\x1a\x19structs/collections.proto\x1a\x0b\x65nums.proto\"\xa8\x02\n\x15GetNasimFileUploadUrl\x12\x15\n\rexpected_size\x18\x01 \x01(\x05\x12\x0b\n\x03\x63rc\x18\x02 \x01(\x03\x12\x0b\n\x03uid\x18\x03 \x01(\x03\x12\x0c\n\x04name\x18\x04 \x01(\t\x12\x11\n\tmime_type\x18\x05 \x01(\t\x12 \n\x07\x65x_peer\x18\x06 \x01(\x0b\x32\x0f.structs.ExPeer\x12)\n\tsend_type\x18\x07 \x01(\x0b\x32\x16.structs.SendTypeValue\x12\x12\n\nchunk_size\x18\x08 \x01(\x03\x12\x17\n\x0f\x63ompressed_size\x18\t \x01(\x05\x12\"\n\tfile_kind\x18\n \x01(\x0e\x32\x0f.enums.FileKind\x12\x1f\n\x17temporary_lifetime_days\x18\x0b \x01(\x05\"?\n\x18GetNasimFileUploadResume\x12#\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x15.structs.FileLocation\"7\n\x10\x46ileUploadCancel\x12#\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x15.structs.FileLocation\"\x11\n\x0fGetUploadLimits\"6\n\x0fGetNasimFileUrl\x12#\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x15.structs.FileLocation\"L\n\x10GetNasimFileUrls\x12$\n\x05\x66iles\x18\x01 \x03(\x0b\x32\x15.structs.FileLocation\x12\x12\n\nciphertext\x18\x02 \x01(\x08\"\x81\x01\n\x15GetNasimFilePublicUrl\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12#\n\x04\x66ile\x18\x02 \x01(\x0b\x32\x15.structs.FileLocation\x12&\n\x08\x66ilename\x18\x03 \x01(\x0b\x32\x14.structs.StringValue\"D\n\rGetFileHashes\x12#\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x15.structs.FileLocation\x12\x0e\n\x06offset\x18\x02 \x01(\x03\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'requests.files_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_GETNASIMFILEUPLOADURL']._serialized_start=77
-  _globals['_GETNASIMFILEUPLOADURL']._serialized_end=279
-  _globals['_GETNASIMFILEURL']._serialized_start=281
-  _globals['_GETNASIMFILEURL']._serialized_end=335
+  _globals['_GETNASIMFILEUPLOADURL']._serialized_start=117
+  _globals['_GETNASIMFILEUPLOADURL']._serialized_end=413
+  _globals['_GETNASIMFILEUPLOADRESUME']._serialized_start=415
+  _globals['_GETNASIMFILEUPLOADRESUME']._serialized_end=478
+  _globals['_FILEUPLOADCANCEL']._serialized_start=480
+  _globals['_FILEUPLOADCANCEL']._serialized_end=535
+  _globals['_GETUPLOADLIMITS']._serialized_start=537
+  _globals['_GETUPLOADLIMITS']._serialized_end=554
+  _globals['_GETNASIMFILEURL']._serialized_start=556
+  _globals['_GETNASIMFILEURL']._serialized_end=610
+  _globals['_GETNASIMFILEURLS']._serialized_start=612
+  _globals['_GETNASIMFILEURLS']._serialized_end=688
+  _globals['_GETNASIMFILEPUBLICURL']._serialized_start=691
+  _globals['_GETNASIMFILEPUBLICURL']._serialized_end=820
+  _globals['_GETFILEHASHES']._serialized_start=822
+  _globals['_GETFILEHASHES']._serialized_end=890
 # @@protoc_insertion_point(module_scope)

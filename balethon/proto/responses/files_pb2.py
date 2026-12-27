@@ -25,15 +25,37 @@ _sym_db = _symbol_database.Default()
 from ..structs import files_pb2 as structs_dot_files__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15responses/files.proto\x12\tresponses\x1a\x13structs/files.proto\"@\n\x0fGetNasimFileUrl\x12-\n\x08\x66ile_url\x18\x01 \x01(\x0b\x32\x1b.structs.FileUrlDescription\"p\n\x15GetNasimFileUploadUrl\x12\x0f\n\x07\x66ile_id\x18\x01 \x01(\x03\x12\x0b\n\x03url\x18\x02 \x01(\t\x12\x11\n\tduplicate\x18\x03 \x01(\x08\x12\x12\n\nchunk_size\x18\x04 \x01(\x05\x12\x12\n\nblock_size\x18\x05 \x01(\x03\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15responses/files.proto\x12\tresponses\x1a\x13structs/files.proto\"\xe8\x01\n\x15GetNasimFileUploadUrl\x12\x0f\n\x07\x66ile_id\x18\x01 \x01(\x03\x12\x0b\n\x03url\x18\x02 \x01(\t\x12\x11\n\tduplicate\x18\x03 \x01(\x08\x12\x12\n\nchunk_size\x18\x04 \x01(\x05\x12\x12\n\nblock_size\x18\x05 \x01(\x03\x12+\n\tpermanent\x18\x06 \x01(\x0b\x32\x18.structs.UploadAllowance\x12+\n\ttemporary\x18\x07 \x01(\x0b\x32\x18.structs.UploadAllowance\x12\x1c\n\x14temporary_expires_at\x18\x08 \x01(\x03\"]\n\x18GetNasimFileUploadResume\x12-\n\x08\x66ile_url\x18\x01 \x01(\x0b\x32\x1b.structs.FileUrlDescription\x12\x12\n\ncan_resume\x18\x02 \x01(\x08\"$\n\x10\x46ileUploadCancel\x12\x10\n\x08\x63\x61nceled\x18\x01 \x01(\x08\"\xc2\x02\n\x0fGetUploadLimits\x12\x1e\n\x12upload_limit_bytes\x18\x01 \x01(\x03\x42\x02\x18\x01\x12\x1f\n\x13temporary_max_bytes\x18\x02 \x01(\x03\x42\x02\x18\x01\x12\x1f\n\x13permanent_max_bytes\x18\x03 \x01(\x03\x42\x02\x18\x01\x12+\n\x1f\x62ought_capacity_remaining_bytes\x18\x04 \x01(\x03\x42\x02\x18\x01\x12%\n\x19\x62ought_capacity_unlimited\x18\x05 \x01(\x08\x42\x02\x18\x01\x12+\n\tpermanent\x18\x06 \x01(\x0b\x32\x18.structs.UploadAllowance\x12+\n\ttemporary\x18\x07 \x01(\x0b\x32\x18.structs.UploadAllowance\x12\x1f\n\x17temporary_lifetime_days\x18\x08 \x01(\x05\"@\n\x0fGetNasimFileUrl\x12-\n\x08\x66ile_url\x18\x01 \x01(\x0b\x32\x1b.structs.FileUrlDescription\"B\n\x10GetNasimFileUrls\x12.\n\tfile_urls\x18\x01 \x03(\x0b\x32\x1b.structs.FileUrlDescription\"F\n\x15GetNasimFilePublicUrl\x12-\n\x08\x66ile_url\x18\x01 \x01(\x0b\x32\x1b.structs.FileUrlDescription\"K\n\rGetFileHashes\x12\x12\n\nchunk_size\x18\x01 \x01(\x05\x12&\n\x06hashes\x18\x02 \x03(\x0b\x32\x16.structs.FileChunkHashb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'responses.files_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_GETNASIMFILEURL']._serialized_start=57
-  _globals['_GETNASIMFILEURL']._serialized_end=121
-  _globals['_GETNASIMFILEUPLOADURL']._serialized_start=123
-  _globals['_GETNASIMFILEUPLOADURL']._serialized_end=235
+  _globals['_GETUPLOADLIMITS'].fields_by_name['upload_limit_bytes']._loaded_options = None
+  _globals['_GETUPLOADLIMITS'].fields_by_name['upload_limit_bytes']._serialized_options = b'\030\001'
+  _globals['_GETUPLOADLIMITS'].fields_by_name['temporary_max_bytes']._loaded_options = None
+  _globals['_GETUPLOADLIMITS'].fields_by_name['temporary_max_bytes']._serialized_options = b'\030\001'
+  _globals['_GETUPLOADLIMITS'].fields_by_name['permanent_max_bytes']._loaded_options = None
+  _globals['_GETUPLOADLIMITS'].fields_by_name['permanent_max_bytes']._serialized_options = b'\030\001'
+  _globals['_GETUPLOADLIMITS'].fields_by_name['bought_capacity_remaining_bytes']._loaded_options = None
+  _globals['_GETUPLOADLIMITS'].fields_by_name['bought_capacity_remaining_bytes']._serialized_options = b'\030\001'
+  _globals['_GETUPLOADLIMITS'].fields_by_name['bought_capacity_unlimited']._loaded_options = None
+  _globals['_GETUPLOADLIMITS'].fields_by_name['bought_capacity_unlimited']._serialized_options = b'\030\001'
+  _globals['_GETNASIMFILEUPLOADURL']._serialized_start=58
+  _globals['_GETNASIMFILEUPLOADURL']._serialized_end=290
+  _globals['_GETNASIMFILEUPLOADRESUME']._serialized_start=292
+  _globals['_GETNASIMFILEUPLOADRESUME']._serialized_end=385
+  _globals['_FILEUPLOADCANCEL']._serialized_start=387
+  _globals['_FILEUPLOADCANCEL']._serialized_end=423
+  _globals['_GETUPLOADLIMITS']._serialized_start=426
+  _globals['_GETUPLOADLIMITS']._serialized_end=748
+  _globals['_GETNASIMFILEURL']._serialized_start=750
+  _globals['_GETNASIMFILEURL']._serialized_end=814
+  _globals['_GETNASIMFILEURLS']._serialized_start=816
+  _globals['_GETNASIMFILEURLS']._serialized_end=882
+  _globals['_GETNASIMFILEPUBLICURL']._serialized_start=884
+  _globals['_GETNASIMFILEPUBLICURL']._serialized_end=954
+  _globals['_GETFILEHASHES']._serialized_start=956
+  _globals['_GETFILEHASHES']._serialized_end=1031
 # @@protoc_insertion_point(module_scope)

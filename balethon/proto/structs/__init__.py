@@ -1,4 +1,6 @@
 from .collections_pb2 import *
+from .configs_pb2 import *
+from .enrichment_pb2 import *
 from .files_pb2 import *
 from .groups_pb2 import *
 from .ketf_pb2 import *

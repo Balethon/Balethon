@@ -55,14 +55,14 @@ class GetChat:
                 peer_type = int(peer_type) if peer_type else None
 
             try:
-                user_request = requests.LoadUsers(user_peers=[structs.UserOutPeer(uid=peer_id, access_hash=1)])
+                user_request = requests.GetFullUser(peer=structs.UserOutPeer(uid=peer_id, access_hash=1))
             except ValueError:
                 pass
             group_request = requests.GetFullGroup(peer=structs.GroupOutPeer(group_id=peer_id, access_hash=1))
 
             if peer_type in (1, 4):
                 response = await self.execute(user_request)
-                return Chat.from_protobuf(response.users[0])
+                return Chat.from_protobuf(response.full_user)
 
             if peer_type in (2, 3):
                 response = await self.execute(group_request)
@@ -73,7 +73,7 @@ class GetChat:
                 return Chat.from_protobuf(response.full_group)
             except:
                 response = await self.execute(user_request)
-                return Chat.from_protobuf(response.users[0])
+                return Chat.from_protobuf(response.full_user)
 
         else:
             return await self.auto_execute("getChat", locals())

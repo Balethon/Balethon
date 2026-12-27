@@ -22,15 +22,27 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from ..structs import peers_pb2 as structs_dot_peers__pb2
+from ..structs import messaging_pb2 as structs_dot_messaging__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13requests/poll.proto\x12\x08requests\"P\n\x04Vote\x12\x0f\n\x07poll_id\x18\x01 \x01(\x03\x12\x12\n\nis_retract\x18\x02 \x01(\x08\x12\x0f\n\x07vote_at\x18\x03 \x01(\x03\x12\x12\n\noption_ids\x18\x04 \x03(\x05\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13requests/poll.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x17structs/messaging.proto\"P\n\x04Vote\x12\x0f\n\x07poll_id\x18\x01 \x01(\x03\x12\x12\n\nis_retract\x18\x02 \x01(\x08\x12\x0f\n\x07vote_at\x18\x03 \x01(\x03\x12\x12\n\noption_ids\x18\x04 \x03(\x05\"q\n\nCreatePoll\x12*\n\x0cpoll_message\x18\x01 \x01(\x0b\x32\x14.structs.PollMessage\x12\x15\n\tcreate_at\x18\x02 \x01(\x03\x42\x02\x18\x01\x12 \n\x07\x65x_peer\x18\x03 \x01(\x0b\x32\x0f.structs.ExPeer\"$\n\x11GetFullPollResult\x12\x0f\n\x07poll_id\x18\x01 \x01(\x03\"\"\n\x0eGetPollResults\x12\x10\n\x08poll_ids\x18\x01 \x03(\x03\"\x1c\n\tClosePoll\x12\x0f\n\x07poll_id\x18\x01 \x01(\x03\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'requests.poll_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_VOTE']._serialized_start=33
-  _globals['_VOTE']._serialized_end=113
+  _globals['_CREATEPOLL'].fields_by_name['create_at']._loaded_options = None
+  _globals['_CREATEPOLL'].fields_by_name['create_at']._serialized_options = b'\030\001'
+  _globals['_VOTE']._serialized_start=79
+  _globals['_VOTE']._serialized_end=159
+  _globals['_CREATEPOLL']._serialized_start=161
+  _globals['_CREATEPOLL']._serialized_end=274
+  _globals['_GETFULLPOLLRESULT']._serialized_start=276
+  _globals['_GETFULLPOLLRESULT']._serialized_end=312
+  _globals['_GETPOLLRESULTS']._serialized_start=314
+  _globals['_GETPOLLRESULTS']._serialized_end=348
+  _globals['_CLOSEPOLL']._serialized_start=350
+  _globals['_CLOSEPOLL']._serialized_end=378
 # @@protoc_insertion_point(module_scope)

@@ -13,7 +13,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class Group(_message.Message):
-    __slots__ = ("id", "access_hash", "title", "avatar", "is_member", "is_hidden", "ext", "group_type", "can_send_message", "nick", "became_orphaned", "state_version", "members_count", "permissions", "default_permissions", "owner_uid", "available_reactions", "is_suspend", "ex_info", "linked_group_peer_id", "discussion_group_enabled", "restriction", "sign_messages", "slow_mode_enabled")
+    __slots__ = ("id", "access_hash", "title", "avatar", "is_member", "is_hidden", "ext", "group_type", "can_send_message", "nick", "became_orphaned", "state_version", "members_count", "permissions", "default_permissions", "owner_uid", "available_reactions", "is_suspend", "ex_info", "linked_group_peer_id", "discussion_group_enabled", "restriction", "sign_messages", "slow_mode_enabled", "topics_enabled")
     ID_FIELD_NUMBER: _ClassVar[int]
     ACCESS_HASH_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
@@ -38,6 +38,7 @@ class Group(_message.Message):
     RESTRICTION_FIELD_NUMBER: _ClassVar[int]
     SIGN_MESSAGES_FIELD_NUMBER: _ClassVar[int]
     SLOW_MODE_ENABLED_FIELD_NUMBER: _ClassVar[int]
+    TOPICS_ENABLED_FIELD_NUMBER: _ClassVar[int]
     id: int
     access_hash: int
     title: str
@@ -62,10 +63,11 @@ class Group(_message.Message):
     restriction: _enums_pb2.Restriction
     sign_messages: _collections_pb2.BoolValue
     slow_mode_enabled: _collections_pb2.BoolValue
-    def __init__(self, id: _Optional[int] = ..., access_hash: _Optional[int] = ..., title: _Optional[str] = ..., avatar: _Optional[_Union[_files_pb2.Avatar, _Mapping]] = ..., is_member: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., is_hidden: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., ext: _Optional[_Union[_collections_pb2.MapValue, _Mapping]] = ..., group_type: _Optional[_Union[_enums_pb2.GroupType, str]] = ..., can_send_message: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., nick: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., became_orphaned: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., state_version: _Optional[_Union[_collections_pb2.Int64Value, _Mapping]] = ..., members_count: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., permissions: _Optional[_Union[Permissions, _Mapping]] = ..., default_permissions: _Optional[_Union[Permissions, _Mapping]] = ..., owner_uid: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., available_reactions: _Optional[_Iterable[str]] = ..., is_suspend: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., ex_info: _Optional[_Union[_peers_pb2.ExInfo, _Mapping]] = ..., linked_group_peer_id: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., discussion_group_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., restriction: _Optional[_Union[_enums_pb2.Restriction, str]] = ..., sign_messages: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., slow_mode_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
+    topics_enabled: _collections_pb2.BoolValue
+    def __init__(self, id: _Optional[int] = ..., access_hash: _Optional[int] = ..., title: _Optional[str] = ..., avatar: _Optional[_Union[_files_pb2.Avatar, _Mapping]] = ..., is_member: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., is_hidden: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., ext: _Optional[_Union[_collections_pb2.MapValue, _Mapping]] = ..., group_type: _Optional[_Union[_enums_pb2.GroupType, str]] = ..., can_send_message: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., nick: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., became_orphaned: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., state_version: _Optional[_Union[_collections_pb2.Int64Value, _Mapping]] = ..., members_count: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., permissions: _Optional[_Union[Permissions, _Mapping]] = ..., default_permissions: _Optional[_Union[Permissions, _Mapping]] = ..., owner_uid: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., available_reactions: _Optional[_Iterable[str]] = ..., is_suspend: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., ex_info: _Optional[_Union[_peers_pb2.ExInfo, _Mapping]] = ..., linked_group_peer_id: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., discussion_group_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., restriction: _Optional[_Union[_enums_pb2.Restriction, str]] = ..., sign_messages: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., slow_mode_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., topics_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
 
 class FullGroup(_message.Message):
-    __slots__ = ("id", "access_hash", "title", "avatar", "owner_uid", "create_date", "group_type", "is_member", "ext", "members_count", "nick", "became_orphaned", "permissions", "default_permissions", "theme", "about", "members", "ex_info", "pin", "restriction", "advertisement_type", "channel_native_ad_tag_id", "channel_banner_ad_tag_id", "available_reactions", "is_suspend", "linked_group_peer_id", "discussion_group_enabled", "privacy_bar_mode", "sign_messages", "slow_mode_seconds", "slow_mode_next_send_date", "message_categorization_enabled", "message_categories")
+    __slots__ = ("id", "access_hash", "title", "avatar", "owner_uid", "create_date", "group_type", "is_member", "ext", "members_count", "nick", "became_orphaned", "permissions", "default_permissions", "theme", "about", "members", "ex_info", "pin", "restriction", "advertisement_type", "channel_native_ad_tag_id", "channel_banner_ad_tag_id", "available_reactions", "is_suspend", "linked_group_peer_id", "discussion_group_enabled", "privacy_bar_mode", "sign_messages", "slow_mode_seconds", "slow_mode_next_send_date", "message_categorization_enabled", "message_categories", "topics_enabled", "pins", "total_pins", "pins_page_size")
     ID_FIELD_NUMBER: _ClassVar[int]
     ACCESS_HASH_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
@@ -99,6 +101,10 @@ class FullGroup(_message.Message):
     SLOW_MODE_NEXT_SEND_DATE_FIELD_NUMBER: _ClassVar[int]
     MESSAGE_CATEGORIZATION_ENABLED_FIELD_NUMBER: _ClassVar[int]
     MESSAGE_CATEGORIES_FIELD_NUMBER: _ClassVar[int]
+    TOPICS_ENABLED_FIELD_NUMBER: _ClassVar[int]
+    PINS_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_PINS_FIELD_NUMBER: _ClassVar[int]
+    PINS_PAGE_SIZE_FIELD_NUMBER: _ClassVar[int]
     id: int
     access_hash: int
     title: str
@@ -132,7 +138,11 @@ class FullGroup(_message.Message):
     slow_mode_next_send_date: _collections_pb2.Int64Value
     message_categorization_enabled: _collections_pb2.BoolValue
     message_categories: _containers.RepeatedCompositeFieldContainer[_messaging_pb2.MessageCategory]
-    def __init__(self, id: _Optional[int] = ..., access_hash: _Optional[int] = ..., title: _Optional[str] = ..., avatar: _Optional[_Union[_files_pb2.Avatar, _Mapping]] = ..., owner_uid: _Optional[int] = ..., create_date: _Optional[int] = ..., group_type: _Optional[_Union[_enums_pb2.GroupType, str]] = ..., is_member: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., ext: _Optional[_Union[_collections_pb2.MapValue, _Mapping]] = ..., members_count: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., nick: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., became_orphaned: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., permissions: _Optional[_Union[Permissions, _Mapping]] = ..., default_permissions: _Optional[_Union[Permissions, _Mapping]] = ..., theme: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., about: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., ex_info: _Optional[_Union[_peers_pb2.ExInfo, _Mapping]] = ..., pin: _Optional[_Union[_messaging_pb2.MessageContainer, _Mapping]] = ..., restriction: _Optional[_Union[_enums_pb2.Restriction, str]] = ..., advertisement_type: _Optional[_Union[_enums_pb2.AdvertisementType, str]] = ..., channel_native_ad_tag_id: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., channel_banner_ad_tag_id: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., available_reactions: _Optional[_Iterable[str]] = ..., is_suspend: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., linked_group_peer_id: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., discussion_group_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., privacy_bar_mode: _Optional[_Union[_enums_pb2.PrivacyBarMode, str]] = ..., sign_messages: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., slow_mode_seconds: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., slow_mode_next_send_date: _Optional[_Union[_collections_pb2.Int64Value, _Mapping]] = ..., message_categorization_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., message_categories: _Optional[_Iterable[_Union[_messaging_pb2.MessageCategory, _Mapping]]] = ...) -> None: ...
+    topics_enabled: _collections_pb2.BoolValue
+    pins: _containers.RepeatedCompositeFieldContainer[_messaging_pb2.MessageContainer]
+    total_pins: int
+    pins_page_size: int
+    def __init__(self, id: _Optional[int] = ..., access_hash: _Optional[int] = ..., title: _Optional[str] = ..., avatar: _Optional[_Union[_files_pb2.Avatar, _Mapping]] = ..., owner_uid: _Optional[int] = ..., create_date: _Optional[int] = ..., group_type: _Optional[_Union[_enums_pb2.GroupType, str]] = ..., is_member: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., ext: _Optional[_Union[_collections_pb2.MapValue, _Mapping]] = ..., members_count: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., nick: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., became_orphaned: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., permissions: _Optional[_Union[Permissions, _Mapping]] = ..., default_permissions: _Optional[_Union[Permissions, _Mapping]] = ..., theme: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., about: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., ex_info: _Optional[_Union[_peers_pb2.ExInfo, _Mapping]] = ..., pin: _Optional[_Union[_messaging_pb2.MessageContainer, _Mapping]] = ..., restriction: _Optional[_Union[_enums_pb2.Restriction, str]] = ..., advertisement_type: _Optional[_Union[_enums_pb2.AdvertisementType, str]] = ..., channel_native_ad_tag_id: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., channel_banner_ad_tag_id: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., available_reactions: _Optional[_Iterable[str]] = ..., is_suspend: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., linked_group_peer_id: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., discussion_group_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., privacy_bar_mode: _Optional[_Union[_enums_pb2.PrivacyBarMode, str]] = ..., sign_messages: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., slow_mode_seconds: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., slow_mode_next_send_date: _Optional[_Union[_collections_pb2.Int64Value, _Mapping]] = ..., message_categorization_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., message_categories: _Optional[_Iterable[_Union[_messaging_pb2.MessageCategory, _Mapping]]] = ..., topics_enabled: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., pins: _Optional[_Iterable[_Union[_messaging_pb2.MessageContainer, _Mapping]]] = ..., total_pins: _Optional[int] = ..., pins_page_size: _Optional[int] = ...) -> None: ...
 
 class PublicGroup(_message.Message):
     __slots__ = ("id", "access_hash", "title", "members_count", "friends_count", "description", "avatar")
@@ -153,7 +163,7 @@ class PublicGroup(_message.Message):
     def __init__(self, id: _Optional[int] = ..., access_hash: _Optional[int] = ..., title: _Optional[str] = ..., members_count: _Optional[int] = ..., friends_count: _Optional[int] = ..., description: _Optional[str] = ..., avatar: _Optional[_Union[_files_pb2.Avatar, _Mapping]] = ...) -> None: ...
 
 class Permissions(_message.Message):
-    __slots__ = ("see_message", "delete_message", "kick_user", "pin_message", "invite_user", "add_admin", "change_info", "send_message", "see_members", "edit_message", "send_media", "send_gif_stickers", "reply_to_story", "forward_message_from", "send_gift_packet", "start_call", "send_link_message", "send_forwarded_message", "add_story", "manage_call")
+    __slots__ = ("see_message", "delete_message", "kick_user", "pin_message", "invite_user", "add_admin", "change_info", "send_message", "see_members", "edit_message", "send_media", "send_gif_stickers", "reply_to_story", "forward_message_from", "send_gift_packet", "start_call", "send_link_message", "send_forwarded_message", "add_story", "manage_call", "create_topic")
     SEE_MESSAGE_FIELD_NUMBER: _ClassVar[int]
     DELETE_MESSAGE_FIELD_NUMBER: _ClassVar[int]
     KICK_USER_FIELD_NUMBER: _ClassVar[int]
@@ -174,6 +184,7 @@ class Permissions(_message.Message):
     SEND_FORWARDED_MESSAGE_FIELD_NUMBER: _ClassVar[int]
     ADD_STORY_FIELD_NUMBER: _ClassVar[int]
     MANAGE_CALL_FIELD_NUMBER: _ClassVar[int]
+    CREATE_TOPIC_FIELD_NUMBER: _ClassVar[int]
     see_message: bool
     delete_message: bool
     kick_user: bool
@@ -194,7 +205,8 @@ class Permissions(_message.Message):
     send_forwarded_message: _collections_pb2.BoolValue
     add_story: _collections_pb2.BoolValue
     manage_call: _collections_pb2.BoolValue
-    def __init__(self, see_message: bool = ..., delete_message: bool = ..., kick_user: bool = ..., pin_message: bool = ..., invite_user: bool = ..., add_admin: bool = ..., change_info: bool = ..., send_message: bool = ..., see_members: bool = ..., edit_message: bool = ..., send_media: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., send_gif_stickers: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., reply_to_story: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., forward_message_from: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., send_gift_packet: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., start_call: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., send_link_message: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., send_forwarded_message: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., add_story: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., manage_call: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
+    create_topic: _collections_pb2.BoolValue
+    def __init__(self, see_message: bool = ..., delete_message: bool = ..., kick_user: bool = ..., pin_message: bool = ..., invite_user: bool = ..., add_admin: bool = ..., change_info: bool = ..., send_message: bool = ..., see_members: bool = ..., edit_message: bool = ..., send_media: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., send_gif_stickers: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., reply_to_story: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., forward_message_from: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., send_gift_packet: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., start_call: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., send_link_message: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., send_forwarded_message: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., add_story: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., manage_call: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., create_topic: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
 
 class LoadMembersCondition(_message.Message):
     __slots__ = ("excepted_permissions", "contacts", "query")
@@ -271,3 +283,11 @@ class GetMyGroupsFilter(_message.Message):
     filter_restriction: FilterRestriction
     filter_members_count: FilterMembersCount
     def __init__(self, filter_owner: _Optional[_Union[FilterOwner, _Mapping]] = ..., filter_admin: _Optional[_Union[FilterAdmin, _Mapping]] = ..., filter_group_type: _Optional[_Union[FilterGroupType, _Mapping]] = ..., filter_restriction: _Optional[_Union[FilterRestriction, _Mapping]] = ..., filter_members_count: _Optional[_Union[FilterMembersCount, _Mapping]] = ...) -> None: ...
+
+class BannedUser(_message.Message):
+    __slots__ = ("banned_user", "banner_user")
+    BANNED_USER_FIELD_NUMBER: _ClassVar[int]
+    BANNER_USER_FIELD_NUMBER: _ClassVar[int]
+    banned_user: _peers_pb2.UserOutPeer
+    banner_user: _peers_pb2.UserOutPeer
+    def __init__(self, banned_user: _Optional[_Union[_peers_pb2.UserOutPeer, _Mapping]] = ..., banner_user: _Optional[_Union[_peers_pb2.UserOutPeer, _Mapping]] = ...) -> None: ...

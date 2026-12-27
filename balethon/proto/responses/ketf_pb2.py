@@ -23,17 +23,22 @@ _sym_db = _symbol_database.Default()
 
 
 from ..structs import ketf_pb2 as structs_dot_ketf__pb2
+from ..structs import collections_pb2 as structs_dot_collections__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14responses/ketf.proto\x12\tresponses\x1a\x12structs/ketf.proto\"C\n\x12SendInlineCallback\x12-\n\x06\x61nswer\x18\x01 \x01(\x0b\x32\x1d.structs.InlineCallbackAnswer\"0\n\nGetBotInfo\x12\"\n\x08\x62ot_info\x18\x01 \x01(\x0b\x32\x10.structs.BotInfob\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14responses/ketf.proto\x12\tresponses\x1a\x12structs/ketf.proto\x1a\x19structs/collections.proto\"C\n\x12SendInlineCallback\x12-\n\x06\x61nswer\x18\x01 \x01(\x0b\x32\x1d.structs.InlineCallbackAnswer\"0\n\nGetBotInfo\x12\"\n\x08\x62ot_info\x18\x01 \x01(\x0b\x32\x10.structs.BotInfo\"8\n\x16GetBotGroupPermissions\x12\x1e\n\x16has_access_to_messages\x18\x01 \x01(\x08\"4\n\x0fGetBotWhiteList\x12!\n\x04list\x18\x01 \x01(\x0b\x32\x13.structs.ArrayValueb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'responses.ketf_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_SENDINLINECALLBACK']._serialized_start=55
-  _globals['_SENDINLINECALLBACK']._serialized_end=122
-  _globals['_GETBOTINFO']._serialized_start=124
-  _globals['_GETBOTINFO']._serialized_end=172
+  _globals['_SENDINLINECALLBACK']._serialized_start=82
+  _globals['_SENDINLINECALLBACK']._serialized_end=149
+  _globals['_GETBOTINFO']._serialized_start=151
+  _globals['_GETBOTINFO']._serialized_end=199
+  _globals['_GETBOTGROUPPERMISSIONS']._serialized_start=201
+  _globals['_GETBOTGROUPPERMISSIONS']._serialized_end=257
+  _globals['_GETBOTWHITELIST']._serialized_start=259
+  _globals['_GETBOTWHITELIST']._serialized_end=311
 # @@protoc_insertion_point(module_scope)

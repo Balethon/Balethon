@@ -140,7 +140,7 @@ class KickUser(_message.Message):
     optimizations: _containers.RepeatedScalarFieldContainer[int]
     def __init__(self, group_peer: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., user: _Optional[_Union[_peers_pb2.UserOutPeer, _Mapping]] = ..., rid: _Optional[int] = ..., optimizations: _Optional[_Iterable[int]] = ...) -> None: ...
 
-class GetGroupInviteUrl(_message.Message):
+class GetGroupInviteURL(_message.Message):
     __slots__ = ("group_peer",)
     GROUP_PEER_FIELD_NUMBER: _ClassVar[int]
     group_peer: _peers_pb2.GroupOutPeer
@@ -175,10 +175,10 @@ class LoadMembers(_message.Message):
     FILL_PRESENCE_FIELD_NUMBER: _ClassVar[int]
     group: _peers_pb2.GroupOutPeer
     limit: int
-    next: _collections_pb2.BytesValue
+    next: bytes
     condition: _groups_pb2.LoadMembersCondition
     fill_presence: _collections_pb2.BoolValue
-    def __init__(self, group: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., limit: _Optional[int] = ..., next: _Optional[_Union[_collections_pb2.BytesValue, _Mapping]] = ..., condition: _Optional[_Union[_groups_pb2.LoadMembersCondition, _Mapping]] = ..., fill_presence: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
+    def __init__(self, group: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., limit: _Optional[int] = ..., next: _Optional[bytes] = ..., condition: _Optional[_Union[_groups_pb2.LoadMembersCondition, _Mapping]] = ..., fill_presence: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
 
 class GetGroupMembersCount(_message.Message):
     __slots__ = ("group",)
@@ -262,6 +262,30 @@ class CreateGroupWelcomeMessage(_message.Message):
     message: _messaging_pb2.Message
     def __init__(self, group_id: _Optional[int] = ..., rid: _Optional[int] = ..., message: _Optional[_Union[_messaging_pb2.Message, _Mapping]] = ...) -> None: ...
 
+class EditGroupWelcomeMessage(_message.Message):
+    __slots__ = ("group_id", "rid", "message")
+    GROUP_ID_FIELD_NUMBER: _ClassVar[int]
+    RID_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    group_id: int
+    rid: int
+    message: _messaging_pb2.Message
+    def __init__(self, group_id: _Optional[int] = ..., rid: _Optional[int] = ..., message: _Optional[_Union[_messaging_pb2.Message, _Mapping]] = ...) -> None: ...
+
+class GetGroupWelcomeMessages(_message.Message):
+    __slots__ = ("group_id",)
+    GROUP_ID_FIELD_NUMBER: _ClassVar[int]
+    group_id: int
+    def __init__(self, group_id: _Optional[int] = ...) -> None: ...
+
+class DeleteGroupWelcomeMessage(_message.Message):
+    __slots__ = ("group_id", "rid")
+    GROUP_ID_FIELD_NUMBER: _ClassVar[int]
+    RID_FIELD_NUMBER: _ClassVar[int]
+    group_id: int
+    rid: int
+    def __init__(self, group_id: _Optional[int] = ..., rid: _Optional[int] = ...) -> None: ...
+
 class GetMyGroups(_message.Message):
     __slots__ = ("mode", "is_owner", "filters")
     MODE_FIELD_NUMBER: _ClassVar[int]
@@ -283,3 +307,117 @@ class GetGroupRecommendations(_message.Message):
     SOURCE_FIELD_NUMBER: _ClassVar[int]
     source: _enums_pb2.Source
     def __init__(self, source: _Optional[_Union[_enums_pb2.Source, str]] = ...) -> None: ...
+
+class GetBannedUsers(_message.Message):
+    __slots__ = ("group",)
+    GROUP_FIELD_NUMBER: _ClassVar[int]
+    group: _peers_pb2.GroupOutPeer
+    def __init__(self, group: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ...) -> None: ...
+
+class SetSlowMode(_message.Message):
+    __slots__ = ("group", "seconds")
+    GROUP_FIELD_NUMBER: _ClassVar[int]
+    SECONDS_FIELD_NUMBER: _ClassVar[int]
+    group: _peers_pb2.GroupOutPeer
+    seconds: _collections_pb2.Int32Value
+    def __init__(self, group: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., seconds: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ...) -> None: ...
+
+class SetAvailableReactions(_message.Message):
+    __slots__ = ("group", "codes")
+    GROUP_FIELD_NUMBER: _ClassVar[int]
+    CODES_FIELD_NUMBER: _ClassVar[int]
+    group: _peers_pb2.GroupOutPeer
+    codes: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, group: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., codes: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class SetCanSeeHistory(_message.Message):
+    __slots__ = ("group_peer", "can_see_history")
+    GROUP_PEER_FIELD_NUMBER: _ClassVar[int]
+    CAN_SEE_HISTORY_FIELD_NUMBER: _ClassVar[int]
+    group_peer: _peers_pb2.GroupOutPeer
+    can_see_history: bool
+    def __init__(self, group_peer: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., can_see_history: bool = ...) -> None: ...
+
+class SetRestriction(_message.Message):
+    __slots__ = ("group_out_peer", "restriction", "nick")
+    GROUP_OUT_PEER_FIELD_NUMBER: _ClassVar[int]
+    RESTRICTION_FIELD_NUMBER: _ClassVar[int]
+    NICK_FIELD_NUMBER: _ClassVar[int]
+    group_out_peer: _peers_pb2.GroupOutPeer
+    restriction: _enums_pb2.Restriction
+    nick: _collections_pb2.StringValue
+    def __init__(self, group_out_peer: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., restriction: _Optional[_Union[_enums_pb2.Restriction, str]] = ..., nick: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ...) -> None: ...
+
+class AddDiscussionGroupAdmin(_message.Message):
+    __slots__ = ("channel", "discussion_group")
+    CHANNEL_FIELD_NUMBER: _ClassVar[int]
+    DISCUSSION_GROUP_FIELD_NUMBER: _ClassVar[int]
+    channel: _peers_pb2.GroupOutPeer
+    discussion_group: _peers_pb2.GroupOutPeer
+    def __init__(self, channel: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., discussion_group: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ...) -> None: ...
+
+class LoadGroups(_message.Message):
+    __slots__ = ("peers",)
+    PEERS_FIELD_NUMBER: _ClassVar[int]
+    peers: _containers.RepeatedCompositeFieldContainer[_peers_pb2.GroupOutPeer]
+    def __init__(self, peers: _Optional[_Iterable[_Union[_peers_pb2.GroupOutPeer, _Mapping]]] = ...) -> None: ...
+
+class RemoveDiscussionGroup(_message.Message):
+    __slots__ = ("rid", "channel")
+    RID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_FIELD_NUMBER: _ClassVar[int]
+    rid: int
+    channel: _peers_pb2.GroupOutPeer
+    def __init__(self, rid: _Optional[int] = ..., channel: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ...) -> None: ...
+
+class SetTopics(_message.Message):
+    __slots__ = ("group_id", "topics_enabled", "topics_view")
+    GROUP_ID_FIELD_NUMBER: _ClassVar[int]
+    TOPICS_ENABLED_FIELD_NUMBER: _ClassVar[int]
+    TOPICS_VIEW_FIELD_NUMBER: _ClassVar[int]
+    group_id: int
+    topics_enabled: bool
+    topics_view: _enums_pb2.TopicsView
+    def __init__(self, group_id: _Optional[int] = ..., topics_enabled: bool = ..., topics_view: _Optional[_Union[_enums_pb2.TopicsView, str]] = ...) -> None: ...
+
+class GetMemberPermissions(_message.Message):
+    __slots__ = ("group", "user")
+    GROUP_FIELD_NUMBER: _ClassVar[int]
+    USER_FIELD_NUMBER: _ClassVar[int]
+    group: _peers_pb2.GroupOutPeer
+    user: _peers_pb2.UserOutPeer
+    def __init__(self, group: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., user: _Optional[_Union[_peers_pb2.UserOutPeer, _Mapping]] = ...) -> None: ...
+
+class FetchGroupAdmins(_message.Message):
+    __slots__ = ("group_out_peer",)
+    GROUP_OUT_PEER_FIELD_NUMBER: _ClassVar[int]
+    group_out_peer: _peers_pb2.GroupOutPeer
+    def __init__(self, group_out_peer: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ...) -> None: ...
+
+class EditChannelNick(_message.Message):
+    __slots__ = ("group_peer", "nick", "random_id")
+    GROUP_PEER_FIELD_NUMBER: _ClassVar[int]
+    NICK_FIELD_NUMBER: _ClassVar[int]
+    RANDOM_ID_FIELD_NUMBER: _ClassVar[int]
+    group_peer: _peers_pb2.GroupOutPeer
+    nick: str
+    random_id: int
+    def __init__(self, group_peer: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., nick: _Optional[str] = ..., random_id: _Optional[int] = ...) -> None: ...
+
+class SetGroupDefaultPermissions(_message.Message):
+    __slots__ = ("group", "permissions")
+    GROUP_FIELD_NUMBER: _ClassVar[int]
+    PERMISSIONS_FIELD_NUMBER: _ClassVar[int]
+    group: _peers_pb2.GroupOutPeer
+    permissions: _groups_pb2.Permissions
+    def __init__(self, group: _Optional[_Union[_peers_pb2.GroupOutPeer, _Mapping]] = ..., permissions: _Optional[_Union[_groups_pb2.Permissions, _Mapping]] = ...) -> None: ...
+
+class SetMessageCategories(_message.Message):
+    __slots__ = ("channel_id", "is_enabled", "category_info")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    IS_ENABLED_FIELD_NUMBER: _ClassVar[int]
+    CATEGORY_INFO_FIELD_NUMBER: _ClassVar[int]
+    channel_id: int
+    is_enabled: bool
+    category_info: _containers.RepeatedCompositeFieldContainer[_messaging_pb2.CategoryInfo]
+    def __init__(self, channel_id: _Optional[int] = ..., is_enabled: bool = ..., category_info: _Optional[_Iterable[_Union[_messaging_pb2.CategoryInfo, _Mapping]]] = ...) -> None: ...
