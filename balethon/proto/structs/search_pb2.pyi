@@ -1,5 +1,6 @@
 from ..structs import peers_pb2 as _peers_pb2
 from .. import enums_pb2 as _enums_pb2
+from ..structs import messaging_pb2 as _messaging_pb2
 from ..structs import collections_pb2 as _collections_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
@@ -128,3 +129,25 @@ class PeerSearchResult(_message.Message):
     is_public: _collections_pb2.BoolValue
     is_joined: _collections_pb2.BoolValue
     def __init__(self, peer: _Optional[_Union[_peers_pb2.Peer, _Mapping]] = ..., title: _Optional[str] = ..., description: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ..., members_count: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., date_created: _Optional[_Union[_collections_pb2.Int64Value, _Mapping]] = ..., creator: _Optional[_Union[_collections_pb2.Int32Value, _Mapping]] = ..., is_public: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ..., is_joined: _Optional[_Union[_collections_pb2.BoolValue, _Mapping]] = ...) -> None: ...
+
+class MessageSearchResult(_message.Message):
+    __slots__ = ("peer", "rid", "date", "sender_id", "content", "message_container")
+    PEER_FIELD_NUMBER: _ClassVar[int]
+    RID_FIELD_NUMBER: _ClassVar[int]
+    DATE_FIELD_NUMBER: _ClassVar[int]
+    SENDER_ID_FIELD_NUMBER: _ClassVar[int]
+    CONTENT_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_CONTAINER_FIELD_NUMBER: _ClassVar[int]
+    peer: _peers_pb2.Peer
+    rid: int
+    date: int
+    sender_id: int
+    content: _messaging_pb2.Message
+    message_container: _messaging_pb2.MessageContainer
+    def __init__(self, peer: _Optional[_Union[_peers_pb2.Peer, _Mapping]] = ..., rid: _Optional[int] = ..., date: _Optional[int] = ..., sender_id: _Optional[int] = ..., content: _Optional[_Union[_messaging_pb2.Message, _Mapping]] = ..., message_container: _Optional[_Union[_messaging_pb2.MessageContainer, _Mapping]] = ...) -> None: ...
+
+class MessageSearchItem(_message.Message):
+    __slots__ = ("result",)
+    RESULT_FIELD_NUMBER: _ClassVar[int]
+    result: MessageSearchResult
+    def __init__(self, result: _Optional[_Union[MessageSearchResult, _Mapping]] = ...) -> None: ...

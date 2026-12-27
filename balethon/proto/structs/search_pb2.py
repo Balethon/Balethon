@@ -24,42 +24,47 @@ _sym_db = _symbol_database.Default()
 
 from ..structs import peers_pb2 as structs_dot_peers__pb2
 from .. import enums_pb2 as enums__pb2
+from ..structs import messaging_pb2 as structs_dot_messaging__pb2
 from ..structs import collections_pb2 as structs_dot_collections__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14structs/search.proto\x12\x07structs\x1a\x13structs/peers.proto\x1a\x0b\x65nums.proto\x1a\x19structs/collections.proto\"A\n\x12SearchAndCondition\x12+\n\tand_query\x18\x01 \x03(\x0b\x32\x18.structs.SearchCondition\"?\n\x11SearchOrCondition\x12*\n\x08or_query\x18\x02 \x03(\x0b\x32\x18.structs.SearchCondition\"5\n\x13SearchPeerCondition\x12\x1e\n\x04peer\x18\x01 \x01(\x0b\x32\x10.structs.OutPeer\"G\n\x15SearchPeerContentType\x12.\n\x0c\x63ontent_type\x18\x01 \x01(\x0e\x32\x18.enums.SearchContentType\"C\n\x17SearchPeerTypeCondition\x12(\n\tpeer_type\x18\x01 \x01(\x0e\x32\x15.enums.SearchPeerType\" \n\x0fSearchPieceText\x12\r\n\x05query\x18\x01 \x01(\t\"#\n\x13SearchDateCondition\x12\x0c\n\x04\x64\x61te\x18\x01 \x01(\x03\"(\n\x15SearchSenderCondition\x12\x0f\n\x07user_id\x18\x01 \x01(\x05\"*\n\x16SearchHasLinkCondition\x12\x10\n\x08has_link\x18\x01 \x01(\x08\"+\n\x12SearchDocumentName\x12\x15\n\rdocument_name\x18\x01 \x01(\t\"@\n\x14SearchScopeCondition\x12(\n\x05scope\x18\x01 \x01(\x0e\x32\x19.enums.SearchMessageScope\"9\n\x17SearchCategoryCondition\x12\x1e\n\x16\x63\x61tegory_search_params\x18\x01 \x01(\x0c\"\xe2\x05\n\x0fSearchCondition\x12\x39\n\x14search_and_condition\x18\x01 \x01(\x0b\x32\x1b.structs.SearchAndCondition\x12\x37\n\x13search_or_condition\x18\x02 \x01(\x0b\x32\x1a.structs.SearchOrCondition\x12;\n\x15search_peer_condition\x18\x03 \x01(\x0b\x32\x1c.structs.SearchPeerCondition\x12@\n\x18search_peer_content_type\x18\x04 \x01(\x0b\x32\x1e.structs.SearchPeerContentType\x12\x44\n\x1asearch_peer_type_condition\x18\x05 \x01(\x0b\x32 .structs.SearchPeerTypeCondition\x12\x33\n\x11search_piece_text\x18\x06 \x01(\x0b\x32\x18.structs.SearchPieceText\x12\x31\n\x0bsearch_date\x18\x07 \x01(\x0b\x32\x1c.structs.SearchDateCondition\x12\x35\n\rsearch_sender\x18\x08 \x01(\x0b\x32\x1e.structs.SearchSenderCondition\x12\x38\n\x0fsearch_has_link\x18\t \x01(\x0b\x32\x1f.structs.SearchHasLinkCondition\x12\x39\n\x14search_document_name\x18\n \x01(\x0b\x32\x1b.structs.SearchDocumentName\x12=\n\x16search_scope_condition\x18\x0b \x01(\x0b\x32\x1d.structs.SearchScopeCondition\x12\x43\n\x19search_category_condition\x18\x0c \x01(\x0b\x32 .structs.SearchCategoryCondition\"\xb4\x02\n\x10PeerSearchResult\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\r\n\x05title\x18\x02 \x01(\t\x12)\n\x0b\x64\x65scription\x18\x03 \x01(\x0b\x32\x14.structs.StringValue\x12*\n\rmembers_count\x18\x04 \x01(\x0b\x32\x13.structs.Int32Value\x12)\n\x0c\x64\x61te_created\x18\x05 \x01(\x0b\x32\x13.structs.Int64Value\x12$\n\x07\x63reator\x18\x06 \x01(\x0b\x32\x13.structs.Int32Value\x12%\n\tis_public\x18\x07 \x01(\x0b\x32\x12.structs.BoolValue\x12%\n\tis_joined\x18\x08 \x01(\x0b\x32\x12.structs.BoolValueb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14structs/search.proto\x12\x07structs\x1a\x13structs/peers.proto\x1a\x0b\x65nums.proto\x1a\x17structs/messaging.proto\x1a\x19structs/collections.proto\"A\n\x12SearchAndCondition\x12+\n\tand_query\x18\x01 \x03(\x0b\x32\x18.structs.SearchCondition\"?\n\x11SearchOrCondition\x12*\n\x08or_query\x18\x02 \x03(\x0b\x32\x18.structs.SearchCondition\"5\n\x13SearchPeerCondition\x12\x1e\n\x04peer\x18\x01 \x01(\x0b\x32\x10.structs.OutPeer\"G\n\x15SearchPeerContentType\x12.\n\x0c\x63ontent_type\x18\x01 \x01(\x0e\x32\x18.enums.SearchContentType\"C\n\x17SearchPeerTypeCondition\x12(\n\tpeer_type\x18\x01 \x01(\x0e\x32\x15.enums.SearchPeerType\" \n\x0fSearchPieceText\x12\r\n\x05query\x18\x01 \x01(\t\"#\n\x13SearchDateCondition\x12\x0c\n\x04\x64\x61te\x18\x01 \x01(\x03\"(\n\x15SearchSenderCondition\x12\x0f\n\x07user_id\x18\x01 \x01(\x05\"*\n\x16SearchHasLinkCondition\x12\x10\n\x08has_link\x18\x01 \x01(\x08\"+\n\x12SearchDocumentName\x12\x15\n\rdocument_name\x18\x01 \x01(\t\"@\n\x14SearchScopeCondition\x12(\n\x05scope\x18\x01 \x01(\x0e\x32\x19.enums.SearchMessageScope\"9\n\x17SearchCategoryCondition\x12\x1e\n\x16\x63\x61tegory_search_params\x18\x01 \x01(\x0c\"\xe2\x05\n\x0fSearchCondition\x12\x39\n\x14search_and_condition\x18\x01 \x01(\x0b\x32\x1b.structs.SearchAndCondition\x12\x37\n\x13search_or_condition\x18\x02 \x01(\x0b\x32\x1a.structs.SearchOrCondition\x12;\n\x15search_peer_condition\x18\x03 \x01(\x0b\x32\x1c.structs.SearchPeerCondition\x12@\n\x18search_peer_content_type\x18\x04 \x01(\x0b\x32\x1e.structs.SearchPeerContentType\x12\x44\n\x1asearch_peer_type_condition\x18\x05 \x01(\x0b\x32 .structs.SearchPeerTypeCondition\x12\x33\n\x11search_piece_text\x18\x06 \x01(\x0b\x32\x18.structs.SearchPieceText\x12\x31\n\x0bsearch_date\x18\x07 \x01(\x0b\x32\x1c.structs.SearchDateCondition\x12\x35\n\rsearch_sender\x18\x08 \x01(\x0b\x32\x1e.structs.SearchSenderCondition\x12\x38\n\x0fsearch_has_link\x18\t \x01(\x0b\x32\x1f.structs.SearchHasLinkCondition\x12\x39\n\x14search_document_name\x18\n \x01(\x0b\x32\x1b.structs.SearchDocumentName\x12=\n\x16search_scope_condition\x18\x0b \x01(\x0b\x32\x1d.structs.SearchScopeCondition\x12\x43\n\x19search_category_condition\x18\x0c \x01(\x0b\x32 .structs.SearchCategoryCondition\"\xb4\x02\n\x10PeerSearchResult\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\r\n\x05title\x18\x02 \x01(\t\x12)\n\x0b\x64\x65scription\x18\x03 \x01(\x0b\x32\x14.structs.StringValue\x12*\n\rmembers_count\x18\x04 \x01(\x0b\x32\x13.structs.Int32Value\x12)\n\x0c\x64\x61te_created\x18\x05 \x01(\x0b\x32\x13.structs.Int64Value\x12$\n\x07\x63reator\x18\x06 \x01(\x0b\x32\x13.structs.Int32Value\x12%\n\tis_public\x18\x07 \x01(\x0b\x32\x12.structs.BoolValue\x12%\n\tis_joined\x18\x08 \x01(\x0b\x32\x12.structs.BoolValue\"\xb9\x01\n\x13MessageSearchResult\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x0c\n\x04\x64\x61te\x18\x03 \x01(\x03\x12\x11\n\tsender_id\x18\x04 \x01(\x05\x12!\n\x07\x63ontent\x18\x05 \x01(\x0b\x32\x10.structs.Message\x12\x34\n\x11message_container\x18\x06 \x01(\x0b\x32\x19.structs.MessageContainer\"A\n\x11MessageSearchItem\x12,\n\x06result\x18\x01 \x01(\x0b\x32\x1c.structs.MessageSearchResultb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'structs.search_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_SEARCHANDCONDITION']._serialized_start=94
-  _globals['_SEARCHANDCONDITION']._serialized_end=159
-  _globals['_SEARCHORCONDITION']._serialized_start=161
-  _globals['_SEARCHORCONDITION']._serialized_end=224
-  _globals['_SEARCHPEERCONDITION']._serialized_start=226
-  _globals['_SEARCHPEERCONDITION']._serialized_end=279
-  _globals['_SEARCHPEERCONTENTTYPE']._serialized_start=281
-  _globals['_SEARCHPEERCONTENTTYPE']._serialized_end=352
-  _globals['_SEARCHPEERTYPECONDITION']._serialized_start=354
-  _globals['_SEARCHPEERTYPECONDITION']._serialized_end=421
-  _globals['_SEARCHPIECETEXT']._serialized_start=423
-  _globals['_SEARCHPIECETEXT']._serialized_end=455
-  _globals['_SEARCHDATECONDITION']._serialized_start=457
-  _globals['_SEARCHDATECONDITION']._serialized_end=492
-  _globals['_SEARCHSENDERCONDITION']._serialized_start=494
-  _globals['_SEARCHSENDERCONDITION']._serialized_end=534
-  _globals['_SEARCHHASLINKCONDITION']._serialized_start=536
-  _globals['_SEARCHHASLINKCONDITION']._serialized_end=578
-  _globals['_SEARCHDOCUMENTNAME']._serialized_start=580
-  _globals['_SEARCHDOCUMENTNAME']._serialized_end=623
-  _globals['_SEARCHSCOPECONDITION']._serialized_start=625
-  _globals['_SEARCHSCOPECONDITION']._serialized_end=689
-  _globals['_SEARCHCATEGORYCONDITION']._serialized_start=691
-  _globals['_SEARCHCATEGORYCONDITION']._serialized_end=748
-  _globals['_SEARCHCONDITION']._serialized_start=751
-  _globals['_SEARCHCONDITION']._serialized_end=1489
-  _globals['_PEERSEARCHRESULT']._serialized_start=1492
-  _globals['_PEERSEARCHRESULT']._serialized_end=1800
+  _globals['_SEARCHANDCONDITION']._serialized_start=119
+  _globals['_SEARCHANDCONDITION']._serialized_end=184
+  _globals['_SEARCHORCONDITION']._serialized_start=186
+  _globals['_SEARCHORCONDITION']._serialized_end=249
+  _globals['_SEARCHPEERCONDITION']._serialized_start=251
+  _globals['_SEARCHPEERCONDITION']._serialized_end=304
+  _globals['_SEARCHPEERCONTENTTYPE']._serialized_start=306
+  _globals['_SEARCHPEERCONTENTTYPE']._serialized_end=377
+  _globals['_SEARCHPEERTYPECONDITION']._serialized_start=379
+  _globals['_SEARCHPEERTYPECONDITION']._serialized_end=446
+  _globals['_SEARCHPIECETEXT']._serialized_start=448
+  _globals['_SEARCHPIECETEXT']._serialized_end=480
+  _globals['_SEARCHDATECONDITION']._serialized_start=482
+  _globals['_SEARCHDATECONDITION']._serialized_end=517
+  _globals['_SEARCHSENDERCONDITION']._serialized_start=519
+  _globals['_SEARCHSENDERCONDITION']._serialized_end=559
+  _globals['_SEARCHHASLINKCONDITION']._serialized_start=561
+  _globals['_SEARCHHASLINKCONDITION']._serialized_end=603
+  _globals['_SEARCHDOCUMENTNAME']._serialized_start=605
+  _globals['_SEARCHDOCUMENTNAME']._serialized_end=648
+  _globals['_SEARCHSCOPECONDITION']._serialized_start=650
+  _globals['_SEARCHSCOPECONDITION']._serialized_end=714
+  _globals['_SEARCHCATEGORYCONDITION']._serialized_start=716
+  _globals['_SEARCHCATEGORYCONDITION']._serialized_end=773
+  _globals['_SEARCHCONDITION']._serialized_start=776
+  _globals['_SEARCHCONDITION']._serialized_end=1514
+  _globals['_PEERSEARCHRESULT']._serialized_start=1517
+  _globals['_PEERSEARCHRESULT']._serialized_end=1825
+  _globals['_MESSAGESEARCHRESULT']._serialized_start=1828
+  _globals['_MESSAGESEARCHRESULT']._serialized_end=2013
+  _globals['_MESSAGESEARCHITEM']._serialized_start=2015
+  _globals['_MESSAGESEARCHITEM']._serialized_end=2080
 # @@protoc_insertion_point(module_scope)

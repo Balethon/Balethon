@@ -13,7 +13,7 @@ class ExportChatInviteLink:
 
         if self.is_userbot():
             from balethon.proto import requests, structs
-            response = await self.execute(requests.GetGroupInviteUrl(
+            response = await self.execute(requests.GetGroupInviteURL(
                 group_peer=structs.GroupOutPeer(group_id=chat_id.peer_id, access_hash=1)
             ))
             return response.url

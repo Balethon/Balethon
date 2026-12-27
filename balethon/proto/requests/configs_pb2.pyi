@@ -13,3 +13,11 @@ class EditParameter(_message.Message):
     key: str
     value: _collections_pb2.StringValue
     def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[_collections_pb2.StringValue, _Mapping]] = ...) -> None: ...
+
+class GetParameters(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetInAppUpdate(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...

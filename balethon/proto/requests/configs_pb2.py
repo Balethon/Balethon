@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from ..structs import collections_pb2 as structs_dot_collections__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16requests/configs.proto\x12\x08requests\x1a\x19structs/collections.proto\"A\n\rEditParameter\x12\x0b\n\x03key\x18\x01 \x01(\t\x12#\n\x05value\x18\x02 \x01(\x0b\x32\x14.structs.StringValueb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16requests/configs.proto\x12\x08requests\x1a\x19structs/collections.proto\"A\n\rEditParameter\x12\x0b\n\x03key\x18\x01 \x01(\t\x12#\n\x05value\x18\x02 \x01(\x0b\x32\x14.structs.StringValue\"\x0f\n\rGetParameters\"\x10\n\x0eGetInAppUpdateb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,4 +34,8 @@ if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_EDITPARAMETER']._serialized_start=63
   _globals['_EDITPARAMETER']._serialized_end=128
+  _globals['_GETPARAMETERS']._serialized_start=130
+  _globals['_GETPARAMETERS']._serialized_end=145
+  _globals['_GETINAPPUPDATE']._serialized_start=147
+  _globals['_GETINAPPUPDATE']._serialized_end=163
 # @@protoc_insertion_point(module_scope)

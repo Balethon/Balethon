@@ -44,7 +44,7 @@ message LoadMembers {
   bytes next = 2;
 }
 
-message GetGroupInviteUrl {
+message GetGroupInviteURL {
   string url = 1;
 }
 

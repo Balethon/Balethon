@@ -67,7 +67,7 @@ class LoadMembers(_message.Message):
     next: bytes
     def __init__(self, members: _Optional[_Iterable[_Union[_groups_pb2.Member, _Mapping]]] = ..., next: _Optional[bytes] = ...) -> None: ...
 
-class GetGroupInviteUrl(_message.Message):
+class GetGroupInviteURL(_message.Message):
     __slots__ = ("url",)
     URL_FIELD_NUMBER: _ClassVar[int]
     url: str
@@ -136,3 +136,39 @@ class GetGroupRecommendations(_message.Message):
     GROUPS_FIELD_NUMBER: _ClassVar[int]
     groups: _containers.RepeatedCompositeFieldContainer[_peers_pb2.GroupOutPeer]
     def __init__(self, groups: _Optional[_Iterable[_Union[_peers_pb2.GroupOutPeer, _Mapping]]] = ...) -> None: ...
+
+class GetBannedUsers(_message.Message):
+    __slots__ = ("banned_users",)
+    BANNED_USERS_FIELD_NUMBER: _ClassVar[int]
+    banned_users: _containers.RepeatedCompositeFieldContainer[_groups_pb2.BannedUser]
+    def __init__(self, banned_users: _Optional[_Iterable[_Union[_groups_pb2.BannedUser, _Mapping]]] = ...) -> None: ...
+
+class SetSlowMode(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetGroupWelcomeMessages(_message.Message):
+    __slots__ = ("messages",)
+    MESSAGES_FIELD_NUMBER: _ClassVar[int]
+    messages: _containers.RepeatedCompositeFieldContainer[_messaging_pb2.GroupWelcomeMessage]
+    def __init__(self, messages: _Optional[_Iterable[_Union[_messaging_pb2.GroupWelcomeMessage, _Mapping]]] = ...) -> None: ...
+
+class LoadGroups(_message.Message):
+    __slots__ = ("groups",)
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    groups: _containers.RepeatedCompositeFieldContainer[_groups_pb2.Group]
+    def __init__(self, groups: _Optional[_Iterable[_Union[_groups_pb2.Group, _Mapping]]] = ...) -> None: ...
+
+class GetMemberPermissions(_message.Message):
+    __slots__ = ("permissions",)
+    PERMISSIONS_FIELD_NUMBER: _ClassVar[int]
+    permissions: _groups_pb2.Permissions
+    def __init__(self, permissions: _Optional[_Union[_groups_pb2.Permissions, _Mapping]] = ...) -> None: ...
+
+class FetchGroupAdmins(_message.Message):
+    __slots__ = ("users", "admins")
+    USERS_FIELD_NUMBER: _ClassVar[int]
+    ADMINS_FIELD_NUMBER: _ClassVar[int]
+    users: _containers.RepeatedCompositeFieldContainer[_peers_pb2.UserOutPeer]
+    admins: _containers.RepeatedCompositeFieldContainer[_groups_pb2.Member]
+    def __init__(self, users: _Optional[_Iterable[_Union[_peers_pb2.UserOutPeer, _Mapping]]] = ..., admins: _Optional[_Iterable[_Union[_groups_pb2.Member, _Mapping]]] = ...) -> None: ...

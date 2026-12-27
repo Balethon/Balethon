@@ -228,6 +228,73 @@ class StartPhoneAuthOption(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     START_PHONE_AUTH_OPTION_SUPPORT_TELEGRAM_GATEWAY: _ClassVar[StartPhoneAuthOption]
     START_PHONE_AUTH_OPTION_SIX_DIGIT_OTP: _ClassVar[StartPhoneAuthOption]
     START_PHONE_AUTH_OPTION_SUPPORT_FLASH_CALL: _ClassVar[StartPhoneAuthOption]
+
+class TopicsView(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    TOPIC_VIEW_UNSPECIFIED: _ClassVar[TopicsView]
+    TOPIC_VIEW_LIST: _ClassVar[TopicsView]
+    TOPIC_VIEW_TABS: _ClassVar[TopicsView]
+
+class FileIntegrityAlg(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    FILE_INTEGRITY_ALG_UNSPECIFIED: _ClassVar[FileIntegrityAlg]
+    FILE_INTEGRITY_ALG_CRC32_IEEE: _ClassVar[FileIntegrityAlg]
+    FILE_INTEGRITY_ALG_SHA256: _ClassVar[FileIntegrityAlg]
+
+class FileKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    FILE_KIND_UNKNOWN: _ClassVar[FileKind]
+    FILE_KIND_PERMANENT: _ClassVar[FileKind]
+    FILE_KIND_TEMPORARY: _ClassVar[FileKind]
+    FILE_KIND_PAID: _ClassVar[FileKind]
+
+class ReactionsSource(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    REACTIONS_SOURCE_CHAT: _ClassVar[ReactionsSource]
+    REACTIONS_SOURCE_MAGAZINE: _ClassVar[ReactionsSource]
+
+class TopicState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    TOPIC_STATE_UNSPECIFIED: _ClassVar[TopicState]
+    TOPIC_STATE_OPEN: _ClassVar[TopicState]
+    TOPIC_STATE_CLOSED: _ClassVar[TopicState]
+
+class ArchiveFilter(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    ARCHIVE_FILTER_ALL: _ClassVar[ArchiveFilter]
+    ARCHIVE_FILTER_TRUE: _ClassVar[ArchiveFilter]
+    ARCHIVE_FILTER_FALSE: _ClassVar[ArchiveFilter]
+
+class ListLoadMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    LIST_LOAD_MODE_UNKNOWN: _ClassVar[ListLoadMode]
+    LIST_LOAD_MODE_FORWARD: _ClassVar[ListLoadMode]
+    LIST_LOAD_MODE_BACKWARD: _ClassVar[ListLoadMode]
+    LIST_LOAD_MODE_BOTH: _ClassVar[ListLoadMode]
+
+class Colors(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    COLORS_RED: _ClassVar[Colors]
+    COLORS_YELLOW: _ClassVar[Colors]
+    COLORS_GREEN: _ClassVar[Colors]
+
+class LinkPreviewType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    LINK_PREVIEW_TYPE_OPENGRAPH: _ClassVar[LinkPreviewType]
+
+class StickerFormat(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    STICKER_FORMAT_IMAGE: _ClassVar[StickerFormat]
+    STICKER_FORMAT_LOTTIE: _ClassVar[StickerFormat]
+    STICKER_FORMAT_WEBM: _ClassVar[StickerFormat]
+
+class CallDiscardReason(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    CALL_DISCARD_REASON_UNKNOWN: _ClassVar[CallDiscardReason]
+    CALL_DISCARD_REASON_MISSED: _ClassVar[CallDiscardReason]
+    CALL_DISCARD_REASON_DISCONNECT: _ClassVar[CallDiscardReason]
+    CALL_DISCARD_REASON_HANGUP: _ClassVar[CallDiscardReason]
+    CALL_DISCARD_REASON_BUSY: _ClassVar[CallDiscardReason]
 SEND_TYPE_UNKNOWN: SendType
 SEND_TYPE_PHOTO: SendType
 SEND_TYPE_VIDEO: SendType
@@ -366,3 +433,37 @@ PRIVACY_STATUS_NOBODY: PrivacyStatus
 START_PHONE_AUTH_OPTION_SUPPORT_TELEGRAM_GATEWAY: StartPhoneAuthOption
 START_PHONE_AUTH_OPTION_SIX_DIGIT_OTP: StartPhoneAuthOption
 START_PHONE_AUTH_OPTION_SUPPORT_FLASH_CALL: StartPhoneAuthOption
+TOPIC_VIEW_UNSPECIFIED: TopicsView
+TOPIC_VIEW_LIST: TopicsView
+TOPIC_VIEW_TABS: TopicsView
+FILE_INTEGRITY_ALG_UNSPECIFIED: FileIntegrityAlg
+FILE_INTEGRITY_ALG_CRC32_IEEE: FileIntegrityAlg
+FILE_INTEGRITY_ALG_SHA256: FileIntegrityAlg
+FILE_KIND_UNKNOWN: FileKind
+FILE_KIND_PERMANENT: FileKind
+FILE_KIND_TEMPORARY: FileKind
+FILE_KIND_PAID: FileKind
+REACTIONS_SOURCE_CHAT: ReactionsSource
+REACTIONS_SOURCE_MAGAZINE: ReactionsSource
+TOPIC_STATE_UNSPECIFIED: TopicState
+TOPIC_STATE_OPEN: TopicState
+TOPIC_STATE_CLOSED: TopicState
+ARCHIVE_FILTER_ALL: ArchiveFilter
+ARCHIVE_FILTER_TRUE: ArchiveFilter
+ARCHIVE_FILTER_FALSE: ArchiveFilter
+LIST_LOAD_MODE_UNKNOWN: ListLoadMode
+LIST_LOAD_MODE_FORWARD: ListLoadMode
+LIST_LOAD_MODE_BACKWARD: ListLoadMode
+LIST_LOAD_MODE_BOTH: ListLoadMode
+COLORS_RED: Colors
+COLORS_YELLOW: Colors
+COLORS_GREEN: Colors
+LINK_PREVIEW_TYPE_OPENGRAPH: LinkPreviewType
+STICKER_FORMAT_IMAGE: StickerFormat
+STICKER_FORMAT_LOTTIE: StickerFormat
+STICKER_FORMAT_WEBM: StickerFormat
+CALL_DISCARD_REASON_UNKNOWN: CallDiscardReason
+CALL_DISCARD_REASON_MISSED: CallDiscardReason
+CALL_DISCARD_REASON_DISCONNECT: CallDiscardReason
+CALL_DISCARD_REASON_HANGUP: CallDiscardReason
+CALL_DISCARD_REASON_BUSY: CallDiscardReason

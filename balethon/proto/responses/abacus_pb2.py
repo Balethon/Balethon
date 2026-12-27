@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from ..structs import messaging_pb2 as structs_dot_messaging__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16responses/abacus.proto\x12\tresponses\x1a\x17structs/messaging.proto\"=\n\x0fGetMessageViews\x12*\n\ncontainers\x18\x01 \x03(\x0b\x32\x16.structs.MessagesViewsb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16responses/abacus.proto\x12\tresponses\x1a\x17structs/messaging.proto\"=\n\x0fGetMessageViews\x12*\n\ncontainers\x18\x01 \x03(\x0b\x32\x16.structs.MessagesViews\"H\n\x17GetMessageReactionsList\x12-\n\x0euser_reactions\x18\x01 \x03(\x0b\x32\x15.structs.UserReaction\"F\n\x14GetMessagesReactions\x12.\n\ncontainers\x18\x01 \x03(\x0b\x32\x1a.structs.ReactionContainer\"?\n\rLoadReactions\x12.\n\ncontainers\x18\x01 \x03(\x0b\x32\x1a.structs.ReactionContainer\"9\n\x13GetShowReactionFlag\x12\x0f\n\x07user_id\x18\x01 \x01(\x05\x12\x11\n\tis_enable\x18\x02 \x01(\x08\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,4 +34,12 @@ if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_GETMESSAGEVIEWS']._serialized_start=62
   _globals['_GETMESSAGEVIEWS']._serialized_end=123
+  _globals['_GETMESSAGEREACTIONSLIST']._serialized_start=125
+  _globals['_GETMESSAGEREACTIONSLIST']._serialized_end=197
+  _globals['_GETMESSAGESREACTIONS']._serialized_start=199
+  _globals['_GETMESSAGESREACTIONS']._serialized_end=269
+  _globals['_LOADREACTIONS']._serialized_start=271
+  _globals['_LOADREACTIONS']._serialized_end=334
+  _globals['_GETSHOWREACTIONFLAG']._serialized_start=336
+  _globals['_GETSHOWREACTIONFLAG']._serialized_end=393
 # @@protoc_insertion_point(module_scope)

@@ -14,7 +14,7 @@ class User(Object):
 
     def __init__(
             self,
-            id: int = None,
+            id: Union[int, str] = None,
             username: str = None,
             first_name: str = None,
             last_name: str = None,

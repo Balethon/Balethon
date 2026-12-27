@@ -23,16 +23,22 @@ _sym_db = _symbol_database.Default()
 
 
 from ..structs import search_pb2 as structs_dot_search__pb2
+from ..structs import peers_pb2 as structs_dot_peers__pb2
+from ..structs import collections_pb2 as structs_dot_collections__pb2
 from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15requests/search.proto\x12\x08requests\x1a\x14structs/search.proto\x1a\x0b\x65nums.proto\"g\n\nSearchPeer\x12\'\n\x05query\x18\x01 \x03(\x0b\x32\x18.structs.SearchCondition\x12\x30\n\roptimizations\x18\x02 \x03(\x0e\x32\x19.enums.UpdateOptimizationb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15requests/search.proto\x12\x08requests\x1a\x14structs/search.proto\x1a\x13structs/peers.proto\x1a\x19structs/collections.proto\x1a\x0b\x65nums.proto\"g\n\nSearchPeer\x12\'\n\x05query\x18\x01 \x03(\x0b\x32\x18.structs.SearchCondition\x12\x30\n\roptimizations\x18\x02 \x03(\x0e\x32\x19.enums.UpdateOptimization\"\xad\x01\n\rSearchMembers\x12\'\n\x05query\x18\x01 \x01(\x0b\x32\x18.structs.SearchPieceText\x12 \n\x07\x65x_peer\x18\x02 \x01(\x0b\x32\x0f.structs.ExPeer\x12,\n\x0fload_more_state\x18\x03 \x01(\x0b\x32\x13.structs.BytesValue\x12#\n\x05users\x18\x04 \x03(\x0b\x32\x14.structs.UserOutPeer\"k\n\x0eSearchMessages\x12\'\n\x05query\x18\x01 \x01(\x0b\x32\x18.structs.SearchCondition\x12\x30\n\roptimizations\x18\x02 \x03(\x0e\x32\x19.enums.UpdateOptimizationb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'requests.search_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_SEARCHPEER']._serialized_start=70
-  _globals['_SEARCHPEER']._serialized_end=173
+  _globals['_SEARCHPEER']._serialized_start=118
+  _globals['_SEARCHPEER']._serialized_end=221
+  _globals['_SEARCHMEMBERS']._serialized_start=224
+  _globals['_SEARCHMEMBERS']._serialized_end=397
+  _globals['_SEARCHMESSAGES']._serialized_start=399
+  _globals['_SEARCHMESSAGES']._serialized_end=506
 # @@protoc_insertion_point(module_scope)

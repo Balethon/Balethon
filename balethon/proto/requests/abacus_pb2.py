@@ -24,17 +24,32 @@ _sym_db = _symbol_database.Default()
 
 from ..structs import peers_pb2 as structs_dot_peers__pb2
 from ..structs import messaging_pb2 as structs_dot_messaging__pb2
+from .. import enums_pb2 as enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15requests/abacus.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x17structs/messaging.proto\"c\n\x0fGetMessageViews\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12 \n\x04mids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\x12\x11\n\tincrement\x18\x03 \x01(\x08\"Z\n\x12MessageSetReaction\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x0c\n\x04\x63ode\x18\x03 \x01(\t\x12\x0c\n\x04\x64\x61te\x18\x04 \x01(\x03\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15requests/abacus.proto\x12\x08requests\x1a\x13structs/peers.proto\x1a\x17structs/messaging.proto\x1a\x0b\x65nums.proto\"\xb5\x01\n\x0fGetMessageViews\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12 \n\x04mids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\x12\x11\n\tincrement\x18\x03 \x01(\x08\x12(\n\x0c\x63orrect_mids\x18\x04 \x03(\x0b\x32\x12.structs.MessageId\x12&\n\x06source\x18\x05 \x01(\x0e\x32\x16.enums.ReactionsSource\"\xa8\x01\n\x12MessageSetReaction\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x0c\n\x04\x63ode\x18\x03 \x01(\t\x12\x0c\n\x04\x64\x61te\x18\x04 \x01(\x03\x12&\n\x06source\x18\x05 \x01(\x0e\x32\x16.enums.ReactionsSource\x12$\n\x08topic_id\x18\x06 \x01(\x0b\x32\x12.structs.MessageId\"\x85\x01\n\x15MessageRemoveReaction\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x0c\n\x04\x63ode\x18\x03 \x01(\t\x12\x0c\n\x04\x64\x61te\x18\x04 \x01(\x03\x12&\n\x06source\x18\x05 \x01(\x0e\x32\x16.enums.ReactionsSource\"\x81\x01\n\x14MessageReactionsRead\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12&\n\nmessage_id\x18\x02 \x01(\x0b\x32\x12.structs.MessageId\x12$\n\x08topic_id\x18\x03 \x01(\x0b\x32\x12.structs.MessageId\"|\n\x17GetMessageReactionsList\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12\x0b\n\x03rid\x18\x02 \x01(\x03\x12\x0c\n\x04\x64\x61te\x18\x03 \x01(\x03\x12\x0c\n\x04\x63ode\x18\x04 \x01(\t\x12\x0c\n\x04page\x18\x05 \x01(\x05\x12\r\n\x05limit\x18\x06 \x01(\x05\"\xca\x01\n\x14GetMessagesReactions\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12 \n\x04mids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\x12\"\n\x0borigin_peer\x18\x03 \x01(\x0b\x32\r.structs.Peer\x12\'\n\x0borigin_mids\x18\x04 \x03(\x0b\x32\x12.structs.MessageId\x12&\n\x06source\x18\x05 \x01(\x0e\x32\x16.enums.ReactionsSource\"j\n\rLoadReactions\x12\x1b\n\x04peer\x18\x01 \x01(\x0b\x32\r.structs.Peer\x12 \n\x04mids\x18\x02 \x03(\x0b\x32\x12.structs.MessageId\x12\x1a\n\x12ignore_count_views\x18\x03 \x01(\x08\"\x15\n\x13GetShowReactionFlag\"\x18\n\x16\x45nableShowReactionFlagb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'requests.abacus_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_GETMESSAGEVIEWS']._serialized_start=81
-  _globals['_GETMESSAGEVIEWS']._serialized_end=180
-  _globals['_MESSAGESETREACTION']._serialized_start=182
-  _globals['_MESSAGESETREACTION']._serialized_end=272
+  _globals['_GETMESSAGEVIEWS']._serialized_start=95
+  _globals['_GETMESSAGEVIEWS']._serialized_end=276
+  _globals['_MESSAGESETREACTION']._serialized_start=279
+  _globals['_MESSAGESETREACTION']._serialized_end=447
+  _globals['_MESSAGEREMOVEREACTION']._serialized_start=450
+  _globals['_MESSAGEREMOVEREACTION']._serialized_end=583
+  _globals['_MESSAGEREACTIONSREAD']._serialized_start=586
+  _globals['_MESSAGEREACTIONSREAD']._serialized_end=715
+  _globals['_GETMESSAGEREACTIONSLIST']._serialized_start=717
+  _globals['_GETMESSAGEREACTIONSLIST']._serialized_end=841
+  _globals['_GETMESSAGESREACTIONS']._serialized_start=844
+  _globals['_GETMESSAGESREACTIONS']._serialized_end=1046
+  _globals['_LOADREACTIONS']._serialized_start=1048
+  _globals['_LOADREACTIONS']._serialized_end=1154
+  _globals['_GETSHOWREACTIONFLAG']._serialized_start=1156
+  _globals['_GETSHOWREACTIONFLAG']._serialized_end=1177
+  _globals['_ENABLESHOWREACTIONFLAG']._serialized_start=1179
+  _globals['_ENABLESHOWREACTIONFLAG']._serialized_end=1203
 # @@protoc_insertion_point(module_scope)

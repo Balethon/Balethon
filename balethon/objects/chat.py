@@ -12,27 +12,31 @@ class Chat(Object):
     @classmethod
     def from_protobuf(cls, protobuf_data):
         from .. import proto
-        if isinstance(protobuf_data, proto.structs.User):
+        if isinstance(protobuf_data, proto.structs.FullUser):
             return cls(
                 id=str(ChatId(peer_id=protobuf_data.id, peer_type=4 if protobuf_data.is_bot.value else 1)),
                 type=enums.ChatType.BOT if protobuf_data.is_bot.value else enums.ChatType.PRIVATE,
-                username=protobuf_data.nick.value,
-                first_name=protobuf_data.name
-
+                username=protobuf_data.nick.value or None,
+                first_name=protobuf_data.name,
+                bio=protobuf_data.about.value or None
             )
         elif isinstance(protobuf_data, proto.structs.FullGroup):
             is_channel = protobuf_data.group_type is proto.enums.GroupType.GROUP_TYPE_CHANNEL
+            linked_chat_id = protobuf_data.linked_group_peer_id.value
             return cls(
                 id=str(ChatId(peer_id=protobuf_data.id, peer_type=3 if is_channel else 2)),
+                title=protobuf_data.title,
+                username=protobuf_data.nick.value or None,
                 type=enums.ChatType.CHANNEL if is_channel else enums.ChatType.GROUP,
-                description=protobuf_data.about.value
+                description=protobuf_data.about.value,
+                linked_chat_id=str(ChatId(peer_id=linked_chat_id, peer_type=2 if is_channel else 3)) if linked_chat_id else None,
             )
         else:
             return cls(id=str(ChatId(peer_id=protobuf_data.id, peer_type=protobuf_data.type)))
 
     def __init__(
             self,
-            id: int = None,
+            id: Union[int, str] = None,
             type: "enums.ChatType" = None,
             title: str = None,
             username: str = None,

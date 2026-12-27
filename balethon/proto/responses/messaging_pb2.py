@@ -26,19 +26,66 @@ from ..structs import messaging_pb2 as structs_dot_messaging__pb2
 from ..structs import groups_pb2 as structs_dot_groups__pb2
 from ..structs import users_pb2 as structs_dot_users__pb2
 from ..structs import peers_pb2 as structs_dot_peers__pb2
+from ..structs import collections_pb2 as structs_dot_collections__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19responses/messaging.proto\x12\tresponses\x1a\x17structs/messaging.proto\x1a\x14structs/groups.proto\x1a\x13structs/users.proto\x1a\x13structs/peers.proto\"9\n\x0bLoadHistory\x12*\n\x07history\x18\x01 \x03(\x0b\x32\x19.structs.MessageContainer\"\xc3\x01\n\x0bLoadDialogs\x12\x1e\n\x06groups\x18\x01 \x03(\x0b\x32\x0e.structs.Group\x12\x1c\n\x05users\x18\x02 \x03(\x0b\x32\r.structs.User\x12 \n\x07\x64ialogs\x18\x03 \x03(\x0b\x32\x0f.structs.Dialog\x12(\n\nuser_peers\x18\x04 \x03(\x0b\x32\x14.structs.UserOutPeer\x12*\n\x0bgroup_peers\x18\x05 \x03(\x0b\x32\x15.structs.GroupOutPeer\"H\n\x12LoadPinnedMessages\x12\x32\n\x0fpinned_messages\x18\x01 \x03(\x0b\x32\x19.structs.MessageContainerb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19responses/messaging.proto\x12\tresponses\x1a\x17structs/messaging.proto\x1a\x14structs/groups.proto\x1a\x13structs/users.proto\x1a\x13structs/peers.proto\x1a\x19structs/collections.proto\"9\n\x0bLoadHistory\x12*\n\x07history\x18\x01 \x03(\x0b\x32\x19.structs.MessageContainer\"\xc3\x01\n\x0bLoadDialogs\x12\x1e\n\x06groups\x18\x01 \x03(\x0b\x32\x0e.structs.Group\x12\x1c\n\x05users\x18\x02 \x03(\x0b\x32\r.structs.User\x12 \n\x07\x64ialogs\x18\x03 \x03(\x0b\x32\x0f.structs.Dialog\x12(\n\nuser_peers\x18\x04 \x03(\x0b\x32\x14.structs.UserOutPeer\x12*\n\x0bgroup_peers\x18\x05 \x03(\x0b\x32\x15.structs.GroupOutPeer\"H\n\x12LoadPinnedMessages\x12\x32\n\x0fpinned_messages\x18\x01 \x03(\x0b\x32\x19.structs.MessageContainer\"-\n\tLoadPeers\x12 \n\x05peers\x18\x02 \x03(\x0b\x32\x11.structs.PeerInfo\"\xc7\x01\n\x0fLoadPeerDialogs\x12 \n\x07\x64ialogs\x18\x01 \x03(\x0b\x32\x0f.structs.Dialog\x12\x1e\n\x06groups\x18\x02 \x03(\x0b\x32\x0e.structs.Group\x12\x1c\n\x05users\x18\x03 \x03(\x0b\x32\r.structs.User\x12(\n\nuser_peers\x18\x04 \x03(\x0b\x32\x14.structs.UserOutPeer\x12*\n\x0bgroup_peers\x18\x05 \x03(\x0b\x32\x15.structs.GroupOutPeer\"3\n\x0b\x43reateTopic\x12$\n\x08topic_id\x18\x01 \x01(\x0b\x32\x12.structs.MessageId\"+\n\tGetTopics\x12\x1e\n\x06topics\x18\x01 \x03(\x0b\x32\x0e.structs.Topic\"2\n\tPinTopics\x12%\n\ttopic_ids\x18\x01 \x03(\x0b\x32\x12.structs.MessageId\"-\n\x0cGetTopicByID\x12\x1d\n\x05topic\x18\x01 \x01(\x0b\x32\x0e.structs.Topic\"<\n\x13ReorderPinnedTopics\x12%\n\ttopic_ids\x18\x01 \x03(\x0b\x32\x12.structs.MessageId\"N\n\nPinDialogs\x12 \n\x07\x64ialogs\x18\x01 \x03(\x0b\x32\x0f.structs.Dialog\x12\x1e\n\x05peers\x18\x02 \x03(\x0b\x32\x0f.structs.ExPeer\"5\n\x11LoadPinnedDialogs\x12 \n\x07\x64ialogs\x18\x01 \x03(\x0b\x32\x0f.structs.Dialog\"\xa3\x02\n\x12LoadGroupedDialogs\x12%\n\x07\x64ialogs\x18\x01 \x03(\x0b\x32\x14.structs.DialogGroup\x12\x1c\n\x05users\x18\x02 \x03(\x0b\x32\r.structs.User\x12\x1e\n\x06groups\x18\x03 \x03(\x0b\x32\x0e.structs.Group\x12)\n\rshow_archived\x18\x04 \x01(\x0b\x32\x12.structs.BoolValue\x12\'\n\x0bshow_invite\x18\x05 \x01(\x0b\x32\x12.structs.BoolValue\x12(\n\nuser_peers\x18\x06 \x03(\x0b\x32\x14.structs.UserOutPeer\x12*\n\x0bgroup_peers\x18\x07 \x03(\x0b\x32\x15.structs.GroupOutPeer\"X\n\x14ReorderPinnedDialogs\x12 \n\x07\x64ialogs\x18\x01 \x03(\x0b\x32\x0f.structs.Dialog\x12\x1e\n\x05peers\x18\x02 \x03(\x0b\x32\x0f.structs.ExPeer\"\xee\x01\n\x0cLoadArchived\x12\x1e\n\x06groups\x18\x01 \x03(\x0b\x32\x0e.structs.Group\x12\x1c\n\x05users\x18\x02 \x03(\x0b\x32\r.structs.User\x12 \n\x07\x64ialogs\x18\x03 \x03(\x0b\x32\x0f.structs.Dialog\x12(\n\x0bnext_offset\x18\x04 \x01(\x0b\x32\x13.structs.BytesValue\x12(\n\nuser_peers\x18\x05 \x03(\x0b\x32\x14.structs.UserOutPeer\x12*\n\x0bgroup_peers\x18\x06 \x03(\x0b\x32\x15.structs.GroupOutPeer\"5\n\x11LoadFolderDialogs\x12 \n\x07\x64ialogs\x18\x01 \x03(\x0b\x32\x0f.structs.Dialog\"Z\n\x0bLoadFolders\x12 \n\x07\x66olders\x18\x01 \x03(\x0b\x32\x0f.structs.Folder\x12)\n\x0cunread_peers\x18\x02 \x03(\x0b\x32\x13.structs.UnreadPeer\"W\n\x0c\x43reateFolder\x12\x11\n\tfolder_id\x18\x01 \x01(\x05\x12\r\n\x05index\x18\x02 \x01(\x05\x12%\n\x0cunread_peers\x18\x03 \x03(\x0b\x32\x0f.structs.ExPeer\"3\n\nEditFolder\x12%\n\x0cunread_peers\x18\x01 \x03(\x0b\x32\x0f.structs.ExPeer\"$\n\x0eReorderFolders\x12\x12\n\nfolder_ids\x18\x01 \x03(\x05\"L\n\x14\x43reateReservedFolder\x12\r\n\x05index\x18\x01 \x01(\x05\x12%\n\x0cunread_peers\x18\x02 \x03(\x0b\x32\x0f.structs.ExPeer\"!\n\x0c\x43reateThread\x12\x11\n\tthread_id\x18\x01 \x01(\x05\"G\n\x16GetMessagesRepliesInfo\x12-\n\ncontainers\x18\x01 \x03(\x0b\x32\x19.structs.RepliesContainer\"M\n\x14GetDiscussionMessage\x12\x35\n\x12\x64iscussion_message\x18\x01 \x01(\x0b\x32\x19.structs.MessageContainer\"\x81\x01\n\x0bLoadReplies\x12*\n\x07history\x18\x01 \x03(\x0b\x32\x19.structs.MessageContainer\x12\x1c\n\x05users\x18\x02 \x03(\x0b\x32\r.structs.User\x12(\n\nuser_peers\x18\x03 \x03(\x0b\x32\x14.structs.UserOutPeer\"C\n\x15\x46\x65tchProtectedMessage\x12*\n\x07history\x18\x01 \x01(\x0b\x32\x19.structs.MessageContainerb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'responses.messaging_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_LOADHISTORY']._serialized_start=129
-  _globals['_LOADHISTORY']._serialized_end=186
-  _globals['_LOADDIALOGS']._serialized_start=189
-  _globals['_LOADDIALOGS']._serialized_end=384
-  _globals['_LOADPINNEDMESSAGES']._serialized_start=386
-  _globals['_LOADPINNEDMESSAGES']._serialized_end=458
+  _globals['_LOADHISTORY']._serialized_start=156
+  _globals['_LOADHISTORY']._serialized_end=213
+  _globals['_LOADDIALOGS']._serialized_start=216
+  _globals['_LOADDIALOGS']._serialized_end=411
+  _globals['_LOADPINNEDMESSAGES']._serialized_start=413
+  _globals['_LOADPINNEDMESSAGES']._serialized_end=485
+  _globals['_LOADPEERS']._serialized_start=487
+  _globals['_LOADPEERS']._serialized_end=532
+  _globals['_LOADPEERDIALOGS']._serialized_start=535
+  _globals['_LOADPEERDIALOGS']._serialized_end=734
+  _globals['_CREATETOPIC']._serialized_start=736
+  _globals['_CREATETOPIC']._serialized_end=787
+  _globals['_GETTOPICS']._serialized_start=789
+  _globals['_GETTOPICS']._serialized_end=832
+  _globals['_PINTOPICS']._serialized_start=834
+  _globals['_PINTOPICS']._serialized_end=884
+  _globals['_GETTOPICBYID']._serialized_start=886
+  _globals['_GETTOPICBYID']._serialized_end=931
+  _globals['_REORDERPINNEDTOPICS']._serialized_start=933
+  _globals['_REORDERPINNEDTOPICS']._serialized_end=993
+  _globals['_PINDIALOGS']._serialized_start=995
+  _globals['_PINDIALOGS']._serialized_end=1073
+  _globals['_LOADPINNEDDIALOGS']._serialized_start=1075
+  _globals['_LOADPINNEDDIALOGS']._serialized_end=1128
+  _globals['_LOADGROUPEDDIALOGS']._serialized_start=1131
+  _globals['_LOADGROUPEDDIALOGS']._serialized_end=1422
+  _globals['_REORDERPINNEDDIALOGS']._serialized_start=1424
+  _globals['_REORDERPINNEDDIALOGS']._serialized_end=1512
+  _globals['_LOADARCHIVED']._serialized_start=1515
+  _globals['_LOADARCHIVED']._serialized_end=1753
+  _globals['_LOADFOLDERDIALOGS']._serialized_start=1755
+  _globals['_LOADFOLDERDIALOGS']._serialized_end=1808
+  _globals['_LOADFOLDERS']._serialized_start=1810
+  _globals['_LOADFOLDERS']._serialized_end=1900
+  _globals['_CREATEFOLDER']._serialized_start=1902
+  _globals['_CREATEFOLDER']._serialized_end=1989
+  _globals['_EDITFOLDER']._serialized_start=1991
+  _globals['_EDITFOLDER']._serialized_end=2042
+  _globals['_REORDERFOLDERS']._serialized_start=2044
+  _globals['_REORDERFOLDERS']._serialized_end=2080
+  _globals['_CREATERESERVEDFOLDER']._serialized_start=2082
+  _globals['_CREATERESERVEDFOLDER']._serialized_end=2158
+  _globals['_CREATETHREAD']._serialized_start=2160
+  _globals['_CREATETHREAD']._serialized_end=2193
+  _globals['_GETMESSAGESREPLIESINFO']._serialized_start=2195
+  _globals['_GETMESSAGESREPLIESINFO']._serialized_end=2266
+  _globals['_GETDISCUSSIONMESSAGE']._serialized_start=2268
+  _globals['_GETDISCUSSIONMESSAGE']._serialized_end=2345
+  _globals['_LOADREPLIES']._serialized_start=2348
+  _globals['_LOADREPLIES']._serialized_end=2477
+  _globals['_FETCHPROTECTEDMESSAGE']._serialized_start=2479
+  _globals['_FETCHPROTECTEDMESSAGE']._serialized_end=2546
 # @@protoc_insertion_point(module_scope)

@@ -4,6 +4,39 @@ from balethon import enums, objects
 
 class ChatMember(Object):
 
+    @classmethod
+    def from_protobuf(cls, protobuf_data):
+        if not protobuf_data.is_admin.value:
+            status = enums.ChatMemberStatus.MEMBER
+        elif protobuf_data.is_admin.value and not protobuf_data.promoter_user_id.value:
+            status = enums.ChatMemberStatus.CREATOR
+        else:
+            status = enums.ChatMemberStatus.ADMINISTRATOR
+
+        return cls(
+            is_member=True,
+            can_send_media=protobuf_data.permissions.send_media.value,
+            can_send_gif_stickers=protobuf_data.permissions.send_gif_stickers.value,
+            can_forward_message_from=protobuf_data.permissions.forward_message_from.value,
+            can_send_gift_packet=protobuf_data.permissions.send_gift_packet.value,
+            can_send_link_message=protobuf_data.permissions.send_link_message.value,
+            can_send_forwarded_message=protobuf_data.permissions.send_forwarded_message.value,
+            can_kick_user=protobuf_data.permissions.kick_user,
+            can_send_message=protobuf_data.permissions.send_message,
+            can_see_members=protobuf_data.permissions.see_members,
+            can_add_story=protobuf_data.permissions.add_story.value,
+            user=objects.User(id=str(objects.ChatId(peer_id=protobuf_data.uid, peer_type=1))),
+            status=status,
+            can_change_info=protobuf_data.permissions.change_info,
+            can_delete_messages=protobuf_data.permissions.delete_message,
+            can_invite_users=protobuf_data.permissions.invite_user,
+            can_restrict_members=protobuf_data.permissions.add_admin,
+            can_pin_messages=protobuf_data.permissions.pin_message,
+            can_promote_members=protobuf_data.permissions.add_admin,
+            can_send_messages=protobuf_data.permissions.send_message,
+            can_send_media_messages=protobuf_data.permissions.send_media.value
+        )
+
     def __init__(
             self,
             is_member: bool = None,
