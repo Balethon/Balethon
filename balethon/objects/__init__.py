@@ -30,6 +30,12 @@ from .voice import Voice
 from .invoice import Invoice
 from .successful_payment import SuccessfulPayment
 from .transaction import Transaction
+from .refund import Refund
+from .wallet_transaction import WalletTransaction
+from .wallet_transactions import WalletTransactions
+from .wallet_balance import WalletBalance
+from .wallet_settlement import WalletSettlement
+from .daily_cashout import DailyCashout
 from .input_media import InputMedia, resolve_media
 from .input_media_photo import InputMediaPhoto
 from .input_media_video import InputMediaVideo
