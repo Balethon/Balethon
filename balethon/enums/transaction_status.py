@@ -8,3 +8,5 @@ class TransactionStatus(NameEnum):
     PAID = auto()
     FAILED = auto()
     REJECTED = auto()
+    PARTIALLY_REFUNDED = auto()
+    REFUNDED = auto()
