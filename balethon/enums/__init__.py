@@ -7,3 +7,4 @@ from .transaction_status import TransactionStatus
 from .poll_type import PollType
 from .peer_type import PeerType
 from .button_style import ButtonStyle
+from .settlement_status import SettlementStatus
