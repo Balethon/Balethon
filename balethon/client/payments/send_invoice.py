@@ -27,7 +27,8 @@ class SendInvoice:
             is_flexible: bool = None,
             disable_notification: bool = None,
             reply_to_message_id: int = None,
-            reply_markup: "objects.ReplyMarkup" = None
+            reply_markup: "objects.ReplyMarkup" = None,
+            message_thread_id: int = None
     ) -> Message:
         chat_id = await self.resolve_chat_id(chat_id)
         return await self.auto_execute("sendInvoice", locals())

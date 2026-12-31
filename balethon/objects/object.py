@@ -46,7 +46,7 @@ class Object:
     @classmethod
     def wrap(cls, raw_object):
         for attribute_name, key_name in cls.attribute_names:
-            if raw_object.get(key_name):
+            if key_name in raw_object:
                 raw_object[attribute_name] = raw_object.pop(key_name)
         raw_object = cls.validate_types(raw_object)
         return cls(**raw_object)
@@ -88,7 +88,7 @@ class Object:
             if value is None:
                 delattr(result, key)
         for attribute_name, key_name in result.attribute_names:
-            if result.__dict__.get(attribute_name):
+            if attribute_name in result.__dict__:
                 result[key_name] = result.__dict__.pop(attribute_name)
         return result.__dict__
 
